@@ -79,7 +79,7 @@ SELECT COUNT(*) FROM membership_order WHERE status = 'PENDING';               --
 node tests/performance/scripts/generate-jmx.mjs
 ```
 
-该命令会覆盖同目录的 7 个 `.jmx`，使生成器与计划保持一致。7 个文件已通过 XML 解析校验，JMeter 5.6.3 可加载并创建测试树。
+该命令会覆盖同目录的 7 个 `.jmx`，使生成器与计划保持一致。7 个文件已通过 XML 解析校验，JMeter 5.6.3 可加载并创建测试树；在本机临时 mock 上以 2 线程逐一跑通全部 7 个计划（均无断言失败，mock 结果不作性能/一致性证据）。
 
 ## 6. 启动条件
 

@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: campus-loop-backend
+  datasource:
+    url: ${CAMPUS_LOOP_DB_URL:jdbc:mysql://localhost:3306/campus_loop?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${CAMPUS_LOOP_DB_USERNAME:root}
+    password: ${CAMPUS_LOOP_DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 50MB
+
+server:
+  port: ${CAMPUS_LOOP_SERVER_PORT:8080}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+campus-loop:
+  jwt:
+    secret: ${CAMPUS_LOOP_JWT_SECRET:campus-loop-local-dev-secret-change-me-2026-12-28-at-least-32-bytes}
+    issuer: campus-loop
+    expire-minutes: ${CAMPUS_LOOP_JWT_EXPIRE_MINUTES:720}
+  upload:
+    directory: ${CAMPUS_LOOP_UPLOAD_DIR:./uploads}
+  analytics:
+    # 课程演示假设：每完成一单估算减少 2.50 kg 碳排放，可在部署时覆盖。
+    carbon-kg-per-order: ${CAMPUS_LOOP_CARBON_KG_PER_ORDER:2.50}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.campusloop: info

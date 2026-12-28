@@ -12,61 +12,17 @@
 
 ## 技术栈
 
-- 后端：Java 21、Spring Boot 3.3.5、MyBatis-Plus、MySQL 8.x、Maven 3.9
+- 后端：Java 21、Spring Boot 3.x、MyBatis-Plus、MySQL 8.4、Maven
 - 前端：Vue 3、Vite、TypeScript、Element Plus、Axios、Vue Router、Pinia、ECharts
 - 测试：JUnit 5、Mockito、MockMvc、JaCoCo、Selenium、JMeter
-
-## 快速开始（后端）
-
-环境要求：JDK 21、Maven 3.9.x、MySQL 8.x。详细说明见 [后端 README](backend/README.md)。
-
-```powershell
-# 1. 初始化数据库（在仓库根目录执行）
-mysql -uroot -p < deploy/sql/001_schema.sql
-mysql -uroot -p campus_loop < deploy/sql/002_seed.sql
-
-# 2. 运行后端测试与打包
-cd backend
-mvn verify
-mvn package
-
-# 3. 使用本地 MySQL 连接启动（按需覆盖环境变量）
-$env:CAMPUS_LOOP_DB_PASSWORD = "你的本地密码"
-$env:CAMPUS_LOOP_JWT_SECRET = "至少32字节的本地开发密钥"
-mvn spring-boot:run
-```
-
-可覆盖的主要环境变量：
-
-| 变量 | 说明 |
-|---|---|
-| `CAMPUS_LOOP_DB_URL` | JDBC 地址，默认 `jdbc:mysql://localhost:3306/campus_loop?...` |
-| `CAMPUS_LOOP_DB_USERNAME` / `CAMPUS_LOOP_DB_PASSWORD` | 数据库用户名 / 密码，默认 `root` / 空 |
-| `CAMPUS_LOOP_SERVER_PORT` | HTTP 端口，默认 `8080` |
-| `CAMPUS_LOOP_JWT_SECRET` | JWT 签名密钥，至少 32 字节；生产环境必须覆盖 |
-| `CAMPUS_LOOP_JWT_EXPIRE_MINUTES` | Token 有效期（分钟），默认 `720` |
-| `CAMPUS_LOOP_UPLOAD_DIR` | 上传目录，默认 `./uploads` |
-
-启动后可访问：
-
-- 健康检查：`GET http://localhost:8080/api/v1/health`
-- OpenAPI：`http://localhost:8080/v3/api-docs`
-- Swagger UI：`http://localhost:8080/swagger-ui.html`
-
-认证边界：公共层提供 `JwtTokenService.generate(LoginUser)` 签发工具、JWT 校验、当前用户解析和角色校验；不提供注册、登录、刷新或用户管理等 HTTP 接口。A 域的登录接口调用 `generate`，并实现 `UserStatusValidator` 供拦截器校验账号状态。JWT claim 约定与模块说明见 [后端 README](backend/README.md)。
-
-本地凭据放在被忽略的 `application-local.yml` 或环境变量中，不要提交真实密码、JWT 密钥或 Token。
 
 ## 协作与计划
 
 - [团队协作与接口约定 v1.0](docs/planning/团队协作与接口约定_v1.0.md)
 - [项目倒排计划 v1.0](docs/planning/项目倒排计划_v1.0.md)
-- AI 使用记录：`docs/ai/`
 
 最终交付节点：2026-12-30 17:00 功能冻结，2026-12-31 09:30 代码冻结，2026-12-31 11:30 前提交；31 日下午答辩。
 
 ## 当前状态
 
-- 2026-12-28：后端公共脚手架与 D 域（会员、模拟支付、运营统计）已通过 PR 合并；公共层提供 JWT 签发工具 `JwtTokenService.generate`（供 A 域登录调用），不包含注册、登录等 HTTP 接口。
-- 各业务域（账户/商品/交易等）以仓库 Issue 和各域 PR 的合并状态为准；尚未合并的能力不视为已完成。
-- 后端构建、测试与数据库启动步骤见上；性能与并发测试材料后续放在 `tests/performance/`、`docs/test/`。
+- 2026-12-28：已完成分工与计划确认，正在建立仓库初始文档，等待公共脚手架。

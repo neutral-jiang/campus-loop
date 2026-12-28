@@ -80,8 +80,7 @@ mvn spring-boot:run
 - 权限：控制器或方法上使用 `@RequireRole({"ADMIN"})` 等限定角色；业务层仍须校验数据归属。
 - 当前用户：控制器方法参数使用 `@CurrentUser LoginUser user`。
 - 账号停用校验：A 域实现 `UserStatusValidator` Bean 后，拦截器会自动拒绝已停用账号的 Token。
-- JWT 签发由 A 域登录接口调用 `JwtTokenService.generate(LoginUser)`；其他模块只校验，不重复签发。公共层不提供注册、登录等 HTTP 接口。
-- Token payload 约定：`sub` 为用户 ID 字符串，`username`、`role` 为用户信息，`iss` 为配置的 issuer，`exp` 为过期时间；HMAC 密钥由 `secret` 的 UTF-8 字节生成。
+- JWT 签发由 A 域的登录接口调用 `JwtTokenService.generate(LoginUser)`；其他模块只校验，不重复签发。
 
 ## 相关代码入口
 

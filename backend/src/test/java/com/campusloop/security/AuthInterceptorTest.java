@@ -69,6 +69,33 @@ class AuthInterceptorTest {
     }
 
     @Test
+    void missingValidatorRejectsToken() throws Exception {
+        AuthInterceptor failClosed = new AuthInterceptor(jwtTokenService, provider(null));
+        String token = jwtTokenService.generate(new LoginUser(5L, "dave", "USER"));
+
+        assertThatThrownBy(() -> failClosed.preHandle(requestWithToken(token),
+                new MockHttpServletResponse(), handler("secured")))
+                .isInstanceOf(BusinessException.class)
+                .satisfies(ex -> assertThat(((BusinessException) ex).getCode()).isEqualTo(401));
+    }
+
+    @Test
+    void validatorFailureRejectsToken() throws Exception {
+        AuthInterceptor failClosed = new AuthInterceptor(jwtTokenService, provider(new UserStatusValidator() {
+            @Override
+            public boolean isEnabled(Long userId) {
+                throw new IllegalStateException("validator unavailable");
+            }
+        }));
+        String token = jwtTokenService.generate(new LoginUser(6L, "erin", "USER"));
+
+        assertThatThrownBy(() -> failClosed.preHandle(requestWithToken(token),
+                new MockHttpServletResponse(), handler("secured")))
+                .isInstanceOf(BusinessException.class)
+                .satisfies(ex -> assertThat(((BusinessException) ex).getCode()).isEqualTo(401));
+    }
+
+    @Test
     void wrongRoleReturns403() throws Exception {
         String token = jwtTokenService.generate(new LoginUser(3L, "carol", "USER"));
         MockHttpServletRequest request = requestWithToken(token);

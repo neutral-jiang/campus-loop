@@ -6,12 +6,14 @@ import com.campusloop.membership.enums.MembershipOrderStatus;
 import com.campusloop.membership.mapper.MembershipOrderMapper;
 import com.campusloop.security.JwtTokenService;
 import com.campusloop.security.LoginUser;
+import com.campusloop.support.TestSecurityConfig;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -22,7 +24,6 @@ import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -32,6 +33,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@Import(TestSecurityConfig.class)
 @Transactional
 class MembershipFlowIntegrationTest {
 
@@ -52,7 +54,7 @@ class MembershipFlowIntegrationTest {
         return mockMvc.perform(post("/api/v1/membership/orders")
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"planCode\":\"YEARLY\",\"amount\":\"0.01\"}"))
+                        .content("{\"planCode\":\"MONTHLY\",\"amount\":\"0.01\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(0))
                 .andExpect(jsonPath("$.data.status").value("PENDING"))
@@ -77,10 +79,10 @@ class MembershipFlowIntegrationTest {
     void plansPublicAndUnknownPlanRejected() throws Exception {
         mockMvc.perform(get("/api/v1/membership/plans"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data[0].planCode").value("YEARLY"))
-                .andExpect(jsonPath("$.data[0].planName").value("年度会员"))
-                .andExpect(jsonPath("$.data[0].amount").value("99.00"))
-                .andExpect(jsonPath("$.data[0].durationDays").value(365));
+                .andExpect(jsonPath("$.data[0].planCode").value("MONTHLY"))
+                .andExpect(jsonPath("$.data[0].planName").value("月度会员"))
+                .andExpect(jsonPath("$.data[0].amount").value("9.90"))
+                .andExpect(jsonPath("$.data[0].durationDays").value(30));
 
         mockMvc.perform(post("/api/v1/membership/orders")
                         .header("Authorization", "Bearer " + token(101L, "USER"))
@@ -92,7 +94,7 @@ class MembershipFlowIntegrationTest {
 
         mockMvc.perform(post("/api/v1/membership/orders")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"planCode\":\"YEARLY\"}"))
+                        .content("{\"planCode\":\"MONTHLY\"}"))
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code").value(401));
     }
@@ -103,7 +105,7 @@ class MembershipFlowIntegrationTest {
         JsonNode created = body(createOrder(userToken));
         String orderId = created.path("data").path("id").asText();
 
-        assertEquals("99.00", created.path("data").path("amount").asText());
+        assertEquals("9.90", created.path("data").path("amount").asText());
         assertEquals("101", created.path("data").path("userId").asText());
         assertFalse(created.path("data").path("id").isNumber(), "接口约定 ID 对外为字符串");
 
@@ -159,7 +161,7 @@ class MembershipFlowIntegrationTest {
         mockMvc.perform(get("/api/v1/admin/analytics/overview")
                         .header("Authorization", "Bearer " + adminToken))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.membershipRevenue").value("99.00"))
+                .andExpect(jsonPath("$.data.membershipRevenue").value("9.90"))
                 .andExpect(jsonPath("$.data.membershipOrderCount").value(1))
                 .andExpect(jsonPath("$.data.metricsAvailable").value(false));
 
@@ -174,7 +176,7 @@ class MembershipFlowIntegrationTest {
     }
 
     @Test
-    void failedPaymentThenSuccessWorks() throws Exception {
+    void failedPaymentIsTerminalAndCannotBeRetried() throws Exception {
         String userToken = token(201L, "MERCHANT");
         JsonNode created = body(createOrder(userToken));
         String orderId = created.path("data").path("id").asText();
@@ -183,19 +185,75 @@ class MembershipFlowIntegrationTest {
         assertEquals("FAILED", failed.path("data").path("status").asText());
         assertTrue(failed.path("data").path("validUntil").isNull());
 
+        mockMvc.perform(post("/api/v1/membership/orders/{id}/pay", orderId)
+                        .header("Authorization", "Bearer " + userToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"result\":\"SUCCESS\"}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value(409));
+
+        mockMvc.perform(post("/api/v1/membership/orders/{id}/pay", orderId)
+                        .header("Authorization", "Bearer " + userToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"result\":\"FAILED\"}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value(409));
+
         mockMvc.perform(get("/api/v1/membership/me")
                         .header("Authorization", "Bearer " + userToken))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.active").value(false));
 
-        JsonNode paid = body(pay(userToken, orderId, "SUCCESS"));
-        assertEquals("PAID", paid.path("data").path("status").asText());
-        assertNotNull(paid.path("data").path("validUntil").asText());
+        mockMvc.perform(get("/api/v1/membership/orders/{id}", orderId)
+                        .header("Authorization", "Bearer " + userToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.status").value("FAILED"));
+    }
+
+    @Test
+    void pendingOrderCanBeCancelledAndThenCannotBePaid() throws Exception {
+        String userToken = token(301L, "USER");
+        String otherToken = token(302L, "USER");
+        String orderId = body(createOrder(userToken)).path("data").path("id").asText();
+
+        mockMvc.perform(post("/api/v1/membership/orders/{id}/cancel", orderId)
+                        .header("Authorization", "Bearer " + otherToken))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value(403));
+
+        mockMvc.perform(post("/api/v1/membership/orders/{id}/cancel", orderId)
+                        .header("Authorization", "Bearer " + userToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.status").value("CANCELLED"));
+
+        mockMvc.perform(post("/api/v1/membership/orders/{id}/cancel", orderId)
+                        .header("Authorization", "Bearer " + userToken))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value(409));
+
+        mockMvc.perform(post("/api/v1/membership/orders/{id}/pay", orderId)
+                        .header("Authorization", "Bearer " + userToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"result\":\"SUCCESS\"}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value(409));
 
         mockMvc.perform(get("/api/v1/membership/me")
                         .header("Authorization", "Bearer " + userToken))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.active").value(true));
+                .andExpect(jsonPath("$.data.active").value(false));
+    }
+
+    @Test
+    void paidOrderCannotBeCancelled() throws Exception {
+        String userToken = token(303L, "USER");
+        String orderId = body(createOrder(userToken)).path("data").path("id").asText();
+        pay(userToken, orderId, "SUCCESS");
+
+        mockMvc.perform(post("/api/v1/membership/orders/{id}/cancel", orderId)
+                        .header("Authorization", "Bearer " + userToken))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value(409));
     }
 
     @Test
@@ -211,7 +269,7 @@ class MembershipFlowIntegrationTest {
 
         assertEquals(TimeUtils.format(firstExpiry),
                 secondPaid.path("data").path("validFrom").asText());
-        assertEquals(TimeUtils.format(firstExpiry.plusDays(365)),
+        assertEquals(TimeUtils.format(firstExpiry.plusDays(30)),
                 secondPaid.path("data").path("validUntil").asText());
     }
 
@@ -261,7 +319,7 @@ class MembershipFlowIntegrationTest {
         mockMvc.perform(post("/api/v1/membership/orders")
                         .header("Authorization", "Bearer " + adminToken)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"planCode\":\"YEARLY\"}"))
+                        .content("{\"planCode\":\"MONTHLY\"}"))
                 .andExpect(status().isForbidden());
     }
 }

@@ -58,10 +58,11 @@ mvn spring-boot:run
 
 | 方法 | 路径 | 权限 | 说明 |
 |---|---|---|---|
-| GET | `/api/v1/membership/plans` | 公开 | 会员套餐列表，当前仅 YEARLY |
+| GET | `/api/v1/membership/plans` | 公开 | 会员套餐列表，当前仅 MONTHLY（9.90 元/30 天） |
 | GET | `/api/v1/membership/me` | 登录 | 当前用户会员有效性 |
 | POST | `/api/v1/membership/orders` | USER/MERCHANT | 创建会员订单，金额与时长由服务端套餐决定 |
-| POST | `/api/v1/membership/orders/{orderId}/pay` | USER/MERCHANT | 模拟支付，`result=SUCCESS/FAILED`；成功支付重复调用幂等 |
+| POST | `/api/v1/membership/orders/{orderId}/pay` | USER/MERCHANT | 模拟支付，`result=SUCCESS/FAILED`；PAID 重复调用幂等，FAILED/CANCELLED 返回 409 |
+| POST | `/api/v1/membership/orders/{orderId}/cancel` | 订单所有者 | 取消 PENDING 会员订单；其他状态返回 409 |
 | GET | `/api/v1/membership/orders` | USER/MERCHANT | 当前用户会员订单分页 |
 | GET | `/api/v1/admin/membership/orders` | ADMIN | 全部会员订单分页 |
 | GET | `/api/v1/admin/analytics/overview` | ADMIN | 运营概览，可按 `from`/`to` 传日期 |
@@ -79,7 +80,7 @@ mvn spring-boot:run
 - 认证：除 `@PublicEndpoint` 标记的接口外，`/api/**` 默认要求 `Authorization: Bearer <token>`。
 - 权限：控制器或方法上使用 `@RequireRole({"ADMIN"})` 等限定角色；业务层仍须校验数据归属。
 - 当前用户：控制器方法参数使用 `@CurrentUser LoginUser user`。
-- 账号停用校验：A 域实现 `UserStatusValidator` Bean 后，拦截器会自动拒绝已停用账号的 Token。
+- 账号停用校验：A 域必须实现 `UserStatusValidator` Bean；拦截器在 Bean 缺失或校验异常时按未认证（401）处理（fail-closed）。
 - JWT 签发由 A 域的登录接口调用 `JwtTokenService.generate(LoginUser)`；其他模块只校验，不重复签发。
 
 ## 相关代码入口

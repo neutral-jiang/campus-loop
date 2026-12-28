@@ -50,17 +50,16 @@ public class MockPaymentServiceImpl implements MockPaymentService {
             // 幂等：重复的成功支付直接返回原订单，不再次延长会员，也不重复计入收入。
             return MembershipOrderView.from(order);
         }
-        if (order.getStatus() == MembershipOrderStatus.CANCELLED) {
-            throw BusinessException.conflict("会员订单已取消，无法支付");
+        if (order.getStatus() != MembershipOrderStatus.PENDING) {
+            // FAILED/CANCELLED 是终态，不可再支付；需要继续购买时创建新订单。
+            throw BusinessException.conflict("当前会员订单状态不可支付，请新建订单");
         }
 
         LocalDateTime now = TimeUtils.now();
         if (outcome == PaymentOutcome.FAILED) {
-            if (order.getStatus() != MembershipOrderStatus.FAILED) {
-                order.setStatus(MembershipOrderStatus.FAILED);
-                order.setUpdatedAt(now);
-                membershipOrderMapper.updateById(order);
-            }
+            order.setStatus(MembershipOrderStatus.FAILED);
+            order.setUpdatedAt(now);
+            membershipOrderMapper.updateById(order);
             return MembershipOrderView.from(order);
         }
 

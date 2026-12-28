@@ -30,7 +30,7 @@ class AnalyticsServiceImplTest {
     void mergesProviderMetricsAndSortsHotCategories() {
         MembershipOrderMapper mapper = mock(MembershipOrderMapper.class);
         when(mapper.sumPaidAmount(any(LocalDateTime.class), any(LocalDateTime.class)))
-                .thenReturn(new BigDecimal("99.00"));
+                .thenReturn(new BigDecimal("9.90"));
         when(mapper.countPaid(any(LocalDateTime.class), any(LocalDateTime.class))).thenReturn(1L);
 
         PlatformMetricsProvider provider = new PlatformMetricsProvider() {
@@ -63,7 +63,7 @@ class AnalyticsServiceImplTest {
         assertEquals("2026-12-31", result.to());
         assertEquals(3, result.completedOrderCount());
         assertEquals("123.45", result.completedTradeAmount());
-        assertEquals("99.00", result.membershipRevenue());
+        assertEquals("9.90", result.membershipRevenue());
         assertEquals(1, result.membershipOrderCount());
         assertEquals("数码", result.hotCategories().get(0).categoryName());
         assertEquals("教材", result.hotCategories().get(1).categoryName());

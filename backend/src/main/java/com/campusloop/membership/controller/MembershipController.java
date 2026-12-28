@@ -70,6 +70,14 @@ public class MembershipController {
     }
 
     @RequireRole({"USER", "MERCHANT"})
+    @Operation(summary = "取消待支付会员订单", description = "仅订单所有者可取消 PENDING 订单；其他状态返回 409")
+    @PostMapping("/orders/{orderId}/cancel")
+    public ApiResponse<MembershipOrderView> cancel(@CurrentUser LoginUser user,
+                                                   @PathVariable Long orderId) {
+        return ApiResponse.ok(membershipService.cancelOrder(user.id(), orderId));
+    }
+
+    @RequireRole({"USER", "MERCHANT"})
     @Operation(summary = "查询我的当前会员资格")
     @GetMapping("/me")
     public ApiResponse<MembershipStatusView> myStatus(@CurrentUser LoginUser user) {

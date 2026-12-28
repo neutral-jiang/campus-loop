@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS membership_order (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     order_no VARCHAR(40) NOT NULL COMMENT '会员订单号，业务唯一',
     user_id BIGINT NOT NULL COMMENT '购买用户 ID（USER 或 MERCHANT 角色）',
-    plan_code VARCHAR(32) NOT NULL COMMENT '套餐编码，当前仅 YEARLY',
+    plan_code VARCHAR(32) NOT NULL COMMENT '套餐编码，当前仅 MONTHLY（9.90 元/30 天）',
     plan_name VARCHAR(64) NOT NULL COMMENT '套餐名称快照',
     amount DECIMAL(10, 2) NOT NULL COMMENT '模拟支付金额快照，单位元',
     duration_days INT NOT NULL COMMENT '购买后延长会员有效期的天数',

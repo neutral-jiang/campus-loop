@@ -16,6 +16,8 @@ public interface MembershipService extends MembershipQueryService {
 
     MembershipOrderView getOrder(Long userId, Long orderId);
 
+    MembershipOrderView cancelOrder(Long userId, Long orderId);
+
     PageResult<MembershipOrderView> listMyOrders(Long userId, String status, Integer page, Integer pageSize);
 
     MembershipStatusView getMyStatus(Long userId);

@@ -9,35 +9,19 @@ import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
-import java.time.Instant;
-import java.util.Date;
 
 /**
- * JWT 生成与校验的公共实现。登录接口由 A 域调用 generate，其他模块只调用 parse。
+ * JWT 校验的公共实现。Token 的注册、登录与签发属于 A 域，本类只负责验签和解析。
  */
 @Service
 public class JwtTokenService {
 
-    private final SecretKey signingKey;
+    private final SecretKey verificationKey;
     private final JwtProperties properties;
 
     public JwtTokenService(JwtProperties properties) {
         this.properties = properties;
-        this.signingKey = Keys.hmacShaKeyFor(properties.secret().getBytes(StandardCharsets.UTF_8));
-    }
-
-    public String generate(LoginUser user) {
-        Instant now = Instant.now();
-        Instant expiration = now.plusSeconds(properties.expireMinutes() * 60);
-        return Jwts.builder()
-                .subject(String.valueOf(user.id()))
-                .claim("username", user.username())
-                .claim("role", user.role())
-                .issuer(properties.issuer())
-                .issuedAt(Date.from(now))
-                .expiration(Date.from(expiration))
-                .signWith(signingKey)
-                .compact();
+        this.verificationKey = Keys.hmacShaKeyFor(properties.secret().getBytes(StandardCharsets.UTF_8));
     }
 
     public LoginUser parse(String token) {
@@ -46,7 +30,7 @@ public class JwtTokenService {
         }
         try {
             Claims claims = Jwts.parser()
-                    .verifyWith(signingKey)
+                    .verifyWith(verificationKey)
                     .requireIssuer(properties.issuer())
                     .build()
                     .parseSignedClaims(token)

@@ -9,14 +9,14 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class JwtTokenServiceTest {
 
     private static final String SECRET = "unit-test-secret-0123456789-abcdefghijklmnopqrstuvwxyz";
-    private final JwtTokenService service = new JwtTokenService(
-            new JwtProperties(SECRET, "campus-loop-test", 60));
+    private final JwtProperties properties = new JwtProperties(SECRET, "campus-loop-test", 60);
+    private final JwtTokenService service = new JwtTokenService(properties);
 
     @Test
-    void generateAndParseRoundTrip() {
+    void parseIssuedTokenRoundTrip() {
         LoginUser source = new LoginUser(42L, "gaoze", "MERCHANT");
 
-        String token = service.generate(source);
+        String token = TestJwtIssuer.issue(properties, source);
         LoginUser parsed = service.parse(token);
 
         assertThat(parsed).isEqualTo(source);
@@ -24,7 +24,7 @@ class JwtTokenServiceTest {
 
     @Test
     void tamperedTokenIsRejected() {
-        String token = service.generate(new LoginUser(1L, "user", "USER"));
+        String token = TestJwtIssuer.issue(properties, new LoginUser(1L, "user", "USER"));
         String tampered = token.substring(0, token.length() - 2) + "xx";
 
         assertThatThrownBy(() -> service.parse(tampered))

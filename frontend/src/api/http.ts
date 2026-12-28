@@ -36,13 +36,15 @@ http.interceptors.response.use(
   (error) => {
     const auth = useAuthStore()
     const status = error.response?.status
-    const message: string = error.response?.data?.message || '网络异常，请稍后重试'
+    // 403/其他错误优先显示后端返回的 message，后端没给再用兜底文案
+    const backendMessage: string | undefined = error.response?.data?.message
+    const fallback =
+      status === 403 ? '无权限执行该操作' : '网络异常，请稍后重试'
+    const message = backendMessage || fallback
 
     if (status === 401) {
       auth.logout()
       window.location.href = '/login'
-    } else if (status === 403) {
-      ElMessage.error('无权限执行该操作')
     } else {
       ElMessage.error(message)
     }

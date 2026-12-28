@@ -1,1 +1,0 @@
-{"root":["./src/app.vue","./src/env.d.ts","./src/main.ts","./src/api/http.ts","./src/layouts/mainlayout.vue","./src/router/index.ts","./src/stores/auth.ts","./src/views/login.vue","./src/views/item/itemdetail.vue","./src/views/item/itemlist.vue"],"version":"6.0.3+3.4.5:792e6724a04c8718"}

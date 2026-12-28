@@ -4,7 +4,7 @@
 - 日期：2026-12-28
 - 任务：Issue #3「搭建后端公共脚手架、JWT 校验与 OpenAPI」
 - AI 工具：DeepSeek Harness（模型 `deepseek-flash`）
-- 相关分支/PR：`feat/infra-01-backend-foundation`（PR #21，已合并）；`feat/infra-01-docs`（公共层文档与边界收尾）
+- 相关分支/PR：`feat/infra-01-backend-foundation`（PR #21，已合并）；`feat/infra-01-docs`（PR #22，公共层文档与边界收尾，待评审）
 
 ## AI 参与内容
 
@@ -46,4 +46,4 @@
 
 - A/B/C 域业务（注册登录、商品、交易订单等）不在本次公共层范围内，应以各域 PR 合并状态为准。
 - 本次未执行 Hyper-V/Docker 部署；部署属于后续任务。
-- 当前 GitHub PR #21 的评审记录为空；Issue 关闭前仍需满足非作者评审要求。
+- 当前 GitHub PR #21 的评审记录为空（已由维护者合并）；PR #22 已请求 `neutral-jiang` 评审，Issue 关闭前仍需满足非作者评审要求。

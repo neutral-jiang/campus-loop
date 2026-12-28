@@ -53,7 +53,7 @@ mvn spring-boot:run
 - OpenAPI：`http://localhost:8080/v3/api-docs`
 - Swagger UI：`http://localhost:8080/swagger-ui.html`
 
-认证边界：公共层只做 JWT 校验、当前用户解析和角色校验；注册、登录、Token 签发由 A 域实现。JWT claim 约定与模块说明见 [后端 README](backend/README.md)。
+认证边界：公共层提供 `JwtTokenService.generate(LoginUser)` 签发工具、JWT 校验、当前用户解析和角色校验；不提供注册、登录、刷新或用户管理等 HTTP 接口。A 域的登录接口调用 `generate`，并实现 `UserStatusValidator` 供拦截器校验账号状态。JWT claim 约定与模块说明见 [后端 README](backend/README.md)。
 
 本地凭据放在被忽略的 `application-local.yml` 或环境变量中，不要提交真实密码、JWT 密钥或 Token。
 
@@ -67,6 +67,6 @@ mvn spring-boot:run
 
 ## 当前状态
 
-- 2026-12-28：后端公共脚手架与 D 域（会员、模拟支付、运营统计）已通过 PR 合并；公共层不包含注册、登录或 Token 签发。
+- 2026-12-28：后端公共脚手架与 D 域（会员、模拟支付、运营统计）已通过 PR 合并；公共层提供 JWT 签发工具 `JwtTokenService.generate`（供 A 域登录调用），不包含注册、登录等 HTTP 接口。
 - 各业务域（账户/商品/交易等）以仓库 Issue 和各域 PR 的合并状态为准；尚未合并的能力不视为已完成。
 - 后端构建、测试与数据库启动步骤见上；性能与并发测试材料后续放在 `tests/performance/`、`docs/test/`。

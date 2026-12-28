@@ -28,6 +28,7 @@ tests/performance/
 ├─ *.jmx                         7 个可直接用 JMeter 5.6 打开的计划（由脚本生成，文本 diff 可评审）
 ├─ data/test-data.csv            200 个独立测试账号，格式 username,password,itemId,membershipOrderId
 ├─ scripts/generate-jmx.mjs      重新生成 JMX（改动计划后执行）
+├─ scripts/summarize-jtl.mjs     按目标接口 label 汇总 JTL 指标（P90/TPS/响应码）
 ├─ sql/prepare-data.sql          准备 200 账号/200 普通商品/同商品测试商品/200 有效会员/201 待支付会员单
 ├─ sql/verify.sql                下单与支付前后数据库核对 SQL
 └─ results/                      原始 JTL、HTML 报告、数据库输出；执行前保持为空
@@ -150,7 +151,21 @@ $common = @('-n', '-Jhost=localhost', '-Jport=18080')
 & $jm -g tests/performance/results/login-50.jtl -o tests/performance/results/login-50-report
 ```
 
-报告的 `statistics.json` 和页面中的 Avg、P90、TPS、Error% 是 `docs/test/performance.md` 的引用来源；同时保留原始 JTL。
+报告的 `statistics.json` 和页面中的 Avg、P90、TPS、Error% 是报告参考；同时保留原始 JTL。
+
+### 7.4 按目标接口核对指标
+
+下单/支付/统计计划包含登录准备请求，直接看整个报告的总体数值会把登录成本混入目标接口。建议用仓库内脚本按 JTL 的 label 过滤，输出样本数、平均响应时间、P90、TPS、JMeter 错误率和响应码分布：
+
+```powershell
+node tests/performance/scripts/summarize-jtl.mjs tests/performance/results/orders-100.jtl --label=/api/v1/orders
+node tests/performance/scripts/summarize-jtl.mjs tests/performance/results/same-item-100.jtl --label=/api/v1/orders
+node tests/performance/scripts/summarize-jtl.mjs tests/performance/results/payment-idempotency-100.jtl --label=/pay
+```
+
+- P90 采用 nearest-rank（向上取整的名次），TPS = 匹配样本数 / 首尾实际耗时秒数；
+- `same-item` 目标接口的响应码必须显示 `200:1,409:<线程数-1>`；脚本的 `jmeterFailures` 为 0 不代表业务通过，因为计划启用了 `assume_success`；
+- 将脚本输出与原始 JTL 一并保留，避免手工抄错数值。
 
 ## 8. 证据清单
 
@@ -158,6 +173,7 @@ $common = @('-n', '-Jhost=localhost', '-Jport=18080')
 
 - 原始 `.jtl`；
 - JMeter 生成的 HTML/`statistics.json` 聚合报告；
+- `summarize-jtl.mjs` 的目标接口指标输出（含响应码分布）；
 - 数据库执行前后的 `verify.sql` 输出；
 - 执行时间、Git 提交、线程数、Ramp-up、持续时间、循环数、主机和端口；
 - 失败请求与原因（如有）。

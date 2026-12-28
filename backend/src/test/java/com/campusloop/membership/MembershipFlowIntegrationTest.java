@@ -4,9 +4,8 @@ import com.campusloop.common.util.TimeUtils;
 import com.campusloop.membership.entity.MembershipOrder;
 import com.campusloop.membership.enums.MembershipOrderStatus;
 import com.campusloop.membership.mapper.MembershipOrderMapper;
-import com.campusloop.security.JwtProperties;
+import com.campusloop.security.JwtTokenService;
 import com.campusloop.security.LoginUser;
-import com.campusloop.security.TestJwtIssuer;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -41,12 +40,12 @@ class MembershipFlowIntegrationTest {
     @Autowired
     private ObjectMapper objectMapper;
     @Autowired
-    private JwtProperties jwtProperties;
+    private JwtTokenService jwtTokenService;
     @Autowired
     private MembershipOrderMapper membershipOrderMapper;
 
     private String token(long userId, String role) {
-        return TestJwtIssuer.issue(jwtProperties, new LoginUser(userId, "user-" + userId, role));
+        return jwtTokenService.generate(new LoginUser(userId, "user-" + userId, role));
     }
 
     private MvcResult createOrder(String token) throws Exception {

@@ -15,11 +15,9 @@
 5. 补充根 README、根 `.gitignore`、后端 README 和本 AI 使用记录。
 6. 使用本机 JDK 21 / Maven 3.9.9 执行测试、打包和 MySQL 8.0.28 实跑验证；使用 GitHub API 创建 PR。
 
-## 边界修正
+## 边界说明
 
-协作约定 §认证边界明确：高泽只做 JWT 校验基础设施，郭浚文负责注册登录、Token 签发和角色业务权限。复核时发现公共层原有的 `JwtTokenService.generate` 属于签发能力，已在 `feat/infra-01-docs` 分支删除；生产代码仅保留 `parse`。测试使用 `src/test/java/com/campusloop/security/TestJwtIssuer.java` 生成测试 Token，不进入生产代码。
-
-A 域签发 Token 时使用公共配置 `JwtProperties`，claim 格式与后端 README 一致。
+按 DES-01《最小开工契约 v0.1》冻结的认证签名，公共层保留 `JwtTokenService.generate(LoginUser)`，供 A 域登录接口调用；公共层不提供注册、登录等 HTTP 接口。复核时曾按口头边界理解误删 `generate`，发现与 PR #20 契约冲突后已恢复，测试也恢复为调用 `generate`，不再保留测试专用签发器。A 域通过 `JwtProperties` 的密钥、issuer 和过期时间保持 claim 格式一致。
 
 ## 已实际执行的验证（AI 代理，非人工）
 
@@ -40,7 +38,7 @@ A 域签发 Token 时使用公共配置 `JwtProperties`，claim 格式与后端 
 ## 人工验证与修改记录
 
 - [ ] 高泽按根 README 的“快速开始（后端）”在本机复跑 `mvn verify` 并确认测试结果。
-- [ ] 高泽确认公共层与 A 域 Token 签发边界（公共层无注册、登录、签发接口）。
+- [ ] 高泽确认公共层与 A 域 Token 签发边界（公共层提供 `generate` 工具，不提供注册/登录 HTTP 接口）。
 - [ ] 高泽检查根 README、根 `.gitignore` 与后端说明，确认无真实密钥入库。
 - 说明：以上人工项在提交前如尚未勾选，应视为尚未完成；不得将 AI 自动执行等同于人工复核。非作者评审记录以 GitHub PR 为准。
 

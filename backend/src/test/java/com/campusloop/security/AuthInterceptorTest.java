@@ -18,15 +18,13 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class AuthInterceptorTest {
 
     private static final String SECRET = "unit-test-secret-0123456789-abcdefghijklmnopqrstuvwxyz";
-    private JwtProperties jwtProperties;
     private JwtTokenService jwtTokenService;
     private Set<Long> disabledUserIds;
     private AuthInterceptor interceptor;
 
     @BeforeEach
     void setUp() {
-        jwtProperties = new JwtProperties(SECRET, "campus-loop-test", 60);
-        jwtTokenService = new JwtTokenService(jwtProperties);
+        jwtTokenService = new JwtTokenService(new JwtProperties(SECRET, "campus-loop-test", 60));
         disabledUserIds = Set.of();
         interceptor = new AuthInterceptor(jwtTokenService, provider(new UserStatusValidator() {
             @Override
@@ -48,7 +46,7 @@ class AuthInterceptorTest {
     @Test
     void validTokenSetsCurrentUser() throws Exception {
         LoginUser user = new LoginUser(1L, "alice", "USER");
-        String token = TestJwtIssuer.issue(jwtProperties, user);
+        String token = jwtTokenService.generate(user);
         MockHttpServletRequest request = requestWithToken(token);
 
         boolean allowed = interceptor.preHandle(request, new MockHttpServletResponse(), handler("secured"));
@@ -61,7 +59,7 @@ class AuthInterceptorTest {
 
     @Test
     void disabledAccountReturns401() throws Exception {
-        String token = TestJwtIssuer.issue(jwtProperties, new LoginUser(2L, "bob", "MERCHANT"));
+        String token = jwtTokenService.generate(new LoginUser(2L, "bob", "MERCHANT"));
         disabledUserIds = Set.of(2L);
         MockHttpServletRequest request = requestWithToken(token);
 
@@ -72,7 +70,7 @@ class AuthInterceptorTest {
 
     @Test
     void wrongRoleReturns403() throws Exception {
-        String token = TestJwtIssuer.issue(jwtProperties, new LoginUser(3L, "carol", "USER"));
+        String token = jwtTokenService.generate(new LoginUser(3L, "carol", "USER"));
         MockHttpServletRequest request = requestWithToken(token);
 
         assertThatThrownBy(() -> interceptor.preHandle(request, new MockHttpServletResponse(), handler("adminOnly")))
@@ -82,7 +80,7 @@ class AuthInterceptorTest {
 
     @Test
     void matchingRoleIsAllowed() throws Exception {
-        String token = TestJwtIssuer.issue(jwtProperties, new LoginUser(4L, "admin", "ADMIN"));
+        String token = jwtTokenService.generate(new LoginUser(4L, "admin", "ADMIN"));
         MockHttpServletRequest request = requestWithToken(token);
 
         assertThat(interceptor.preHandle(request, new MockHttpServletResponse(), handler("adminOnly"))).isTrue();

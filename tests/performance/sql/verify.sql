@@ -61,6 +61,13 @@ SELECT id, order_no, status, amount, duration_days,
 FROM membership_order
 WHERE id = 9999;
 
+-- 该用户全部 PAID 记录：把 9999 的 valid_from/valid_until 与支付前基线逐项对照，
+-- 确认只新增一次 30 天延期（不出现多个 9999 或重复顺延）。
+SELECT id, status, amount, duration_days, valid_from, valid_until, paid_at
+FROM membership_order
+WHERE user_id = 9001 AND status = 'PAID'
+ORDER BY id;
+
 -- 幂等核心断言：9999 的 valid_until 相比支付前只增加 30 天，且 paid_at 非空。
 -- 若上一步记录了支付前有效期末日 base_until，则期望为 base_until + INTERVAL 30 DAY。
 -- 100 个并发请求应全部返回 200（幂等返回同一成功结果），不能出现新的会员订单、

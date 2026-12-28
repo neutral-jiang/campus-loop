@@ -84,7 +84,7 @@
 待填字段：
 
 - JMeter：200 响应数、非 200 响应数、JTL 路径；
-- 数据库：订单 `9999` 状态、`paid_amount`、`paid_at`、`valid_from`/`valid_until` 前后对比、该用户会员有效期；
+- 数据库：订单 `9999` 状态、`amount`、`paid_at`、`valid_from`/`valid_until` 前后对比、该用户会员有效期；
 - 结论：是否只支付一次、只延期 30 天、只计一笔 9.90 元。
 
 ## 5. 待执行步骤
@@ -93,7 +93,7 @@
 2. 构建并启动后端（JDK 21），确认连接真实 MySQL；
 3. 执行 `deploy/sql/001_schema.sql`、`002_seed.sql` 和 [`tests/performance/sql/prepare-data.sql`](../../tests/performance/sql/prepare-data.sql)；
 4. 执行 `node tests/performance/scripts/generate-jmx.mjs`；
-5. 先跑 50、100 并发基线，稳定后再尝试 200 并发；保存原始 JTL、HTML 报告和 `statistics.json`；
+5. 先跑 50、100 并发基线，稳定后再尝试 200 并发；下单/支付类计划每次运行前重新执行 `prepare-data.sql` 重置预留数据；保存原始 JTL、HTML 报告和 `statistics.json`；
 6. 跑两个定向测试；执行 [`tests/performance/sql/verify.sql`](../../tests/performance/sql/verify.sql) 并保存前后输出；
 7. 把真实结果填入第 4 节，在 Issue #13 记录阻塞、失败、修复和复测；提交 PR 并由非作者评审。
 

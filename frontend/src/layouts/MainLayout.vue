@@ -4,6 +4,7 @@
       <div class="logo" @click="router.push('/items')">校园环线</div>
       <el-menu mode="horizontal" :router="true" :default-active="activeMenu" class="main-menu">
         <el-menu-item index="/items">商品广场</el-menu-item>
+        <el-menu-item v-if="auth.role === 'USER' || auth.role === 'MERCHANT'" index="/membership">会员中心</el-menu-item>
         <el-menu-item index="/announcements">公告</el-menu-item>
         <template v-if="auth.role === 'ADMIN'">
           <el-menu-item index="/admin/users">用户管理</el-menu-item>
@@ -38,6 +39,7 @@ const activeMenu = computed(() => {
   if (route.path.startsWith('/admin/users')) return '/admin/users'
   if (route.path.startsWith('/admin/announcements')) return '/admin/announcements'
   if (route.path.startsWith('/announcements')) return '/announcements'
+  if (route.path.startsWith('/membership')) return '/membership'
   return '/items'
 })
 

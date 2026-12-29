@@ -37,6 +37,12 @@ const router = createRouter({
           meta: { public: true },
         },
         {
+          path: 'membership',
+          name: 'MembershipCenter',
+          component: () => import('@/views/membership/MembershipCenter.vue'),
+          meta: { roles: ['USER', 'MERCHANT'] },
+        },
+        {
           path: 'announcements',
           name: 'AnnouncementList',
           component: () => import('@/views/announcement/AnnouncementList.vue'),

@@ -100,3 +100,19 @@ CREATE TABLE item_image (
     created_at DATETIME NOT NULL,
     updated_at DATETIME NOT NULL
 );
+
+-- #7 B 域评价表（H2 MySQL 模式，供集成测试）
+DROP TABLE IF EXISTS review;
+
+CREATE TABLE review (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    order_id BIGINT NOT NULL,
+    item_id BIGINT NOT NULL,
+    reviewer_id BIGINT NOT NULL,
+    seller_id BIGINT NOT NULL,
+    rating TINYINT NOT NULL,
+    content VARCHAR(1000) NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    CONSTRAINT uk_review_order UNIQUE (order_id)
+);

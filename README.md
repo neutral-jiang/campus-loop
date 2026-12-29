@@ -22,9 +22,12 @@
 
 ```powershell
 # 以下命令均从仓库根目录开始执行；cmd /c 用于让 PowerShell 支持 < 重定向
-# 1. 初始化数据库
+# 1. 初始化数据库（全新库；001_schema.sql 已包含 conversation 唯一键）
 cmd /c "mysql -uroot -p < deploy\sql\001_schema.sql"
 cmd /c "mysql -uroot -p campus_loop < deploy\sql\002_seed.sql"
+
+# 已有库升级（2026-12-29 前创建、尚无 conversation 唯一键时执行一次）
+cmd /c "mysql -uroot -p campus_loop < deploy\sql\conversation_unique.sql"
 
 # 2. 运行后端测试与打包
 cd backend

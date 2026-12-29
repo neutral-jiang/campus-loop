@@ -1,11 +1,11 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { useAuthStore, type Role } from '@/stores/auth'
+import { useAuthStore } from '@/stores/auth'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     {
-      path: '/login',
+      path: '/Login',
       name: 'Login',
       component: () => import('@/views/Login.vue'),
       meta: { public: true },
@@ -20,9 +20,22 @@ const router = createRouter({
       path: '/',
       component: () => import('@/layouts/MainLayout.vue'),
       children: [
-        { path: '', redirect: '/items' },
-        { path: 'items', name: 'ItemList', component: () => import('@/views/item/ItemList.vue'), meta: { public: true } },
-        { path: 'items/:id', name: 'ItemDetail', component: () => import('@/views/item/ItemDetail.vue'), meta: { public: true } },
+        {
+          path: '',
+          redirect: '/items',
+        },
+        {
+          path: 'items',
+          name: 'ItemList',
+          component: () => import('@/views/item/ItemList.vue'),
+          meta: { public: true },
+        },
+        {
+          path: 'items/:id',
+          name: 'ItemDetail',
+          component: () => import('@/views/item/ItemDetail.vue'),
+          meta: { public: true },
+        },
         {
           path: 'announcements',
           name: 'AnnouncementList',
@@ -35,7 +48,11 @@ const router = createRouter({
           component: () => import('@/views/announcement/AnnouncementDetail.vue'),
           meta: { public: true },
         },
-        { path: 'admin', redirect: '/admin/users', meta: { roles: ['ADMIN'] } },
+        {
+          path: 'admin',
+          redirect: '/admin/users',
+          meta: { roles: ['ADMIN'] },
+        },
         {
           path: 'admin/users',
           name: 'AdminUsers',
@@ -47,6 +64,24 @@ const router = createRouter({
           name: 'AdminAnnouncements',
           component: () => import('@/views/admin/AdminAnnouncements.vue'),
           meta: { roles: ['ADMIN'] },
+        },
+        {
+          path: 'my/items',
+          name: 'MyItems',
+          component: () => import('@/views/item/MyItems.vue'),
+          meta: { public: false, role: 'MERCHANT' },
+        },
+        {
+          path: 'items/new',
+          name: 'ItemCreate',
+          component: () => import('@/views/item/ItemForm.vue'),
+          meta: { public: false, role: 'MERCHANT' },
+        },
+        {
+          path: 'items/:id/edit',
+          name: 'ItemEdit',
+          component: () => import('@/views/item/ItemForm.vue'),
+          meta: { public: false, role: 'MERCHANT' },
         },
       ],
     },
@@ -72,13 +107,16 @@ router.beforeEach((to) => {
   if (to.meta.public) {
     return true
   }
-  if (!auth.isLoggedIn) {
-    return { path: '/login', query: { redirect: to.fullPath } }
+
+  if (!auth.isLoggedIn()) {
+    return { path: '/Login', query: { redirect: to.fullPath } }
   }
+
   const roles = to.meta.roles as Role[] | undefined
   if (roles && roles.length > 0 && !roles.includes(auth.role as Role)) {
     return { path: '/403' }
   }
+
   return true
 })
 

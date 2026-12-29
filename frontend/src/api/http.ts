@@ -52,4 +52,14 @@ http.interceptors.response.use(
   },
 )
 
-export default http
+// 带泛型解包的请求方法封装：拦截器已返回 data，调用方直接拿到业务类型 T。
+// 保留 axios 原生 http 实例供特殊场景使用。
+export interface HttpClient {
+  get<T = unknown>(url: string, config?: Record<string, unknown>): Promise<T>
+  post<T = unknown>(url: string, data?: unknown, config?: Record<string, unknown>): Promise<T>
+  put<T = unknown>(url: string, data?: unknown, config?: Record<string, unknown>): Promise<T>
+  delete<T = unknown>(url: string, config?: Record<string, unknown>): Promise<T>
+}
+
+const httpClient = http as unknown as HttpClient
+export default httpClient

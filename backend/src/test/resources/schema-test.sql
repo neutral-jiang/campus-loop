@@ -61,3 +61,42 @@ CREATE TABLE announcement (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+-- #6 B 域商品表（H2 MySQL 模式，供集成测试）
+DROP TABLE IF EXISTS item_image;
+DROP TABLE IF EXISTS item;
+DROP TABLE IF EXISTS item_category;
+
+CREATE TABLE item_category (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    icon VARCHAR(100) NULL,
+    sort_order INT NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    CONSTRAINT uk_item_category_name UNIQUE (name)
+);
+
+CREATE TABLE item (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    seller_id BIGINT NOT NULL,
+    category_id BIGINT NULL,
+    title VARCHAR(120) NOT NULL,
+    summary VARCHAR(300) NULL,
+    description MEDIUMTEXT NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    condition_level VARCHAR(20) NOT NULL DEFAULT 'GOOD',
+    status VARCHAR(20) NOT NULL DEFAULT 'ON_SALE',
+    view_count INT NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL
+);
+
+CREATE TABLE item_image (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    item_id BIGINT NOT NULL,
+    image_url VARCHAR(255) NOT NULL,
+    sort_order INT NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL
+);

@@ -2,7 +2,7 @@
 -- 本文件镜像 PR #21 的实现基线 deploy/sql/001_schema.sql；两者不一致时以实现基线为准。
 -- MySQL 8.x / InnoDB / utf8mb4；共 11 张基线表（不含 user_membership、carbon_factor）。
 -- 会员资格由 membership_order.status=PAID 且 valid_until > 当前时间推导；续费与并发见最小开工契约 §5.4。
--- 执行方式：mysql -uroot -p < deploy/sql/001_schema.sql，再执行 002_seed.sql。
+-- 执行方式（从仓库根目录；PowerShell 用 cmd /c）：cmd /c "mysql -uroot -p < deploy\sql\001_schema.sql"，再执行 cmd /c "mysql -uroot -p campus_loop < deploy\sql\002_seed.sql"。
 
 -- Campus Loop 数据库基线（v0.1）
 -- 约定：MySQL 8.x、utf8mb4、表名小写单数、主键 BIGINT AUTO_INCREMENT。
@@ -125,6 +125,7 @@ CREATE TABLE IF NOT EXISTS conversation (
     last_message_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_conversation_item_buyer (item_id, buyer_id),
     KEY idx_conversation_buyer (buyer_id, updated_at),
     KEY idx_conversation_seller (seller_id, updated_at)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '买卖双方会话';

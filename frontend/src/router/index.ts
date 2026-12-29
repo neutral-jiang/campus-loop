@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { useAuthStore } from '@/stores/auth'
+import { useAuthStore, type Role } from '@/stores/auth'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -8,6 +8,12 @@ const router = createRouter({
       path: '/login',
       name: 'Login',
       component: () => import('@/views/Login.vue'),
+      meta: { public: true },
+    },
+    {
+      path: '/register',
+      name: 'Register',
+      component: () => import('@/views/Register.vue'),
       meta: { public: true },
     },
     {
@@ -22,20 +28,62 @@ const router = createRouter({
           name: 'MembershipCenter',
           component: () => import('@/views/membership/MembershipCenter.vue'),
           meta: { roles: ['USER', 'MERCHANT'] },
-          beforeEnter: () => {
-            const auth = useAuthStore()
-            return auth.role === 'USER' || auth.role === 'MERCHANT' ? true : { path: '/items' }
-          },
+        },
+        {
+          path: 'announcements',
+          name: 'AnnouncementList',
+          component: () => import('@/views/announcement/AnnouncementList.vue'),
+          meta: { public: true },
+        },
+        {
+          path: 'announcements/:id',
+          name: 'AnnouncementDetail',
+          component: () => import('@/views/announcement/AnnouncementDetail.vue'),
+          meta: { public: true },
+        },
+        { path: 'admin', redirect: '/admin/users', meta: { roles: ['ADMIN'] } },
+        {
+          path: 'admin/users',
+          name: 'AdminUsers',
+          component: () => import('@/views/admin/AdminUsers.vue'),
+          meta: { roles: ['ADMIN'] },
+        },
+        {
+          path: 'admin/announcements',
+          name: 'AdminAnnouncements',
+          component: () => import('@/views/admin/AdminAnnouncements.vue'),
+          meta: { roles: ['ADMIN'] },
         },
       ],
+    },
+    {
+      path: '/403',
+      name: 'Forbidden',
+      component: () => import('@/views/error/StatePage.vue'),
+      props: { type: '403', description: '无权限访问该页面' },
+      meta: { public: true },
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'NotFound',
+      component: () => import('@/views/error/StatePage.vue'),
+      props: { type: '404', description: '页面不存在' },
+      meta: { public: true },
     },
   ],
 })
 
 router.beforeEach((to) => {
   const auth = useAuthStore()
-  if (!to.meta.public && !auth.isLoggedIn) {
-    return { path: '/login' }
+  if (to.meta.public) {
+    return true
+  }
+  if (!auth.isLoggedIn) {
+    return { path: '/login', query: { redirect: to.fullPath } }
+  }
+  const roles = to.meta.roles as Role[] | undefined
+  if (roles && roles.length > 0 && !roles.includes(auth.role as Role)) {
+    return { path: '/403' }
   }
   return true
 })

@@ -1,11 +1,11 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { useAuthStore } from '@/stores/auth'
+import { useAuthStore, type Role } from '@/stores/auth'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     {
-      path: '/Login',
+      path: '/login',
       name: 'Login',
       component: () => import('@/views/Login.vue'),
       meta: { public: true },
@@ -69,19 +69,19 @@ const router = createRouter({
           path: 'my/items',
           name: 'MyItems',
           component: () => import('@/views/item/MyItems.vue'),
-          meta: { public: false, role: 'MERCHANT' },
+          meta: { roles: ['MERCHANT'] },
         },
         {
           path: 'items/new',
           name: 'ItemCreate',
           component: () => import('@/views/item/ItemForm.vue'),
-          meta: { public: false, role: 'MERCHANT' },
+          meta: { roles: ['MERCHANT'] },
         },
         {
           path: 'items/:id/edit',
           name: 'ItemEdit',
           component: () => import('@/views/item/ItemForm.vue'),
-          meta: { public: false, role: 'MERCHANT' },
+          meta: { roles: ['MERCHANT'] },
         },
       ],
     },
@@ -108,8 +108,8 @@ router.beforeEach((to) => {
     return true
   }
 
-  if (!auth.isLoggedIn()) {
-    return { path: '/Login', query: { redirect: to.fullPath } }
+  if (!auth.isLoggedIn) {
+    return { path: '/login', query: { redirect: to.fullPath } }
   }
 
   const roles = to.meta.roles as Role[] | undefined

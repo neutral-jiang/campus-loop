@@ -3,6 +3,7 @@ package com.campusloop.support;
 import com.campusloop.security.UserStatusValidator;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
 
 /**
  * 集成测试使用的最小账号状态校验器。A 域实现接入前，测试显式提供启用用户，
@@ -12,6 +13,7 @@ import org.springframework.context.annotation.Bean;
 public class TestSecurityConfig {
 
     @Bean
+    @Primary
     public UserStatusValidator testUserStatusValidator() {
         return userId -> true;
     }

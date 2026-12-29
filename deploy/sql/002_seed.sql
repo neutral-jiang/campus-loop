@@ -1,4 +1,4 @@
--- Campus Loop 演示数据（可重复执行：INSERT IGNORE + 固定主键）
+-- Campus Loop 演示数据（可重复执行：固定主键；分类使用 UPSERT 以兼容旧版 4 类数据）
 -- 演示账号密码统一为 Campus@123（BCrypt 哈希，仅用于本地开发与演示）。
 -- 覆盖 ADMIN/MERCHANT/USER 三种角色、在售/锁定/已售商品、待确认/已完成/已取消订单、
 -- 已支付/待支付会员订单，不含真实个人隐私和真实支付信息。
@@ -18,13 +18,22 @@ INSERT IGNORE INTO merchant_profile
 VALUES
     (1, 2, '回收驿站', '校园内的二手书与数码回收摊位（演示数据）', 'ACTIVE', '2026-12-20 09:05:00', '2026-12-20 09:05:00');
 
-INSERT IGNORE INTO item_category
+-- 固定 6 个分类，主键与前端筛选选项保持一致。使用 UPSERT，避免旧库中的 4 类种子无法更新。
+INSERT INTO item_category
     (id, name, sort_order, created_at, updated_at)
 VALUES
     (1, '图书教材', 10, '2026-12-20 09:20:00', '2026-12-20 09:20:00'),
     (2, '数码电子', 20, '2026-12-20 09:20:00', '2026-12-20 09:20:00'),
-    (3, '生活用品', 30, '2026-12-20 09:20:00', '2026-12-20 09:20:00'),
-    (4, '运动户外', 40, '2026-12-20 09:20:00', '2026-12-20 09:20:00');
+    (3, '服饰鞋包', 30, '2026-12-20 09:20:00', '2026-12-20 09:20:00'),
+    (4, '生活用品', 40, '2026-12-20 09:20:00', '2026-12-20 09:20:00'),
+    (5, '运动户外', 50, '2026-12-20 09:20:00', '2026-12-20 09:20:00'),
+    (6, '其他', 60, '2026-12-20 09:20:00', '2026-12-20 09:20:00') AS new_category
+ON DUPLICATE KEY UPDATE
+    name = new_category.name,
+    sort_order = new_category.sort_order;
+
+-- 旧版种子把“宿舍小台灯”归在 3=生活用品；6 类方案中生活用品为 4。条件更新保证重复执行幂等。
+UPDATE item SET category_id = 4, updated_at = '2026-12-20 09:20:00' WHERE id = 3 AND category_id = 3;
 
 INSERT IGNORE INTO item
     (id, seller_id, category_id, title, summary, description, price, condition_level, status, view_count, created_at, updated_at)

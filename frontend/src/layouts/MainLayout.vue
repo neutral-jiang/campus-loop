@@ -4,6 +4,7 @@
       <div class="logo">校园环线</div>
       <el-menu mode="horizontal" :router="true" class="main-menu">
         <el-menu-item index="/items">商品广场</el-menu-item>
+        <el-menu-item v-if="auth.role === 'USER' || auth.role === 'MERCHANT'" index="/membership">会员中心</el-menu-item>
       </el-menu>
       <div class="user-area">
         <span v-if="auth.nickname">{{ auth.nickname }}</span>

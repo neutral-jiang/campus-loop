@@ -4,7 +4,7 @@
 - 日期：2026-12-28
 - 任务：Issue #3「搭建后端公共脚手架、JWT 校验与 OpenAPI」
 - AI 工具：DeepSeek Harness（模型 `deepseek-flash`）
-- 相关分支/PR：`feat/infra-01-backend-foundation`（PR #21，已合并）；`feat/infra-01-docs`（PR #22，公共层文档与边界收尾，待评审）
+- 相关分支/PR：`feat/infra-01-backend-foundation`（PR #21，已合并）；`feat/infra-01-docs`（PR #22，已合并）；`fix/infra-01-review-followup`（PR #22 评审意见修正）
 
 ## AI 参与内容
 
@@ -19,7 +19,11 @@
 
 按 DES-01《最小开工契约 v0.1》冻结的认证签名，公共层保留 `JwtTokenService.generate(LoginUser)`，供 A 域登录接口调用；公共层不提供注册、登录等 HTTP 接口。复核时曾按口头边界理解误删 `generate`，发现与 PR #20 契约冲突后已恢复，测试也恢复为调用 `generate`，不再保留测试专用签发器。A 域通过 `JwtProperties` 的密钥、issuer 和过期时间保持 claim 格式一致。
 
-## 已实际执行的验证（AI 代理，非人工）
+## 已实际执行的验证（PR #21 合并前基线；AI 代理，非人工）
+
+> 注：以下为 PR #21 合并前的实测记录，当时 D 域会员套餐为 `YEARLY` / `99.00` 元 / `365` 天。PR #24 已把当前基线改为 `MONTHLY` / `9.90` 元 / `30` 天，当前数据库与种子数据以 `deploy/sql/002_seed.sql` 和 PR #24 为准。
+>
+> 2026-12-29 在当前 `main`（含 PR #24）复跑 `mvn verify`：`Tests run: 39, Failures: 0, Errors: 0`；JaCoCo 行覆盖 `451/497 = 90.7%`，分支覆盖 `118/174 = 67.8%`，覆盖率门禁通过。
 
 | 验证 | 命令/操作 | 结果 |
 |---|---|---|
@@ -46,4 +50,4 @@
 
 - A/B/C 域业务（注册登录、商品、交易订单等）不在本次公共层范围内，应以各域 PR 合并状态为准。
 - 本次未执行 Hyper-V/Docker 部署；部署属于后续任务。
-- 当前 GitHub PR #21 的评审记录为空（已由维护者合并）；PR #22 已请求 `neutral-jiang` 评审，Issue 关闭前仍需满足非作者评审要求。
+- PR #21 无组员正式 review，由作者合并；后续修复见 PR #24 与本次评审修正 PR。PR #22 的评审意见由后续小 PR 处理，合并不追溯此前流程。

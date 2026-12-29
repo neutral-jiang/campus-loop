@@ -21,9 +21,10 @@
 环境要求：JDK 21、Maven 3.9.x、MySQL 8.x。详细说明见 [后端 README](backend/README.md)。
 
 ```powershell
-# 1. 初始化数据库（在仓库根目录执行）
-mysql -uroot -p < deploy/sql/001_schema.sql
-mysql -uroot -p campus_loop < deploy/sql/002_seed.sql
+# 以下命令均从仓库根目录开始执行；cmd /c 用于让 PowerShell 支持 < 重定向
+# 1. 初始化数据库
+cmd /c "mysql -uroot -p < deploy\sql\001_schema.sql"
+cmd /c "mysql -uroot -p campus_loop < deploy\sql\002_seed.sql"
 
 # 2. 运行后端测试与打包
 cd backend

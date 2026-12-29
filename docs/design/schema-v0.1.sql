@@ -125,6 +125,7 @@ CREATE TABLE IF NOT EXISTS conversation (
     last_message_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_conversation_item_buyer (item_id, buyer_id),
     KEY idx_conversation_buyer (buyer_id, updated_at),
     KEY idx_conversation_seller (seller_id, updated_at)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '买卖双方会话';

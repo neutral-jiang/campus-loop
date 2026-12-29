@@ -25,11 +25,13 @@ Spring Boot 3.3.5 + Java 21 + MyBatis-Plus + MySQL 8 的模块化单体后端。
 ## 启动与验证
 
 ```powershell
-# 1. 初始化数据库（脚本位于仓库 deploy/sql）
-mysql -uroot -p < deploy/sql/001_schema.sql
-mysql -uroot -p campus_loop < deploy/sql/002_seed.sql
+# 以下命令均从仓库根目录开始执行；cmd /c 用于让 PowerShell 支持 < 重定向
+# 1. 初始化数据库
+cmd /c "mysql -uroot -p < deploy\sql\001_schema.sql"
+cmd /c "mysql -uroot -p campus_loop < deploy\sql\002_seed.sql"
 
-# 2. 运行测试（含 JaCoCo 覆盖率门禁）
+# 2. 进入后端目录并运行测试（含 JaCoCo 覆盖率门禁）
+cd backend
 mvn verify
 
 # 3. 启动

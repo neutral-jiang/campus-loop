@@ -32,15 +32,15 @@ ON DUPLICATE KEY UPDATE
     name = new_category.name,
     sort_order = new_category.sort_order;
 
--- 旧版种子把“宿舍小台灯”归在 3=生活用品；6 类方案中生活用品为 4。条件更新保证重复执行幂等。
-UPDATE item SET category_id = 4, updated_at = '2026-12-20 09:20:00' WHERE id = 3 AND category_id = 3;
-
 INSERT IGNORE INTO item
     (id, seller_id, category_id, title, summary, description, price, condition_level, status, view_count, created_at, updated_at)
 VALUES
     (1, 2, 1, '高等数学（第七版）上下册', '少量笔记，适合复习使用（演示数据）', '<p>教材为二手，含少量笔记，按现有成色出售（演示数据）。</p>', 25.00, 'GOOD', 'LOCKED', 36, '2026-12-21 10:00:00', '2026-12-21 10:00:00'),
     (2, 2, 2, '二手机械键盘', '青轴，功能正常（演示数据）', '<p>键盘功能正常，键帽有使用痕迹（演示数据）。</p>', 89.00, 'GOOD', 'ON_SALE', 58, '2026-12-21 10:10:00', '2026-12-21 10:10:00'),
-    (3, 2, 3, '宿舍小台灯', '三档调光，已售出（演示数据）', '<p>小台灯已线下交易完成（演示数据）。</p>', 18.00, 'LIKE_NEW', 'SOLD', 42, '2026-12-21 10:20:00', '2026-12-23 16:00:00');
+    (3, 2, 4, '宿舍小台灯', '三档调光，已售出（演示数据）', '<p>小台灯已线下交易完成（演示数据）。</p>', 18.00, 'LIKE_NEW', 'SOLD', 42, '2026-12-21 10:20:00', '2026-12-23 16:00:00');
+
+-- 旧版种子把“宿舍小台灯”归在 3=生活用品；6 类方案中生活用品为 4。条件更新保证重复执行幂等。
+UPDATE item SET category_id = 4, updated_at = '2026-12-20 09:20:00' WHERE id = 3 AND category_id = 3;
 
 INSERT IGNORE INTO trade_order
     (id, order_no, item_id, buyer_id, seller_id, price, status, buyer_remark, confirmed_at, completed_at, cancelled_at, created_at, updated_at)

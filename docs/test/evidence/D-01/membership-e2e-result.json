@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "baseUrl": "http://127.0.0.1:5173",
+  "validUntilAfterFirstPay": "2027-01-28 10:28:25",
+  "validUntilAfterRenew": "2027-02-27 10:28:25",
+  "steps": [
+    {
+      "type": "pass",
+      "message": "未登录访问 /membership 跳转到登录并保留 redirect"
+    },
+    {
+      "type": "pass",
+      "message": "未登录访问会员页会跳转登录页"
+    },
+    {
+      "type": "pass",
+      "message": "会员页明确标注模拟支付"
+    },
+    {
+      "type": "pass",
+      "message": "普通用户登录后进入会员中心，初始状态为未开通"
+    },
+    {
+      "type": "pass",
+      "message": "方案价格为 9.90"
+    },
+    {
+      "type": "pass",
+      "message": "方案时长为 30 天"
+    },
+    {
+      "type": "pass",
+      "message": "会员方案显示月度会员 9.90 元 / 30 天"
+    },
+    {
+      "type": "pass",
+      "message": "待支付会员订单可以取消，资格不会被激活"
+    },
+    {
+      "type": "pass",
+      "message": "模拟失败后订单不再处于待支付状态"
+    },
+    {
+      "type": "pass",
+      "message": "创建订单后模拟失败，页面提示并保持未开通"
+    },
+    {
+      "type": "pass",
+      "message": "支付成功显示会员有效期"
+    },
+    {
+      "type": "pass",
+      "message": "模拟支付成功后成为有效会员，有效期至 2027-01-28 10:28:25"
+    },
+    {
+      "type": "pass",
+      "message": "续费后有效期顺延：2027-01-28 10:28:25 -> 2027-02-27 10:28:25"
+    },
+    {
+      "type": "pass",
+      "message": "再次模拟支付成功后有效期从当前到期时间继续顺延"
+    },
+    {
+      "type": "pass",
+      "message": "浏览器控制台无报错（实际：）"
+    },
+    {
+      "type": "pass",
+      "message": "页面无未捕获异常（实际：）"
+    },
+    {
+      "type": "pass",
+      "message": "管理员菜单不显示会员中心"
+    },
+    {
+      "type": "pass",
+      "message": "管理员不可访问会员中心（跳转 403）"
+    },
+    {
+      "type": "pass",
+      "message": "商家账号可以访问会员中心"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

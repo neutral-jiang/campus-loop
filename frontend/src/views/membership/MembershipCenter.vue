@@ -288,6 +288,9 @@ async function onPay(order: MembershipOrder, result: MockPaymentResult) {
   actionMessage.value = ''
   try {
     await payMembershipOrder(order.id, result)
+    // 支付后回到全部订单，确保状态已变化的订单仍然可见
+    orderStatusFilter.value = ''
+    ordersPage.value = 1
     await Promise.all([loadStatus(), loadOrders()])
     actionMessageType.value = result === 'FAILED' ? 'warning' : 'success'
     actionMessage.value =
@@ -307,6 +310,8 @@ async function onCancel(order: MembershipOrder) {
   actionMessage.value = ''
   try {
     await cancelMembershipOrder(order.id)
+    orderStatusFilter.value = ''
+    ordersPage.value = 1
     await loadOrders()
     actionMessageType.value = 'warning'
     actionMessage.value = '会员订单已取消。'

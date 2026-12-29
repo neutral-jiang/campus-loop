@@ -5,6 +5,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.core.annotation.AnnotatedElementUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
@@ -19,6 +21,8 @@ import java.util.Arrays;
 public class AuthInterceptor implements HandlerInterceptor {
 
     public static final String CURRENT_USER_ATTRIBUTE = LoginUser.class.getName();
+
+    private static final Logger log = LoggerFactory.getLogger(AuthInterceptor.class);
 
     private final JwtTokenService jwtTokenService;
     private final ObjectProvider<UserStatusValidator> userStatusValidatorProvider;
@@ -46,7 +50,19 @@ public class AuthInterceptor implements HandlerInterceptor {
         LoginUser user = jwtTokenService.parse(token);
 
         UserStatusValidator validator = userStatusValidatorProvider.getIfAvailable();
-        if (validator != null && !validator.isEnabled(user.id())) {
+        if (validator == null) {
+            // 缺少账号状态校验能力时必须拒绝，不能因为 A 域尚未接入而放行任意 Token。
+            log.warn("账号状态校验 Bean 未注册，拒绝请求: userId={}", user.id());
+            throw BusinessException.unauthorized("账号状态校验不可用");
+        }
+        boolean enabled;
+        try {
+            enabled = validator.isEnabled(user.id());
+        } catch (RuntimeException ex) {
+            log.error("账号状态校验异常，拒绝请求: userId={}", user.id(), ex);
+            throw BusinessException.unauthorized("账号状态校验失败");
+        }
+        if (!enabled) {
             throw BusinessException.unauthorized("账号已停用");
         }
 

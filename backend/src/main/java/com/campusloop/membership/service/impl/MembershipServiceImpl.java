@@ -78,6 +78,32 @@ public class MembershipServiceImpl implements MembershipService {
     }
 
     @Override
+    @Transactional
+    public MembershipOrderView cancelOrder(Long userId, Long orderId) {
+        if (userId == null) {
+            throw BusinessException.unauthorized("请先登录");
+        }
+        MembershipOrder target = membershipOrderMapper.selectById(orderId);
+        if (target == null) {
+            throw BusinessException.notFound("会员订单不存在");
+        }
+        if (!target.getUserId().equals(userId)) {
+            throw BusinessException.forbidden("无权取消该会员订单");
+        }
+        MembershipOrder order = membershipOrderMapper.selectByUserIdForUpdate(userId).stream()
+                .filter(item -> item.getId().equals(orderId))
+                .findFirst()
+                .orElseThrow(() -> BusinessException.notFound("会员订单不存在"));
+        if (order.getStatus() != MembershipOrderStatus.PENDING) {
+            throw BusinessException.conflict("仅待支付会员订单可取消");
+        }
+        order.setStatus(MembershipOrderStatus.CANCELLED);
+        order.setUpdatedAt(TimeUtils.now());
+        membershipOrderMapper.updateById(order);
+        return MembershipOrderView.from(order);
+    }
+
+    @Override
     public PageResult<MembershipOrderView> listMyOrders(Long userId, String status, Integer page, Integer pageSize) {
         PageQuery query = PageQuery.of(page, pageSize);
         MembershipOrderStatus parsedStatus = parseStatusOrNull(status);

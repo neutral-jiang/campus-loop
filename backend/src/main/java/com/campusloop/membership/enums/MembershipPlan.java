@@ -5,11 +5,11 @@ import java.util.Arrays;
 import java.util.Optional;
 
 /**
- * 会员套餐。当前课程范围只提供年度会员，价格由后端固定，不接受客户端传入金额。
+ * 会员套餐。当前课程范围只提供月度会员（9.90 元/30 天），价格由后端固定，不接受客户端传入金额。
  */
 public enum MembershipPlan {
 
-    YEARLY("YEARLY", "年度会员", new BigDecimal("99.00"), 365);
+    MONTHLY("MONTHLY", "月度会员", new BigDecimal("9.90"), 30);
 
     private final String code;
     private final String planName;

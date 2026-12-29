@@ -4,7 +4,7 @@
 - 日期：2026-12-28
 - 任务：Issue #3「搭建后端公共脚手架、JWT 校验与 OpenAPI」
 - AI 工具：DeepSeek Harness（模型 `deepseek-flash`）
-- 相关分支/PR：`feat/infra-01-backend-foundation`（PR #21，已合并）；`feat/infra-01-docs`（PR #22，已合并）；`fix/infra-01-review-followup`（PR #22 评审意见修正）
+- 相关分支/PR：`feat/infra-01-backend-foundation`（PR #21，已合并）；`feat/infra-01-docs`（PR #22，已合并）；`fix/infra-01-review-followup`（PR #29，PR #22 评审意见修正）
 
 ## AI 参与内容
 

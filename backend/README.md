@@ -82,6 +82,7 @@ mvn spring-boot:run
 - 当前用户：控制器方法参数使用 `@CurrentUser LoginUser user`。
 - 账号停用校验：A 域必须实现 `UserStatusValidator` Bean；拦截器在 Bean 缺失或校验异常时按未认证（401）处理（fail-closed）。
 - JWT 签发由 A 域的登录接口调用 `JwtTokenService.generate(LoginUser)`；其他模块只校验，不重复签发。
+- Token payload 约定：`sub` 为用户 ID 字符串，`username`、`role` 为用户信息，`iss` 为配置的 issuer，`exp` 为过期时间；HMAC 密钥由 `secret` 的 UTF-8 字节生成。
 
 ## 相关代码入口
 

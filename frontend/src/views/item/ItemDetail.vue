@@ -33,8 +33,13 @@
             <el-button v-if="canContact" type="primary" @click="onContact">咨询卖家</el-button>
             <el-button v-if="canBuy" type="success" @click="onBuy">立即下单</el-button>
           </div>
+          <SellerReputationSummary :seller-id="item.sellerId" />
         </el-col>
       </el-row>
+      <section class="item-reviews">
+        <h3>商品评价</h3>
+        <ReviewList :item-id="item.id" />
+      </section>
     </div>
   </div>
 </template>
@@ -44,6 +49,8 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { fetchItemDetail } from '@/api/item'
 import StateBlock from '@/components/common/StateBlock.vue'
+import ReviewList from '@/components/review/ReviewList.vue'
+import SellerReputationSummary from '@/components/review/SellerReputationSummary.vue'
 import { ITEM_STATUS_LABEL, type ItemVO } from '@/types/item'
 
 const route = useRoute()
@@ -110,4 +117,6 @@ onMounted(load)
 .meta { color: #666; }
 .desc { line-height: 1.8; color: #333; }
 .actions { display: flex; gap: 12px; }
+.item-reviews { margin-top: 32px; padding-top: 8px; border-top: 1px solid #ebeef5; }
+.item-reviews h3 { margin: 20px 0 4px; }
 </style>

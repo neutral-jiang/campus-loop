@@ -1,5 +1,6 @@
 package com.campusloop.order.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.campusloop.common.exception.BusinessException;
 import com.campusloop.order.api.OrderQueryService;
 import com.campusloop.order.api.ReviewableOrder;
@@ -8,6 +9,8 @@ import com.campusloop.order.enums.OrderStatus;
 import com.campusloop.order.mapper.TradeOrderMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @Transactional(readOnly = true)
@@ -38,5 +41,20 @@ public class OrderQueryServiceImpl implements OrderQueryService {
             throw BusinessException.conflict("订单尚未完成，暂不能评价");
         }
         return new ReviewableOrder(order.getId(), order.getSellerId(), order.getItemId());
+    }
+
+    @Override
+    public List<ReviewableOrder> listCompletedOrders(Long buyerId) {
+        if (buyerId == null) {
+            throw BusinessException.unauthorized("请先登录");
+        }
+        return tradeOrderMapper.selectList(new LambdaQueryWrapper<TradeOrder>()
+                        .eq(TradeOrder::getBuyerId, buyerId)
+                        .eq(TradeOrder::getStatus, OrderStatus.COMPLETED)
+                        .orderByDesc(TradeOrder::getCompletedAt)
+                        .orderByDesc(TradeOrder::getId))
+                .stream()
+                .map(order -> new ReviewableOrder(order.getId(), order.getSellerId(), order.getItemId()))
+                .toList();
     }
 }

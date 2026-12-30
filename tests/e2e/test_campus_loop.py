@@ -78,6 +78,13 @@ class Browser:
         os.environ["TMP"] = str(self.work_dir)
         self.profile_dir = self.work_dir / "edge-profile"
         options = Options()
+        edge_binary = os.environ.get(
+            "CAMPUS_E2E_EDGE_BINARY",
+            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        )
+        if Path(edge_binary).is_file():
+            # 显式指定二进制，避免精简环境缺失 ProgramFiles(x86) 时 Selenium Manager 探测为空。
+            options.binary_location = edge_binary
         if not args.headed:
             options.add_argument("--headless=new")
         for flag in ("--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",

@@ -30,3 +30,7 @@ application-local.yml
 # Runtime uploads
 uploads/
 backend/uploads/
+
+# Python test caches
+__pycache__/
+*.pyc

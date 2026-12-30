@@ -274,6 +274,77 @@ def main() -> int:
         },
     )
 
+    # SEC-IDOR-02: C 域订单详情只允许订单买家/卖家，其他用户不得读取。
+    order_owner = client.request("GET", "/orders/2", token=user_b)
+    order_seller = client.request("GET", "/orders/2", token=merchant)
+    order_other = client.request("GET", "/orders/2", token=user_a)
+    order_admin = client.request("GET", "/orders/2", token=admin)
+    order_anon = client.request("GET", "/orders/2")
+    order_ok = (
+        order_owner["status"] == 200
+        and order_seller["status"] == 200
+        and order_other["status"] == 404
+        and order_admin["status"] == 403
+        and order_anon["status"] == 401
+    )
+    recorder.add(
+        "SEC-IDOR-02",
+        "越权/跨用户资源",
+        "订单详情只对订单买家/卖家可见",
+        order_ok,
+        "student_buyer（买家）=200；merchant_demo（卖家）=200；student_demo（第三方）=404；ADMIN=403；匿名=401",
+        f"买家={order_owner['status']}；卖家={order_seller['status']}；"
+        f"第三方={order_other['status']}；ADMIN={order_admin['status']}；匿名={order_anon['status']}",
+        {
+            "path": "/orders/2",
+            "buyerStatus": order_owner["status"],
+            "sellerStatus": order_seller["status"],
+            "otherUserStatus": order_other["status"],
+            "adminStatus": order_admin["status"],
+            "anonymousStatus": order_anon["status"],
+        },
+    )
+
+    # SEC-IDOR-03: C 域会话/消息只允许会话参与者；第三方、管理员、匿名都不得读写。
+    chat_owner = client.request("GET", "/conversations/1", token=user_b)
+    chat_seller = client.request("GET", "/conversations/1", token=merchant)
+    chat_other = client.request("GET", "/conversations/1", token=user_a)
+    chat_other_messages = client.request("GET", "/conversations/1/messages", token=user_a)
+    chat_other_send = client.request(
+        "POST", "/conversations/1/messages", {"content": "越权消息不应落库"}, token=user_a
+    )
+    chat_admin = client.request("GET", "/conversations/1", token=admin)
+    chat_anon = client.request("GET", "/conversations/1")
+    chat_ok = (
+        chat_owner["status"] == 200
+        and chat_seller["status"] == 200
+        and chat_other["status"] == 403
+        and chat_other_messages["status"] == 403
+        and chat_other_send["status"] == 403
+        and chat_admin["status"] == 403
+        and chat_anon["status"] == 401
+    )
+    recorder.add(
+        "SEC-IDOR-03",
+        "越权/跨用户资源",
+        "站内信会话与消息只对买卖双方可见",
+        chat_ok,
+        "student_buyer（买家）=200；merchant_demo（卖家）=200；student_demo（第三方）访问/读消息/发消息=403；ADMIN=403；匿名=401",
+        f"买家={chat_owner['status']}；卖家={chat_seller['status']}；"
+        f"第三方访问={chat_other['status']}，读消息={chat_other_messages['status']}，"
+        f"发消息={chat_other_send['status']}；ADMIN={chat_admin['status']}；匿名={chat_anon['status']}",
+        {
+            "conversationId": "1",
+            "buyerStatus": chat_owner["status"],
+            "sellerStatus": chat_seller["status"],
+            "otherGetStatus": chat_other["status"],
+            "otherMessagesStatus": chat_other_messages["status"],
+            "otherSendStatus": chat_other_send["status"],
+            "adminStatus": chat_admin["status"],
+            "anonymousStatus": chat_anon["status"],
+        },
+    )
+
     # SEC-INJ-01/02: 登录和商品搜索的 SQL 注入型输入不得绕过校验。
     sqli_login, _ = client.login("admin' OR '1'='1", "WrongPass1")
     keyword = "' OR 1=1 --"

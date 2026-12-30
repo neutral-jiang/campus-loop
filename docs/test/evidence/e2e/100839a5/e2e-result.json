@@ -1,0 +1,189 @@
+{
+  "runId": "100839a5",
+  "executedAt": "2026-12-30T10:09:42+08:00",
+  "gitHead": "78276eb3b893c1faefe146204b5c0c0a808e025e",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:5173",
+    "backendUrl": "http://127.0.0.1:8080",
+    "database": "campus_loop_bverify",
+    "browser": "Microsoft Edge (Selenium Manager)",
+    "headless": true,
+    "selenium": "4.55.0",
+    "python": "3.12.14",
+    "platform": "win32"
+  },
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "blocked": 2,
+    "status": "PARTIAL"
+  },
+  "scope": [
+    "真实 Vite 前端 + Spring Boot 后端 + MySQL（无 Mock 接口）",
+    "注册登录、普通用户/商家/管理员角色",
+    "会员购买与模拟支付、商品多图上传/富文本发布、公开搜索与详情",
+    "评价入口、提交、商家信誉与数据库核对；评价夹具明确标注非真实下单"
+  ],
+  "blockedScope": [
+    "站内信真实会话与消息（#8）",
+    "真实创建订单、锁单、商家确认、买家完成（#9）；未用 SQL 冒充该链路"
+  ],
+  "cases": [
+    {
+      "id": "USER-REGISTER-LOGIN",
+      "title": "普通用户注册、登录、空态评价入口",
+      "status": "PASS",
+      "failure": "",
+      "durationMs": 8625,
+      "steps": [
+        {
+          "step": "注册普通用户并跳转登录页",
+          "status": "PASS",
+          "detail": "e2e_u_100839a5"
+        },
+        {
+          "step": "新买家登录并进入订单评价空态",
+          "status": "PASS",
+          "detail": "仅普通用户菜单可见；/my/reviews 空态正确"
+        }
+      ]
+    },
+    {
+      "id": "MERCHANT-MEMBERSHIP-PUBLISH",
+      "title": "商家注册、模拟支付会员、发布多图富文本商品",
+      "status": "PASS",
+      "failure": "",
+      "durationMs": 17719,
+      "steps": [
+        {
+          "step": "注册商家并登录",
+          "status": "PASS",
+          "detail": "e2e_m_100839a5"
+        },
+        {
+          "step": "商家购买会员并模拟支付成功",
+          "status": "PASS",
+          "detail": "页面明确标注模拟支付，支付后显示有效会员"
+        },
+        {
+          "step": "填写商品并上传两张 PNG 图片",
+          "status": "PASS",
+          "detail": "E2E闲置教材 100839a5"
+        },
+        {
+          "step": "提交发布并在我的商品看到在售记录",
+          "status": "PASS",
+          "detail": "真实 /items/images 上传与 /items 发布成功"
+        },
+        {
+          "step": "编辑回填标题/价格/图片并保存",
+          "status": "PASS",
+          "detail": "价格 12.34 -> 13.57，两张图片仍保留"
+        }
+      ]
+    },
+    {
+      "id": "PUBLIC-SEARCH-DETAIL",
+      "title": "游客搜索并查看多图富文本商品详情",
+      "status": "PASS",
+      "failure": "",
+      "durationMs": 9359,
+      "steps": [
+        {
+          "step": "游客关键词搜索命中新发布商品",
+          "status": "PASS",
+          "detail": "E2E闲置教材 100839a5"
+        },
+        {
+          "step": "详情显示标题/价格/分类/两张图片/富文本",
+          "status": "PASS",
+          "detail": "/items/4"
+        }
+      ]
+    },
+    {
+      "id": "BUYER-REVIEW",
+      "title": "买家从已完成订单提交评价并更新商家信誉",
+      "status": "PASS",
+      "failure": "",
+      "durationMs": 12453,
+      "steps": [
+        {
+          "step": "准备已完成订单夹具（非真实下单）",
+          "status": "PASS",
+          "detail": "order_id=9100, baselineReviewCount=1"
+        },
+        {
+          "step": "买家从本人已完成订单提交 5 星文字评价",
+          "status": "PASS"
+        },
+        {
+          "step": "商家页展示新评价、买家昵称与更新后的评价数",
+          "status": "PASS",
+          "detail": "reviewCount 1 -> 2"
+        },
+        {
+          "step": "评价入口状态更新为已评价",
+          "status": "PASS"
+        },
+        {
+          "step": "HTTP 信誉接口与 MySQL 核对",
+          "status": "PASS",
+          "detail": "reputation.reviewCount=2, review rows=1"
+        }
+      ]
+    },
+    {
+      "id": "ROLE-SWITCHING",
+      "title": "管理员/商家/普通用户登录切换与权限守卫",
+      "status": "PASS",
+      "failure": "",
+      "durationMs": 13641,
+      "steps": [
+        {
+          "step": "管理员登录、菜单隔离与路由守卫",
+          "status": "PASS"
+        },
+        {
+          "step": "切换商家账号，买家评价页被拒绝",
+          "status": "PASS"
+        },
+        {
+          "step": "切换普通用户账号，评价入口可用",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "FLOW-CHAT",
+      "title": "主流程：用户与商家站内信",
+      "status": "BLOCKED",
+      "failure": "OpenAPI 缺少 /api/v1/conversations；C 域 #8 未合入 main",
+      "durationMs": 0,
+      "steps": []
+    },
+    {
+      "id": "FLOW-ORDER",
+      "title": "主流程：下单锁单→确认→完成→评价",
+      "status": "BLOCKED",
+      "failure": "OpenAPI 缺少 /api/v1/orders；C 域 #9 未合入 main；本次评价用例使用明确标注的 SQL 已完成订单夹具，不代表下单链路通过",
+      "durationMs": 0,
+      "steps": []
+    }
+  ],
+  "screenshots": [
+    "screenshots/01-user-review-empty.png",
+    "screenshots/02-merchant-membership-active.png",
+    "screenshots/03-merchant-item-published.png",
+    "screenshots/03b-merchant-item-edited.png",
+    "screenshots/04-public-item-detail.png",
+    "screenshots/05-buyer-review-submitted.png",
+    "screenshots/06-seller-reputation-updated.png",
+    "screenshots/07-admin-users.png",
+    "screenshots/08-admin-role-guard.png"
+  ],
+  "browserConsoleSevere": [],
+  "browserConsoleIgnoredEdgeNoise": 12,
+  "durationMs": 62484,
+  "notes": "PARTIAL 表示已执行用例全部通过，但完整主流程仍被未合入的 C 域接口阻塞，不能关闭 #12。"
+}

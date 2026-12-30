@@ -1,17 +1,17 @@
 # JaCoCo 覆盖率核对记录（2026-12-30）
 
-- 代码：`feat/c-01-chat@a59a1dc`（含 C-02 订单、C-01 站内信和 QA-03 补充）
+- 代码：`feat/c-01-chat`（同步 main `06b53e7` 后，head `190a9da`；含 C-02 订单、C-01 站内信、D-02 看板和 QA-03 补充）
 - 环境：Temurin **JDK 21.0.13.1**，Maven 3.9.11，Spring Boot 3.3.5
 - 命令：`mvn -B verify`
-- 结果：**BUILD SUCCESS**，151 tests，0 failures/errors，JaCoCo check 通过
+- 结果：**BUILD SUCCESS**，160 tests，0 failures/errors，JaCoCo check 通过
 - 原始 CSV：[`jacoco-2026-12-30.csv`](jacoco-2026-12-30.csv)
 
 ## 总体
 
 | 指标 | 覆盖/总数 | 比例 |
 |---|---:|---:|
-| 行（LINE） | 1781 / 1949 | **91.38%** |
-| 分支（BRANCH） | 471 / 687 | **68.56%** |
+| 行（LINE） | 1783 / 1949 | **91.48%** |
+| 分支（BRANCH） | 474 / 687 | **69.00%** |
 
 ## 核心业务 Service 行覆盖率
 

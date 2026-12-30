@@ -2,11 +2,13 @@ package com.campusloop.item.controller;
 
 import com.campusloop.common.api.ApiResponse;
 import com.campusloop.common.api.PageResult;
+import com.campusloop.common.exception.BusinessException;
 import com.campusloop.item.dto.ItemUpsertRequest;
 import com.campusloop.item.service.ItemImageStorageService;
 import com.campusloop.item.service.ItemService;
 import com.campusloop.item.vo.CategoryView;
 import com.campusloop.item.vo.ItemView;
+import com.campusloop.membership.api.MembershipQueryService;
 import com.campusloop.security.CurrentUser;
 import com.campusloop.security.LoginUser;
 import com.campusloop.security.PublicEndpoint;
@@ -34,10 +36,13 @@ public class ItemController {
 
     private final ItemService itemService;
     private final ItemImageStorageService imageStorageService;
+    private final MembershipQueryService membershipQueryService;
 
-    public ItemController(ItemService itemService, ItemImageStorageService imageStorageService) {
+    public ItemController(ItemService itemService, ItemImageStorageService imageStorageService,
+                          MembershipQueryService membershipQueryService) {
         this.itemService = itemService;
         this.imageStorageService = imageStorageService;
+        this.membershipQueryService = membershipQueryService;
     }
 
     @PublicEndpoint
@@ -79,6 +84,13 @@ public class ItemController {
     }
 
     @RequireRole("MERCHANT")
+    @Operation(summary = "商家：我的商品详情（供编辑回填，含全部状态）")
+    @GetMapping("/mine/{id}")
+    public ApiResponse<ItemView> myDetail(@CurrentUser LoginUser user, @PathVariable Long id) {
+        return ApiResponse.ok(itemService.getMyItem(user.id(), id));
+    }
+
+    @RequireRole("MERCHANT")
     @Operation(summary = "商家：发布商品")
     @PostMapping
     public ApiResponse<ItemView> create(@CurrentUser LoginUser user,
@@ -92,7 +104,7 @@ public class ItemController {
     public ApiResponse<ItemView> update(@CurrentUser LoginUser user,
                                         @PathVariable Long id,
                                         @Valid @RequestBody ItemUpsertRequest request) {
-        return ApiResponse.ok(itemService.updateItem(user.id(), id, request));
+        return ApiResponse.ok(itemService.updateItem(user.id(), user.role(), id, request));
     }
 
     @RequireRole("MERCHANT")
@@ -101,13 +113,17 @@ public class ItemController {
     public ApiResponse<ItemView> shelf(@CurrentUser LoginUser user,
                                        @PathVariable Long id,
                                        @RequestBody Map<String, String> body) {
-        return ApiResponse.ok(itemService.changeShelf(user.id(), id, body.get("status")));
+        return ApiResponse.ok(itemService.changeShelf(user.id(), user.role(), id, body.get("status")));
     }
 
     @RequireRole("MERCHANT")
     @Operation(summary = "商家：上传商品图片")
     @PostMapping("/images")
-    public ApiResponse<Map<String, String>> upload(@RequestParam("file") MultipartFile file) {
+    public ApiResponse<Map<String, String>> upload(@CurrentUser LoginUser user,
+                                                   @RequestParam("file") MultipartFile file) {
+        if (!membershipQueryService.isActive(user.id())) {
+            throw BusinessException.forbidden("有效会员才可上传商品图片");
+        }
         String url = imageStorageService.store(file);
         return ApiResponse.ok(Map.of("url", url));
     }

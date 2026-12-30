@@ -97,6 +97,42 @@ CREATE TABLE item_image (
     item_id BIGINT NOT NULL,
     image_url VARCHAR(255) NOT NULL,
     sort_order INT NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL
+);
+
+-- #7 B 域评价表（H2 MySQL 模式，供集成测试）
+DROP TABLE IF EXISTS review;
+
+CREATE TABLE review (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    order_id BIGINT NOT NULL,
+    item_id BIGINT NOT NULL,
+    reviewer_id BIGINT NOT NULL,
+    seller_id BIGINT NOT NULL,
+    rating TINYINT NOT NULL,
+    content VARCHAR(1000) NULL,
     created_at DATETIME NOT NULL,
-    updated_at DATETIME NOT NULL
+    updated_at DATETIME NOT NULL,
+    CONSTRAINT uk_review_order UNIQUE (order_id)
+);
+
+-- #7 评价资格集成测试使用真实订单只读查询；仅测试 schema，不改订单生产表。
+DROP TABLE IF EXISTS trade_order;
+
+CREATE TABLE trade_order (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    order_no VARCHAR(40) NOT NULL,
+    item_id BIGINT NOT NULL,
+    buyer_id BIGINT NOT NULL,
+    seller_id BIGINT NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    buyer_remark VARCHAR(255) NULL,
+    reject_reason VARCHAR(255) NULL,
+    confirmed_at DATETIME NULL,
+    completed_at DATETIME NULL,
+    cancelled_at DATETIME NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    CONSTRAINT uk_trade_order_no UNIQUE (order_no)
 );

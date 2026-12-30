@@ -25,12 +25,15 @@ public interface ItemService {
     /** 商家：我的商品列表（本人全部状态） */
     PageResult<ItemView> listMyItems(Long userId, String status, Integer page, Integer pageSize);
 
+    /** 商家：查看本人商品详情（含下架/锁定/售出，供编辑回填） */
+    ItemView getMyItem(Long userId, Long itemId);
+
     /** 商家：发布商品（需有效会员、MERCHANT 角色） */
     ItemView createItem(Long userId, String role, ItemUpsertRequest request);
 
     /** 商家：编辑本人商品（LOCKED/SOLD 不可编辑） */
-    ItemView updateItem(Long userId, Long itemId, ItemUpsertRequest request);
+    ItemView updateItem(Long userId, String role, Long itemId, ItemUpsertRequest request);
 
     /** 商家：上下架（仅本人，ON_SALE ↔ OFF_SHELF） */
-    ItemView changeShelf(Long userId, Long itemId, String targetStatus);
+    ItemView changeShelf(Long userId, String role, Long itemId, String targetStatus);
 }

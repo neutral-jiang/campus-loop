@@ -80,7 +80,7 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
-import { createItem, updateItem, uploadItemImage, fetchCategories } from '@/api/item'
+import { createItem, updateItem, uploadItemImage, fetchCategories, fetchMyItem } from '@/api/item'
 import { ITEM_RULES, type Category, type ItemUpsertPayload } from '@/types/item'
 
 const route = useRoute()
@@ -198,7 +198,20 @@ onMounted(async () => {
   } catch {
     // 分类加载失败不阻断表单
   }
-  // 编辑场景：待详情接口回填（含 summary/conditionLevel/已有图片）
+  if (isEdit.value) {
+    try {
+      const detail = await fetchMyItem(editId.value)
+      form.categoryId = detail.categoryId ?? ''
+      form.title = detail.title
+      form.summary = detail.summary || ''
+      form.price = detail.price
+      form.conditionLevel = detail.conditionLevel
+      form.description = detail.descriptionHtml
+      form.imageUrls = detail.images.map((image) => image.url)
+    } catch {
+      ElMessage.error('商品信息加载失败，请返回重试')
+    }
+  }
 })
 </script>
 

@@ -6,7 +6,11 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campusloop.common.api.PageQuery;
 import com.campusloop.common.api.PageResult;
 import com.campusloop.common.exception.BusinessException;
+import com.campusloop.common.util.TimeUtils;
+import com.campusloop.item.api.ItemBrief;
+import com.campusloop.item.api.ItemQueryService;
 import com.campusloop.item.api.ItemStateService;
+import com.campusloop.item.api.OrderItemSnapshot;
 import com.campusloop.item.dto.ItemUpsertRequest;
 import com.campusloop.item.entity.Item;
 import com.campusloop.item.entity.ItemCategory;
@@ -22,18 +26,21 @@ import com.campusloop.item.vo.CategoryView;
 import com.campusloop.item.vo.ItemView;
 import com.campusloop.membership.api.MembershipQueryService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
 @Transactional(readOnly = true)
-public class ItemServiceImpl implements ItemService, ItemStateService {
+public class ItemServiceImpl implements ItemService, ItemQueryService, ItemStateService {
 
     private static final BigDecimal PRICE_MIN = new BigDecimal("0.01");
     private static final BigDecimal PRICE_MAX = new BigDecimal("99999.99");
@@ -86,13 +93,15 @@ public class ItemServiceImpl implements ItemService, ItemStateService {
     }
 
     @Override
+    @Transactional
     public ItemView getPublicDetail(Long itemId) {
         Item item = requireItem(itemId);
         // 公开端只可见在售；LOCKED/SOLD/OFF_SHELF 按不存在处理
-        if (item.getStatus() != ItemStatus.ON_SALE.name()) {
+        if (ItemStatus.of(item.getStatus()) != ItemStatus.ON_SALE) {
             throw BusinessException.notFound("商品不存在或已不可用");
         }
-        incrementView(item);
+        itemMapper.incrementViewCount(itemId);
+        item.setViewCount(item.getViewCount() == null ? 1 : item.getViewCount() + 1);
         return toView(item);
     }
 
@@ -111,6 +120,11 @@ public class ItemServiceImpl implements ItemService, ItemStateService {
     }
 
     @Override
+    public ItemView getMyItem(Long userId, Long itemId) {
+        return toView(requireOwnedItem(userId, itemId));
+    }
+
+    @Override
     @Transactional
     public ItemView createItem(Long userId, String role, ItemUpsertRequest request) {
         if (!"MERCHANT".equals(role)) {
@@ -123,7 +137,7 @@ public class ItemServiceImpl implements ItemService, ItemStateService {
         validateImages(request.imageUrls());
         BigDecimal price = validatePrice(request.price());
 
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = TimeUtils.now();
         Item item = new Item();
         item.setSellerId(userId);
         item.setCategoryId(request.categoryId());
@@ -144,24 +158,50 @@ public class ItemServiceImpl implements ItemService, ItemStateService {
 
     @Override
     @Transactional
-    public ItemView updateItem(Long userId, Long itemId, ItemUpsertRequest request) {
+    public ItemView updateItem(Long userId, String role, Long itemId, ItemUpsertRequest request) {
+        if (!"MERCHANT".equals(role)) {
+            throw BusinessException.forbidden("仅商家可编辑商品");
+        }
         Item item = requireOwnedItem(userId, itemId);
         ItemStatus status = ItemStatus.of(item.getStatus());
         if (status == ItemStatus.LOCKED || status == ItemStatus.SOLD) {
             throw BusinessException.conflict("该商品当前状态不可编辑");
         }
+        if (!membershipQueryService.isActive(userId)) {
+            throw BusinessException.forbidden("有效会员才可编辑商品");
+        }
         validateCategory(request.categoryId());
         validateImages(request.imageUrls());
         BigDecimal price = validatePrice(request.price());
 
+        String title = request.title().trim();
+        String summary = request.summary() == null ? null : request.summary().trim();
+        String description = HtmlSanitizer.sanitize(request.description());
+        String conditionLevel = ConditionLevel.of(request.conditionLevel()).name();
+        LocalDateTime now = TimeUtils.now();
+        // 条件更新且不写 status：避免与订单域锁单并发时把 LOCKED 覆盖回 ON_SALE。
+        int rows = itemMapper.update(null,
+                new LambdaUpdateWrapper<Item>()
+                        .eq(Item::getId, itemId)
+                        .eq(Item::getSellerId, userId)
+                        .in(Item::getStatus, ItemStatus.ON_SALE.name(), ItemStatus.OFF_SHELF.name())
+                        .set(Item::getCategoryId, request.categoryId())
+                        .set(Item::getTitle, title)
+                        .set(Item::getSummary, summary)
+                        .set(Item::getDescription, description)
+                        .set(Item::getPrice, price)
+                        .set(Item::getConditionLevel, conditionLevel)
+                        .set(Item::getUpdatedAt, now));
+        if (rows != 1) {
+            throw BusinessException.conflict("该商品当前状态不可编辑");
+        }
         item.setCategoryId(request.categoryId());
-        item.setTitle(request.title().trim());
-        item.setSummary(request.summary() == null ? null : request.summary().trim());
-        item.setDescription(HtmlSanitizer.sanitize(request.description()));
+        item.setTitle(title);
+        item.setSummary(summary);
+        item.setDescription(description);
         item.setPrice(price);
-        item.setConditionLevel(ConditionLevel.of(request.conditionLevel()).name());
-        item.setUpdatedAt(LocalDateTime.now());
-        itemMapper.updateById(item);
+        item.setConditionLevel(conditionLevel);
+        item.setUpdatedAt(now);
 
         // 替换图片：先删旧图再按新顺序保存
         itemImageMapper.delete(new LambdaQueryWrapper<ItemImage>().eq(ItemImage::getItemId, itemId));
@@ -171,7 +211,10 @@ public class ItemServiceImpl implements ItemService, ItemStateService {
 
     @Override
     @Transactional
-    public ItemView changeShelf(Long userId, Long itemId, String targetStatus) {
+    public ItemView changeShelf(Long userId, String role, Long itemId, String targetStatus) {
+        if (!"MERCHANT".equals(role)) {
+            throw BusinessException.forbidden("仅商家可管理商品上下架");
+        }
         Item item = requireOwnedItem(userId, itemId);
         ItemStatus current = ItemStatus.of(item.getStatus());
         ItemStatus target = ItemStatus.of(targetStatus);
@@ -184,45 +227,109 @@ public class ItemServiceImpl implements ItemService, ItemStateService {
         if (current == target) {
             return toView(item);
         }
+        if (target == ItemStatus.ON_SALE && !membershipQueryService.isActive(userId)) {
+            throw BusinessException.forbidden("有效会员才可重新上架商品");
+        }
+        LocalDateTime now = TimeUtils.now();
+        int rows = itemMapper.update(null,
+                new LambdaUpdateWrapper<Item>()
+                        .eq(Item::getId, itemId)
+                        .eq(Item::getSellerId, userId)
+                        .eq(Item::getStatus, current.name())
+                        .set(Item::getStatus, target.name())
+                        .set(Item::getUpdatedAt, now));
+        if (rows != 1) {
+            throw BusinessException.conflict("该商品当前状态不可上下架");
+        }
         item.setStatus(target.name());
-        item.setUpdatedAt(LocalDateTime.now());
-        itemMapper.updateById(item);
+        item.setUpdatedAt(now);
         return toView(item);
     }
 
     // ------------------------------------------------------------------ 跨域状态联动（供订单域 #9）
 
     @Override
-    @Transactional
-    public boolean lockForOrder(Long itemId) {
+    @Transactional(propagation = Propagation.MANDATORY)
+    public OrderItemSnapshot lockForOrder(Long itemId) {
+        if (itemId == null) {
+            throw BusinessException.notFound("商品不存在");
+        }
         int rows = itemMapper.update(null,
                 new LambdaUpdateWrapper<Item>()
                         .eq(Item::getId, itemId)
                         .eq(Item::getStatus, ItemStatus.ON_SALE.name())
-                        .set(Item::getStatus, ItemStatus.LOCKED.name()));
-        return rows > 0;
+                        .set(Item::getStatus, ItemStatus.LOCKED.name())
+                        .set(Item::getUpdatedAt, TimeUtils.now()));
+        if (rows != 1) {
+            Item current = itemMapper.selectById(itemId);
+            if (current == null) {
+                throw BusinessException.notFound("商品不存在");
+            }
+            throw BusinessException.conflict("商品当前不可下单");
+        }
+        // 已成功原子更新，当前事务持有该行写锁；重新读取以返回更新后的商品信息。
+        Item item = itemMapper.selectById(itemId);
+        if (item == null) {
+            throw BusinessException.notFound("商品不存在");
+        }
+        return new OrderItemSnapshot(
+                item.getId(),
+                item.getSellerId(),
+                item.getTitle(),
+                item.getPrice(),
+                firstImageUrl(item.getId()),
+                item.getCategoryId(),
+                categoryName(item.getCategoryId()));
     }
 
     @Override
-    @Transactional
-    public boolean releaseToOnSale(Long itemId) {
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void releaseFromOrder(Long itemId) {
         int rows = itemMapper.update(null,
                 new LambdaUpdateWrapper<Item>()
                         .eq(Item::getId, itemId)
                         .eq(Item::getStatus, ItemStatus.LOCKED.name())
-                        .set(Item::getStatus, ItemStatus.ON_SALE.name()));
-        return rows > 0;
+                        .set(Item::getStatus, ItemStatus.ON_SALE.name())
+                        .set(Item::getUpdatedAt, TimeUtils.now()));
+        if (rows != 1) {
+            throw BusinessException.conflict("商品当前状态不可释放");
+        }
     }
 
     @Override
-    @Transactional
-    public boolean markSold(Long itemId) {
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void markSoldFromOrder(Long itemId) {
         int rows = itemMapper.update(null,
                 new LambdaUpdateWrapper<Item>()
                         .eq(Item::getId, itemId)
                         .eq(Item::getStatus, ItemStatus.LOCKED.name())
-                        .set(Item::getStatus, ItemStatus.SOLD.name()));
-        return rows > 0;
+                        .set(Item::getStatus, ItemStatus.SOLD.name())
+                        .set(Item::getUpdatedAt, TimeUtils.now()));
+        if (rows != 1) {
+            throw BusinessException.conflict("商品当前状态不可售出");
+        }
+    }
+
+    // ------------------------------------------------------------------ 跨域只读查询（供订单/会话等）
+
+    @Override
+    public ItemBrief getBrief(Long itemId) {
+        if (itemId == null) {
+            return null;
+        }
+        Item item = itemMapper.selectById(itemId);
+        if (item == null) {
+            return null;
+        }
+        return new ItemBrief(
+                item.getId(),
+                item.getSellerId(),
+                item.getTitle(),
+                item.getPrice(),
+                firstImageUrl(item.getId()),
+                item.getCategoryId(),
+                categoryName(item.getCategoryId()),
+                item.getStatus());
     }
 
     // ------------------------------------------------------------------ 内部辅助
@@ -233,6 +340,22 @@ public class ItemServiceImpl implements ItemService, ItemStateService {
             throw BusinessException.notFound("商品不存在");
         }
         return item;
+    }
+
+    private String firstImageUrl(Long itemId) {
+        List<ItemImage> images = itemImageMapper.selectByItemId(itemId);
+        if (images == null || images.isEmpty()) {
+            return null;
+        }
+        return images.get(0).getImageUrl();
+    }
+
+    private String categoryName(Long categoryId) {
+        if (categoryId == null) {
+            return null;
+        }
+        ItemCategory category = categoryMapper.selectById(categoryId);
+        return category == null ? null : category.getName();
     }
 
     private Item requireOwnedItem(Long userId, Long itemId) {
@@ -259,6 +382,23 @@ public class ItemServiceImpl implements ItemService, ItemStateService {
         }
         if (imageUrls.size() > IMAGE_MAX) {
             throw BusinessException.badRequest("图片数量最多 9 张");
+        }
+        Set<String> seen = new HashSet<>();
+        for (String url : imageUrls) {
+            if (url == null || url.isBlank()) {
+                throw BusinessException.badRequest("图片地址不能为空");
+            }
+            String normalized = url.trim();
+            if (!normalized.startsWith("/uploads/")
+                    || normalized.contains("..")
+                    || normalized.contains("\\")
+                    || normalized.contains("://")
+                    || normalized.length() > 255) {
+                throw BusinessException.badRequest("图片地址必须是本系统上传的相对 URL");
+            }
+            if (!seen.add(normalized)) {
+                throw BusinessException.badRequest("图片地址不能重复");
+            }
         }
     }
 
@@ -301,14 +441,8 @@ public class ItemServiceImpl implements ItemService, ItemStateService {
             image.setSortOrder(order++);
             LocalDateTime now = LocalDateTime.now();
             image.setCreatedAt(now);
-            image.setUpdatedAt(now);
             itemImageMapper.insert(image);
         }
-    }
-
-    private void incrementView(Item item) {
-        item.setViewCount(item.getViewCount() == null ? 1 : item.getViewCount() + 1);
-        itemMapper.updateById(item);
     }
 
     private List<ItemView> toViews(List<Item> items) {

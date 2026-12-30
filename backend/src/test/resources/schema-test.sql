@@ -136,3 +136,29 @@ CREATE TABLE trade_order (
     updated_at DATETIME NOT NULL,
     CONSTRAINT uk_trade_order_no UNIQUE (order_no)
 );
+
+-- #8 C 域站内信表（H2 MySQL 模式，供集成测试）
+DROP TABLE IF EXISTS message;
+DROP TABLE IF EXISTS conversation;
+
+CREATE TABLE conversation (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    item_id BIGINT NULL,
+    buyer_id BIGINT NOT NULL,
+    seller_id BIGINT NOT NULL,
+    last_message VARCHAR(500) NULL,
+    last_message_at DATETIME NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    CONSTRAINT uk_conversation_item_buyer UNIQUE (item_id, buyer_id)
+);
+
+CREATE TABLE message (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    conversation_id BIGINT NOT NULL,
+    sender_id BIGINT NOT NULL,
+    receiver_id BIGINT NOT NULL,
+    content TEXT NOT NULL,
+    is_read TINYINT NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL
+);

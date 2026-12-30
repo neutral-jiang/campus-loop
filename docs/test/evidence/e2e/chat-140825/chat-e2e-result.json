@@ -1,0 +1,57 @@
+{
+  "case": "C-01-CHAT-FLOW",
+  "status": "PASS",
+  "executedAt": "2026-12-30T14:08:36+08:00",
+  "baseUrl": "http://127.0.0.1:5174",
+  "backendUrl": "http://127.0.0.1:18080",
+  "item": {
+    "id": 2,
+    "title": "二手机械键盘"
+  },
+  "conversationId": "2",
+  "api": {
+    "unreadCount": 0,
+    "total": 2,
+    "lastMessage": "可以，周末图书馆见"
+  },
+  "mysql": {
+    "buyerId": "4",
+    "sellerId": "2",
+    "lastMessage": "可以，周末图书馆见",
+    "messageCount": "2",
+    "buyerUnread": "0"
+  },
+  "steps": [
+    {
+      "step": "确认种子商品 2 为 ON_SALE",
+      "detail": "二手机械键盘"
+    },
+    {
+      "step": "student_buyer 从商品 2 发起会话并发送消息",
+      "detail": "conversationId=2"
+    },
+    {
+      "step": "merchant_demo 从站内信列表进入会话并回复",
+      "detail": "merchant message sent"
+    },
+    {
+      "step": "买家页面保持打开，轮询收到商家回复",
+      "detail": "without reload"
+    },
+    {
+      "step": "真实 API 核对会话未读与消息分页",
+      "detail": "{\"unreadCount\": 0, \"total\": 2, \"lastMessage\": \"可以，周末图书馆见\"}"
+    },
+    {
+      "step": "MySQL 核对会话双方、消息数和买家未读",
+      "detail": "{\"buyerId\": \"4\", \"sellerId\": \"2\", \"lastMessage\": \"可以，周末图书馆见\", \"messageCount\": \"2\", \"buyerUnread\": \"0\"}"
+    }
+  ],
+  "screenshots": [
+    "screenshots/01-item-chat-entry.png",
+    "screenshots/02-buyer-conversation-sent.png",
+    "screenshots/05-buyer-polling-received.png",
+    "screenshots/03-merchant-list.png",
+    "screenshots/04-merchant-conversation.png"
+  ]
+}

@@ -39,6 +39,10 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 DEMO_PASSWORD = "Campus@123"
 REVIEW_ORDER_ID = 9100
 REVIEW_ITEM_TITLE = "宿舍小台灯"
+# Edge may load its own MSN new-tab content in the background even in headless mode.
+# Those browser-internal CSP/unload messages are not campus-loop application errors.
+EDGE_INTERNAL_NOISE = ("ntp.msn.cn", "assets.msn.cn", "assets2.msn.cn", "www.msn.cn",
+                       "microsoft.cbc", "edgeChromium")
 
 
 def http_json(method: str, url: str, payload: dict[str, Any] | None = None,
@@ -256,6 +260,7 @@ class Runner:
         self.context: dict[str, Any] = {}
         self.shots: list[str] = []
         self.console_errors: list[dict[str, Any]] = []
+        self.ignored_edge_noise = 0
         self.run_started = datetime.now().astimezone()
 
     def run_case(self, case_id: str, title: str, func) -> None:
@@ -279,8 +284,12 @@ class Runner:
             try:
                 for entry in browser.driver.get_log("browser"):
                     if entry.get("level") == "SEVERE":
+                        message = entry.get("message", "")
+                        if any(noise in message for noise in EDGE_INTERNAL_NOISE):
+                            self.ignored_edge_noise += 1
+                            continue
                         self.console_errors.append({"case": case_id, "level": "SEVERE",
-                                                    "message": entry.get("message", "")[:600]})
+                                                    "message": message[:600]})
             except Exception:
                 pass
             self.shots.extend(browser.shots)
@@ -632,6 +641,7 @@ def main() -> int:
         "cases": runner.cases,
         "screenshots": runner.shots,
         "browserConsoleSevere": runner.console_errors,
+        "browserConsoleIgnoredEdgeNoise": runner.ignored_edge_noise,
         "durationMs": round((time.monotonic() - started) * 1000),
         "notes": "PARTIAL 表示已执行用例全部通过，但完整主流程仍被未合入的 C 域接口阻塞，不能关闭 #12。",
     }

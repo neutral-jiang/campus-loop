@@ -1,0 +1,193 @@
+{
+  "generatedAt": "2026-12-30 15:52:49 +08:00",
+  "note": "allThreads 为 JMeter 线程活动数，用于确认是否形成目标并发；不是服务端同时处理请求数的独立测量。",
+  "scenarios": [
+    {
+      "scenario": "login-50",
+      "jtl": "tests/performance/results/qa-02-20261230/login-50.jtl",
+      "targetLabel": "POST /api/v1/auth/login",
+      "samples": 50,
+      "allThreadsMin": 1,
+      "allThreadsMax": 50,
+      "allThreadsAverage": 29.2,
+      "expectedThreads": 50,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "login-100",
+      "jtl": "tests/performance/results/qa-02-20261230/login-100.jtl",
+      "targetLabel": "POST /api/v1/auth/login",
+      "samples": 100,
+      "allThreadsMin": 1,
+      "allThreadsMax": 100,
+      "allThreadsAverage": 53.6,
+      "expectedThreads": 100,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "login-200",
+      "jtl": "tests/performance/results/qa-02-20261230/login-200.jtl",
+      "targetLabel": "POST /api/v1/auth/login",
+      "samples": 200,
+      "allThreadsMin": 200,
+      "allThreadsMax": 200,
+      "allThreadsAverage": 200,
+      "expectedThreads": 200,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "items-50",
+      "jtl": "tests/performance/results/qa-02-20261230/items-50.jtl",
+      "targetLabel": "GET /api/v1/items?page=1&pageSize=10",
+      "samples": 500,
+      "allThreadsMin": 1,
+      "allThreadsMax": 50,
+      "allThreadsAverage": 47.8,
+      "expectedThreads": 50,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "items-100",
+      "jtl": "tests/performance/results/qa-02-20261230/items-100.jtl",
+      "targetLabel": "GET /api/v1/items?page=1&pageSize=10",
+      "samples": 1000,
+      "allThreadsMin": 1,
+      "allThreadsMax": 100,
+      "allThreadsAverage": 95.2,
+      "expectedThreads": 100,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "items-200",
+      "jtl": "tests/performance/results/qa-02-20261230/items-200.jtl",
+      "targetLabel": "GET /api/v1/items?page=1&pageSize=10",
+      "samples": 2000,
+      "allThreadsMin": 4,
+      "allThreadsMax": 200,
+      "allThreadsAverage": 189.8,
+      "expectedThreads": 200,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "orders-50",
+      "jtl": "tests/performance/results/qa-02-20261230/orders-50.jtl",
+      "targetLabel": "POST /api/v1/orders",
+      "samples": 50,
+      "allThreadsMin": 7,
+      "allThreadsMax": 50,
+      "allThreadsAverage": 27.8,
+      "expectedThreads": 50,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "orders-100",
+      "jtl": "tests/performance/results/qa-02-20261230/orders-100.jtl",
+      "targetLabel": "POST /api/v1/orders",
+      "samples": 100,
+      "allThreadsMin": 1,
+      "allThreadsMax": 100,
+      "allThreadsAverage": 52.2,
+      "expectedThreads": 100,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "orders-200",
+      "jtl": "tests/performance/results/qa-02-20261230/orders-200.jtl",
+      "targetLabel": "POST /api/v1/orders",
+      "samples": 200,
+      "allThreadsMin": 1,
+      "allThreadsMax": 200,
+      "allThreadsAverage": 59.9,
+      "expectedThreads": 200,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "pay-50",
+      "jtl": "tests/performance/results/qa-02-20261230/pay-50.jtl",
+      "targetLabel": "POST /api/v1/membership/orders/{orderId}/pay",
+      "samples": 50,
+      "allThreadsMin": 7,
+      "allThreadsMax": 50,
+      "allThreadsAverage": 28.7,
+      "expectedThreads": 50,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "pay-100",
+      "jtl": "tests/performance/results/qa-02-20261230/pay-100.jtl",
+      "targetLabel": "POST /api/v1/membership/orders/{orderId}/pay",
+      "samples": 100,
+      "allThreadsMin": 6,
+      "allThreadsMax": 100,
+      "allThreadsAverage": 53.1,
+      "expectedThreads": 100,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "pay-200",
+      "jtl": "tests/performance/results/qa-02-20261230/pay-200.jtl",
+      "targetLabel": "POST /api/v1/membership/orders/{orderId}/pay",
+      "samples": 200,
+      "allThreadsMin": 1,
+      "allThreadsMax": 159,
+      "allThreadsAverage": 67.4,
+      "expectedThreads": 200,
+      "reachedExpectedConcurrency": false
+    },
+    {
+      "scenario": "analytics-50",
+      "jtl": "tests/performance/results/qa-02-20261230/analytics-50.jtl",
+      "targetLabel": "GET /api/v1/admin/analytics/overview",
+      "samples": 500,
+      "allThreadsMin": 1,
+      "allThreadsMax": 50,
+      "allThreadsAverage": 47.8,
+      "expectedThreads": 50,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "analytics-100",
+      "jtl": "tests/performance/results/qa-02-20261230/analytics-100.jtl",
+      "targetLabel": "GET /api/v1/admin/analytics/overview",
+      "samples": 1000,
+      "allThreadsMin": 2,
+      "allThreadsMax": 100,
+      "allThreadsAverage": 95.2,
+      "expectedThreads": 100,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "analytics-200",
+      "jtl": "tests/performance/results/qa-02-20261230/analytics-200.jtl",
+      "targetLabel": "GET /api/v1/admin/analytics/overview",
+      "samples": 2000,
+      "allThreadsMin": 3,
+      "allThreadsMax": 200,
+      "allThreadsAverage": 190.1,
+      "expectedThreads": 200,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "same-item-100",
+      "jtl": "tests/performance/results/qa-02-20261230/same-item-100.jtl",
+      "targetLabel": "POST /api/v1/orders（同一商品）",
+      "samples": 100,
+      "allThreadsMin": 1,
+      "allThreadsMax": 100,
+      "allThreadsAverage": 50.7,
+      "expectedThreads": 100,
+      "reachedExpectedConcurrency": true
+    },
+    {
+      "scenario": "payment-100",
+      "jtl": "tests/performance/results/qa-02-20261230/payment-100.jtl",
+      "targetLabel": "POST /api/v1/membership/orders/9999/pay",
+      "samples": 100,
+      "allThreadsMin": 2,
+      "allThreadsMax": 100,
+      "allThreadsAverage": 51.6,
+      "expectedThreads": 100,
+      "reachedExpectedConcurrency": true
+    }
+  ]
+}

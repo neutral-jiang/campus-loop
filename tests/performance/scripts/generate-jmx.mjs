@@ -60,7 +60,7 @@ function loginRequest({ name = '登录', admin = false, perfUser = false, extrac
   return httpRequest({ name, method: 'POST', path: '/api/v1/auth/login', body, extractToken });
 }
 
-function threadGroup({ name, children, loops = '1', threads = '${__P(threads,50)}', rampUp = '${__P(rampUp,5)}' }) {
+function threadGroup({ name, children, loops = '1', threads = '${__P(threads,50)}', rampUp = '${__P(rampUp,1)}' }) {
   const xml = `<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="${esc(name)}" enabled="true">${prop('ThreadGroup.on_sample_error', 'continue')}<elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">${boolProp('LoopController.continue_forever', 'false')}${prop('LoopController.loops', loops)}</elementProp>${prop('ThreadGroup.num_threads', threads)}${prop('ThreadGroup.ramp_time', rampUp)}${boolProp('ThreadGroup.scheduler', 'false')}${prop('ThreadGroup.duration', '')}${prop('ThreadGroup.delay', '')}${boolProp('ThreadGroup.same_user_on_next_iteration', 'true')}</ThreadGroup>`;
   return node(xml, children);
 }
@@ -82,21 +82,22 @@ function buildPlan({ testName, comment, threadName, children, threads, rampUp, l
 
 const plans = {};
 
-// 1. 登录基线：100 个独立账号并发登录，每个线程执行一次。
+// 1. 登录基线：100 个独立账号并发登录，每个线程执行一次；集合点保证目标请求真实并发。
 plans['login-baseline.jmx'] = buildPlan({
   testName: 'QA-02 登录基线',
-  comment: 'POST /api/v1/auth/login；-Jthreads=50/100 -JrampUp=5 -JdataFile=...；CSV 账号独立。',
-  threadName: '登录基线（每线程一次）',
-  children: [csvDataSet(), loginRequest({ name: 'POST /api/v1/auth/login' })],
+  comment: 'POST /api/v1/auth/login；-Jthreads=50/100/200 -JrampUp=1 -JdataFile=...；CSV 账号独立；集合点同步释放。',
+  threadName: '登录基线（集合点同步）',
+  children: [csvDataSet(), syncTimer(), loginRequest({ name: 'POST /api/v1/auth/login' })],
   loops: '1'
 });
 
-// 2. 公开商品查询基线：无登录，每个线程循环 readLoops 次。
+// 2. 公开商品查询基线：无登录，每个线程循环 readLoops 次；每轮集合点同步释放。
 plans['items-baseline.jmx'] = buildPlan({
   testName: 'QA-02 商品查询基线',
-  comment: 'GET /api/v1/items；-Jthreads=50/100 -JrampUp=5 -Jloops=10；公开接口。',
-  threadName: '商品查询基线',
+  comment: 'GET /api/v1/items；-Jthreads=50/100/200 -JrampUp=1 -Jloops=10；公开接口；每轮集合点同步释放。',
+  threadName: '商品查询基线（集合点同步）',
   children: [
+    syncTimer(),
     httpRequest({
       name: 'GET /api/v1/items?page=1&pageSize=10',
       method: 'GET',
@@ -107,14 +108,15 @@ plans['items-baseline.jmx'] = buildPlan({
   loops: '${__P(loops,10)}'
 });
 
-// 3. 下单基线：每线程独立账号与独立商品，先登录再 POST /orders。
+// 3. 下单基线：每线程独立账号与独立商品，先登录，集合点同步后 POST /orders。
 plans['orders-baseline.jmx'] = buildPlan({
   testName: 'QA-02 下单基线',
-  comment: 'POST /api/v1/orders；CSV 每行一个独立 itemId；-Jthreads=50/100 -JrampUp=5。',
-  threadName: '下单基线（独立账号/商品）',
+  comment: 'POST /api/v1/orders；CSV 每行一个独立 itemId；-Jthreads=50/100/200 -JrampUp=1；登录后集合点同步释放。',
+  threadName: '下单基线（独立账号/商品，集合点同步）',
   children: [
     csvDataSet(),
     loginRequest({ name: '登录（下单准备）' }),
+    syncTimer(),
     httpRequest({
       name: 'POST /api/v1/orders',
       method: 'POST',
@@ -127,14 +129,15 @@ plans['orders-baseline.jmx'] = buildPlan({
   loops: '1'
 });
 
-// 4. 会员支付基线：每线程独立账号与待支付会员订单，先登录再支付。
+// 4. 会员支付基线：每线程独立账号与待支付会员订单，先登录，集合点同步后支付。
 plans['membership-pay-baseline.jmx'] = buildPlan({
   testName: 'QA-02 会员支付基线',
-  comment: 'POST /api/v1/membership/orders/{orderId}/pay；CSV 每行独立账号/订单；-Jthreads=50/100 -JrampUp=5。',
-  threadName: '会员支付基线（独立账号/订单）',
+  comment: 'POST /api/v1/membership/orders/{orderId}/pay；CSV 每行独立账号/订单；-Jthreads=50/100/200 -JrampUp=1；登录后集合点同步释放。',
+  threadName: '会员支付基线（独立账号/订单，集合点同步）',
   children: [
     csvDataSet(),
     loginRequest({ name: '登录（支付准备）' }),
+    syncTimer(),
     httpRequest({
       name: 'POST /api/v1/membership/orders/{orderId}/pay',
       method: 'POST',
@@ -147,17 +150,18 @@ plans['membership-pay-baseline.jmx'] = buildPlan({
   loops: '1'
 });
 
-// 5. 运营统计基线：管理员每线程登录一次，内层循环查询 overview 10 次。
+// 5. 运营统计基线：管理员每线程登录一次，内层循环查询 overview 10 次；每轮集合点同步释放。
 plans['analytics-baseline.jmx'] = buildPlan({
   testName: 'QA-02 运营统计基线',
-  comment: 'GET /api/v1/admin/analytics/overview；管理员登录后循环查询；-Jthreads=50/100 -Jloops=10。',
-  threadName: '运营统计基线',
+  comment: 'GET /api/v1/admin/analytics/overview；管理员登录后循环查询；-Jthreads=50/100/200 -Jloops=10；每轮集合点同步释放。',
+  threadName: '运营统计基线（集合点同步）',
   children: [
     loginRequest({ name: '管理员登录（统计准备）', admin: true }),
     loopController({
       name: '统计查询循环',
       loops: '${__P(loops,10)}',
       children: [
+        syncTimer(),
         httpRequest({
           name: 'GET /api/v1/admin/analytics/overview',
           method: 'GET',

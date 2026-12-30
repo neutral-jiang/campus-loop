@@ -30,7 +30,7 @@
           <div class="desc" v-html="sanitizedDescription"></div>
           <el-divider />
           <div class="actions">
-            <el-button v-if="canContact" type="primary" @click="onContact">咨询卖家</el-button>
+            <el-button v-if="canContact" type="primary" :loading="contacting" @click="onContact">咨询卖家</el-button>
             <el-button v-if="canBuy" type="success" :loading="buying" @click="onBuy">立即下单</el-button>
           </div>
           <SellerReputationSummary :seller-id="item.sellerId" />
@@ -49,6 +49,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { fetchItemDetail } from '@/api/item'
+import { createConversation } from '@/api/chat'
 import { createOrder } from '@/api/order'
 import { useAuthStore } from '@/stores/auth'
 import StateBlock from '@/components/common/StateBlock.vue'
@@ -65,6 +66,7 @@ const state = ref<'loading' | '404' | '403' | 'error' | 'done'>('loading')
 const errorMsg = ref('')
 const activeIdx = ref(0)
 const buying = ref(false)
+const contacting = ref(false)
 
 const imageList = computed(() => item.value?.images.map((i) => i.url) ?? [])
 const currentImage = computed(() => imageList.value[activeIdx.value])
@@ -78,7 +80,7 @@ const sanitizedDescription = computed(() => {
 })
 
 const canBuy = computed(() => item.value?.status === 'ON_SALE' && auth.role === 'USER')
-const canContact = computed(() => item.value?.status === 'ON_SALE')
+const canContact = computed(() => item.value?.status === 'ON_SALE' && auth.role === 'USER')
 
 async function load() {
   const id = String(route.params.id)
@@ -98,9 +100,25 @@ async function load() {
   }
 }
 
-function onContact() {
-  // #8 站内信接入后跳转会话；占位提示
-  router.push('/items')
+async function onContact() {
+  if (!item.value || contacting.value) return
+  if (!auth.isLoggedIn) {
+    router.push({ path: '/login', query: { redirect: route.fullPath } })
+    return
+  }
+  if (auth.role !== 'USER') {
+    ElMessage.warning('仅普通用户可以咨询卖家')
+    return
+  }
+  contacting.value = true
+  try {
+    const conversation = await createConversation(item.value.id)
+    router.push(`/messages/${conversation.id}`)
+  } catch {
+    // 统一请求拦截器已展示后端错误（如商品已下架、会话创建失败等）。
+  } finally {
+    contacting.value = false
+  }
 }
 async function onBuy() {
   if (!item.value || buying.value) return

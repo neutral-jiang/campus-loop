@@ -43,6 +43,18 @@ const router = createRouter({
           meta: { roles: ['USER', 'MERCHANT'] },
         },
         {
+          path: 'messages',
+          name: 'ChatList',
+          component: () => import('@/views/chat/ChatList.vue'),
+          meta: { roles: ['USER', 'MERCHANT'] },
+        },
+        {
+          path: 'messages/:id',
+          name: 'ChatDetail',
+          component: () => import('@/views/chat/ChatDetail.vue'),
+          meta: { roles: ['USER', 'MERCHANT'] },
+        },
+        {
           path: 'orders',
           name: 'OrderList',
           component: () => import('@/views/order/OrderList.vue'),

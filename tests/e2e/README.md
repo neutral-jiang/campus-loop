@@ -43,6 +43,20 @@ python -X utf8 tests/e2e/test_order_flow.py `
 
 本次结果见 [docs/test/C-02_订单主链路E2E_2026-12-30.md](../../docs/test/C-02_订单主链路E2E_2026-12-30.md)。
 
+### C-01 站内信专项
+
+`test_chat_flow.py` 创建两个独立 Edge 会话（买家、商家同时在线），覆盖商品详情咨询入口、站内信列表、发消息、商家回复、买家 3 秒轮询收消息、API 未读和 MySQL 核对。使用种子商品 2，要求数据库为干净种子状态；聊天不要求会员：
+
+```powershell
+python -X utf8 tests/e2e/test_chat_flow.py `
+  --base-url http://127.0.0.1:5174 `
+  --backend-url http://127.0.0.1:18080 `
+  --output-dir docs/test/evidence/e2e `
+  --mysql "<mysql.exe 路径>" --db-port 3308 --db-name campus_loop
+```
+
+本次结果见 [docs/test/C-01_站内信E2E_2026-12-30.md](../../docs/test/C-01_站内信E2E_2026-12-30.md)。
+
 ## 3. 数据库夹具与安全边界
 
 - `BUYER-REVIEW` 用例需要一笔真实 `COMPLETED` 订单，但 C 域 #9 尚未提供下单/完成接口。脚本会先删除测试订单 `id=9100` 及其评价，再插入订单 `9100`（买家 `student_demo`、商家 `merchant_demo`、商品“宿舍小台灯”，`COMPLETED`）。**这是明确标注的夹具，不代表下单流程通过。**

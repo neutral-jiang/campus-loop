@@ -1,0 +1,227 @@
+{
+  "case": "QA-01-FULL-MAIN-FLOW",
+  "status": "PASS",
+  "executedAt": "2026-12-30T16:54:11+08:00",
+  "gitHead": "ccec732831f072c2fcf652f69b9c1c7c09d66835",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:5173",
+    "backendUrl": "http://127.0.0.1:8080",
+    "database": "campus_loop_bverify",
+    "mysqlHost": "127.0.0.1",
+    "mysqlPort": "3306",
+    "browser": "Microsoft Edge (Selenium Manager)",
+    "headless": true
+  },
+  "accounts": {
+    "buyer": {
+      "username": "e2e_fb_5c3360",
+      "nickname": "全流程买家-5c3360",
+      "id": "5"
+    },
+    "merchant": {
+      "username": "e2e_fm_5c3360",
+      "nickname": "全流程商家-5c3360",
+      "id": "6"
+    }
+  },
+  "item": {
+    "id": "4",
+    "title": "全流程闲置教材 5c3360",
+    "price": "66.60"
+  },
+  "order": {
+    "id": "4",
+    "orderNo": "ORD20261230165356C84CE1F28C6F"
+  },
+  "conversation": {
+    "id": "2",
+    "buyerMessage": "全流程咨询：键盘还在吗？5c3360",
+    "sellerMessage": "全流程回复：可以，周末图书馆见 5c3360"
+  },
+  "review": {
+    "content": "全流程真实订单评价：物品与描述一致 5c3360",
+    "rating": 5
+  },
+  "api": {
+    "order": {
+      "id": "4",
+      "orderNo": "ORD20261230165356C84CE1F28C6F",
+      "itemId": "4",
+      "itemTitle": "全流程闲置教材 5c3360",
+      "itemImageUrl": "/uploads/2026/12/b7d5edf61a124bdc8024972bdd7edb6a.png",
+      "categoryId": "1",
+      "categoryName": "图书教材",
+      "price": "66.60",
+      "buyerId": "5",
+      "buyerNickname": "全流程买家-5c3360",
+      "sellerId": "6",
+      "sellerNickname": "全流程商家-5c3360",
+      "status": "COMPLETED",
+      "buyerRemark": null,
+      "rejectReason": null,
+      "createdAt": "2026-12-30 16:53:56",
+      "confirmedAt": "2026-12-30 16:53:58",
+      "completedAt": "2026-12-30 16:54:00",
+      "cancelledAt": null
+    },
+    "merchantOrderStatus": "COMPLETED",
+    "reviewableOrders": [
+      {
+        "orderId": "4",
+        "sellerId": "6",
+        "sellerNickname": "全流程商家-5c3360",
+        "itemId": "4",
+        "itemTitle": "全流程闲置教材 5c3360",
+        "coverUrl": "/uploads/2026/12/b7d5edf61a124bdc8024972bdd7edb6a.png",
+        "price": "66.60",
+        "categoryName": "图书教材",
+        "reviewed": true,
+        "reviewId": "2"
+      }
+    ],
+    "reputation": {
+      "sellerId": "6",
+      "averageRating": "5.0",
+      "reviewCount": 1
+    },
+    "itemReviews": {
+      "items": [
+        {
+          "id": "2",
+          "orderId": "4",
+          "itemId": "4",
+          "reviewerId": "5",
+          "sellerId": "6",
+          "rating": 5,
+          "content": "全流程真实订单评价：物品与描述一致 5c3360",
+          "buyerNickname": "全流程买家-5c3360",
+          "createdAt": "2026-12-30 16:54:02"
+        }
+      ],
+      "total": 1,
+      "page": 1,
+      "pageSize": 10
+    }
+  },
+  "mysql": {
+    "orderStatus": "COMPLETED",
+    "orderItemId": "4",
+    "orderBuyerId": "5",
+    "orderSellerId": "6",
+    "orderCompletedAt": "2026-12-30 16:54:00",
+    "itemStatus": "SOLD",
+    "itemSellerId": "6",
+    "reviewCount": "1",
+    "reviewMaxRating": "5",
+    "reviewContent": "全流程真实订单评价：物品与描述一致 5c3360",
+    "conversationCount": "1",
+    "messageCount": "2",
+    "unreadCount": "0",
+    "buyerPaidMemberships": "1",
+    "merchantPaidMemberships": "1"
+  },
+  "steps": [
+    {
+      "step": "确认真实后端与数据库健康",
+      "detail": "{\"status\": \"UP\", \"application\": \"campus-loop-backend\", \"time\": \"2026-12-30 16:53:31\", \"database\": \"UP\"}"
+    },
+    {
+      "step": "买家注册登录并模拟支付会员",
+      "detail": "username=e2e_fb_5c3360"
+    },
+    {
+      "step": "商家注册登录并模拟支付会员",
+      "detail": "username=e2e_fm_5c3360"
+    },
+    {
+      "step": "商家发布多图/富文本商品并看到在售",
+      "detail": "全流程闲置教材 5c3360"
+    },
+    {
+      "step": "公开搜索接口命中新发布商品",
+      "detail": "itemId=4, buyerId=5, merchantId=6"
+    },
+    {
+      "step": "买家页面关键词搜索命中",
+      "detail": "全流程闲置教材 5c3360"
+    },
+    {
+      "step": "买家查看详情：标题/价格/分类/两图/富文本",
+      "detail": "/items/4"
+    },
+    {
+      "step": "买家从商品详情发起会话并发送消息",
+      "detail": "conversationId=2"
+    },
+    {
+      "step": "商家在站内信列表进入会话并回复",
+      "detail": "全流程回复：可以，周末图书馆见 5c3360"
+    },
+    {
+      "step": "买家不刷新页面，轮询收到商家回复",
+      "detail": "3 秒轮询生效"
+    },
+    {
+      "step": "买家从详情页真实创建订单，商品锁定待确认",
+      "detail": "orderId=4, orderNo=ORD20261230165356C84CE1F28C6F"
+    },
+    {
+      "step": "商家在订单管理确认订单",
+      "detail": "PENDING_CONFIRM → CONFIRMED"
+    },
+    {
+      "step": "买家确认线下交易完成",
+      "detail": "CONFIRMED → COMPLETED"
+    },
+    {
+      "step": "买家对真实已完成订单提交 5 星文字评价",
+      "detail": "一单一评"
+    },
+    {
+      "step": "商家信誉页展示新评价、买家昵称与信誉结果",
+      "detail": "reviewCount=1, averageRating=5.0"
+    },
+    {
+      "step": "买家评价入口更新为已评价",
+      "detail": "列表状态与提交结果一致"
+    },
+    {
+      "step": "管理员角色登录、用户管理可访问、订单页被守卫拒绝",
+      "detail": "三角色切换与权限隔离"
+    },
+    {
+      "step": "API 核对订单/评价入口/商家信誉/商品评价",
+      "detail": "全部与页面一致"
+    },
+    {
+      "step": "MySQL 核对订单/商品终态、评价、会话消息与会员订单",
+      "detail": "{\"orderStatus\": \"COMPLETED\", \"orderItemId\": \"4\", \"orderBuyerId\": \"5\", \"orderSellerId\": \"6\", \"orderCompletedAt\": \"2026-12-30 16:54:00\", \"itemStatus\": \"SOLD\", \"itemSellerId\": \"6\", \"reviewCount\": \"1\", \"reviewMaxRating\": \"5\", \"reviewContent\": \"全流程真实订单评价：物品与描述一致 5c3360\", \"conversationCount\": \"1\", \"messageCount\": \"2\", \"unreadCount\": \"0\", \"buyerPaidMemberships\": \"1\", \"merchantPaidMemberships\": \"1\"}"
+    }
+  ],
+  "screenshots": [
+    "screenshots/01-buyer-membership-active.png",
+    "screenshots/04-public-item-detail.png",
+    "screenshots/05-buyer-chat-sent.png",
+    "screenshots/07-buyer-polling-received.png",
+    "screenshots/08-item-before-order.png",
+    "screenshots/09-order-created-pending.png",
+    "screenshots/11-buyer-completed.png",
+    "screenshots/12-buyer-review-submitted.png",
+    "screenshots/13-seller-reputation-updated.png",
+    "screenshots/14-my-reviews-reviewed.png",
+    "screenshots/02-merchant-membership-active.png",
+    "screenshots/03-merchant-item-published.png",
+    "screenshots/06-merchant-chat-opened.png",
+    "screenshots/10-merchant-confirmed.png",
+    "screenshots/15-admin-users.png",
+    "screenshots/16-admin-role-guard.png"
+  ],
+  "scope": [
+    "真实 Vite 前端 + Spring Boot 后端 + 隔离 MySQL；无接口 Mock",
+    "两个新注册账号通过真实页面购买会员并模拟支付",
+    "商家发布两张 PNG 图片/富文本商品，买家搜索并查看",
+    "买家与商家双会话真实站内信问答，买家轮询收到回复",
+    "真实下单→商家确认→买家确认完成→商品 SOLD→对真实订单评价→商家信誉更新",
+    "管理员角色与权限守卫；API 与 MySQL 终态核对"
+  ]
+}

@@ -1,0 +1,101 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1798611802585,79,登录（下单准备）,200,,下单基线（独立账号/商品） 1-1,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,79,0,22
+1798611802684,27,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-1,text,true,,739,505,2,2,http://localhost:18080/api/v1/orders,27,0,0
+1798611802708,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-2,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611802760,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-2,text,true,,739,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611802909,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-3,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,52,0,1
+1798611802962,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-3,text,true,,739,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611803107,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-4,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611803159,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-4,text,true,,739,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611803309,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-5,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,52,0,1
+1798611803362,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-5,text,true,,739,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611803506,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-6,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,52,0,0
+1798611803559,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-6,text,true,,739,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611803707,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-7,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,0
+1798611803758,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-7,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611803905,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-8,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,0
+1798611803957,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-8,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611804105,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-9,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611804157,9,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-9,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,9,0,0
+1798611804303,53,登录（下单准备）,200,,下单基线（独立账号/商品） 1-10,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,53,0,1
+1798611804357,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-10,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611804503,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-11,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,52,0,1
+1798611804556,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-11,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611804703,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-12,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611804755,9,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-12,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,9,0,0
+1798611804902,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-13,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611804953,9,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-13,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,9,0,0
+1798611805102,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-14,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,0
+1798611805154,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-14,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611805300,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-15,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,52,0,1
+1798611805353,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-15,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611805500,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-16,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611805551,10,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-16,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,10,0,0
+1798611805700,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-17,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,52,0,1
+1798611805752,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-17,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611805900,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-18,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,52,0,1
+1798611805952,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-18,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611806099,50,登录（下单准备）,200,,下单基线（独立账号/商品） 1-19,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,50,0,1
+1798611806150,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-19,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611806299,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-20,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,50,0,1
+1798611806350,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-20,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611806499,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-21,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,50,0,1
+1798611806550,9,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-21,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,9,0,0
+1798611806699,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-22,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,0
+1798611806751,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-22,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,6,0,0
+1798611806899,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-23,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,52,0,1
+1798611806952,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-23,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611807098,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-24,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611807149,9,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-24,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,9,0,0
+1798611807299,50,登录（下单准备）,200,,下单基线（独立账号/商品） 1-25,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,50,0,0
+1798611807350,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-25,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611807498,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-26,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611807550,9,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-26,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,9,0,0
+1798611807697,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-27,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611807749,9,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-27,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,9,0,0
+1798611807896,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-28,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611807948,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-28,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611808097,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-29,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611808148,9,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-29,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,9,0,0
+1798611808294,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-30,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611808346,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-30,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611808495,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-31,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611808546,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-31,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611808695,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-32,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611808747,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-32,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611808899,50,登录（下单准备）,200,,下单基线（独立账号/商品） 1-33,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,50,0,0
+1798611808950,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-33,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611809093,50,登录（下单准备）,200,,下单基线（独立账号/商品） 1-34,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,50,0,0
+1798611809144,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-34,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611809294,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-35,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611809346,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-35,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611809492,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-36,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611809544,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-36,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611809692,53,登录（下单准备）,200,,下单基线（独立账号/商品） 1-37,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,53,0,1
+1798611809746,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-37,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611809893,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-38,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,0
+1798611809944,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-38,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611810093,53,登录（下单准备）,200,,下单基线（独立账号/商品） 1-39,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,53,0,0
+1798611810148,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-39,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611810290,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-40,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,52,0,1
+1798611810342,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-40,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611810492,50,登录（下单准备）,200,,下单基线（独立账号/商品） 1-41,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,50,0,0
+1798611810543,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-41,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611810689,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-42,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,52,0,1
+1798611810741,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-42,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611810890,52,登录（下单准备）,200,,下单基线（独立账号/商品） 1-43,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,52,0,1
+1798611810942,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-43,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611811090,50,登录（下单准备）,200,,下单基线（独立账号/商品） 1-44,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,50,0,0
+1798611811141,6,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-44,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,6,0,0
+1798611811290,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-45,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611811342,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-45,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611811488,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-46,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611811539,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-46,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0
+1798611811690,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-47,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611811742,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-47,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611811889,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-48,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611811940,8,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-48,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,8,0,0
+1798611812089,51,登录（下单准备）,200,,下单基线（独立账号/商品） 1-49,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,51,0,1
+1798611812141,6,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-49,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,6,0,0
+1798611812288,50,登录（下单准备）,200,,下单基线（独立账号/商品） 1-50,text,true,,692,268,1,1,http://localhost:18080/api/v1/auth/login,50,0,1
+1798611812338,7,POST /api/v1/orders,200,,下单基线（独立账号/商品） 1-50,text,true,,740,505,1,1,http://localhost:18080/api/v1/orders,7,0,0

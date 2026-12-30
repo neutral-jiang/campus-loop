@@ -163,7 +163,8 @@ class MembershipFlowIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.membershipRevenue").value("9.90"))
                 .andExpect(jsonPath("$.data.membershipOrderCount").value(1))
-                .andExpect(jsonPath("$.data.metricsAvailable").value(false));
+                .andExpect(jsonPath("$.data.completedOrderCount").value(0))
+                .andExpect(jsonPath("$.data.metricsAvailable").value(true));
 
         mockMvc.perform(get("/api/v1/admin/analytics/overview")
                         .header("Authorization", "Bearer " + userToken))

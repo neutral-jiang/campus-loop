@@ -6,6 +6,9 @@
         <el-menu-item index="/items">商品广场</el-menu-item>
         <el-menu-item v-if="auth.role === 'USER' || auth.role === 'MERCHANT'" index="/membership">会员中心</el-menu-item>
         <el-menu-item index="/announcements">公告</el-menu-item>
+        <el-menu-item v-if="auth.role === 'USER' || auth.role === 'MERCHANT'" index="/orders">
+          {{ auth.role === 'MERCHANT' ? '订单管理' : '我的订单' }}
+        </el-menu-item>
         <el-menu-item v-if="auth.role === 'USER'" index="/my/reviews">订单评价</el-menu-item>
         <template v-if="auth.role === 'ADMIN'">
           <el-menu-item index="/admin/users">用户管理</el-menu-item>
@@ -37,7 +40,9 @@ const route = useRoute()
 const auth = useAuthStore()
 
 const activeMenu = computed(() => {
-  if (route.path.startsWith('/my/reviews') || route.path.startsWith('/orders/')) return '/my/reviews'
+  if (route.path.startsWith('/my/reviews')) return '/my/reviews'
+  if (route.path.startsWith('/orders/') && route.path.endsWith('/review')) return '/my/reviews'
+  if (route.path.startsWith('/orders')) return '/orders'
   if (route.path.startsWith('/admin/users')) return '/admin/users'
   if (route.path.startsWith('/admin/announcements')) return '/admin/announcements'
   if (route.path.startsWith('/announcements')) return '/announcements'

@@ -29,6 +29,20 @@ python -X utf8 tests/e2e/test_campus_loop.py `
 
 其他参数：`--headed` 显示浏览器；`--timeout 15` 调整显式等待；数据库参数可用 `CAMPUS_E2E_DB_*` 环境变量传入。
 
+### C-02 订单主链路专项
+
+`test_order_flow.py` 独立覆盖订单下单→商家确认→买家完成→运营指标，使用种子商品 2（`merchant_demo` 发布、`student_demo` 有效会员）真实窗口和真实 API，不使用 SQL 已完成订单夹具。要求数据库为干净种子状态（商品 2 为 ON_SALE）：
+
+```powershell
+python -X utf8 tests/e2e/test_order_flow.py `
+  --base-url http://127.0.0.1:5174 `
+  --backend-url http://127.0.0.1:18080 `
+  --output-dir docs/test/evidence/e2e `
+  --mysql "<mysql.exe 路径>" --db-port 3308 --db-name campus_loop
+```
+
+本次结果见 [docs/test/C-02_订单主链路E2E_2026-12-30.md](../../docs/test/C-02_订单主链路E2E_2026-12-30.md)。
+
 ## 3. 数据库夹具与安全边界
 
 - `BUYER-REVIEW` 用例需要一笔真实 `COMPLETED` 订单，但 C 域 #9 尚未提供下单/完成接口。脚本会先删除测试订单 `id=9100` 及其评价，再插入订单 `9100`（买家 `student_demo`、商家 `merchant_demo`、商品“宿舍小台灯”，`COMPLETED`）。**这是明确标注的夹具，不代表下单流程通过。**

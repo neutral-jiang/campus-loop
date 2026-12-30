@@ -2,7 +2,7 @@
 
 - **执行日期：** 2026-12-30（Asia/Shanghai）
 - **负责人/执行人：** 范雪涵（`noctis5258`）；本轮由 AI 编码代理在本机实际执行，责任人仍需复核并提交 PR 评审。
-- **代码版本：** `feat/review` 分支 `78276eb`（运行代码见 `9c2feab`，含 PR #37 后续修复；分支尚未合并到 main）。
+- **代码版本：** `feat/review` 分支 `909f601`（已 rebase 到最新 main `b38ea5b`，包含 PR #37 后续修复与审阅修订；分支尚未合并到 main）。
 - **关联：** Issue #12、PR #37；前置 B 域接口提交 `78b15ca`。
 - **结论：** 已执行 5 组真实浏览器用例全部通过，0 失败；**2 项主流程因 C 域 #8/#9 未合入而 BLOCKED，整体为 PARTIAL，Issue #12 仍不能关闭。**
 
@@ -18,8 +18,8 @@
 | 数据库 | 独立隔离库 `campus_loop_bverify`，MySQL 5.7.26（`127.0.0.1:3306`） |
 | 数据库来源 | 空库导入 `deploy/sql/001_schema.sql` + `002_seed.sql`；仅为兼容本机 MySQL 5.7，临时将排序规则和种子 UPSERT 改为可执行语法，未修改仓库 SQL |
 | 上传目录 | 工作区外置目录，未写入仓库/Git |
-| 开始时间 | 2026-12-30 10:09:42（Asia/Shanghai，取自 JSON `executedAt`） |
-| 总耗时 | 约 62 秒（`e2e-result.json.durationMs`） |
+| 开始时间 | 2026-12-30 10:18:18（Asia/Shanghai，取自 JSON `executedAt`） |
+| 总耗时 | 约 59 秒（`e2e-result.json.durationMs=58688`） |
 
 脚本与复现说明见 [tests/e2e/README.md](../../tests/e2e/README.md)。运行命令要点：
 
@@ -52,20 +52,20 @@ python -X utf8 tests/e2e/test_campus_loop.py `
 - 商家侧：新发布商品最终 `price=13.57, status=ON_SALE`；两张图片为通过真实 `/api/v1/items/images` 上传的相对 URL，保存后详情可加载、编辑后仍保留。
 - 评价侧：`review` 表最终有种子评价 1 条 + 本轮评价 1 条（`order_id=9100, reviewer_id=3, seller_id=2, rating=5`）；`/api/v1/merchants/2/reputation` 返回 `reviewCount=2, averageRating=5.0`。
 - 订单夹具只插入/清理 `trade_order.id=9100` 与该单评价；未修改种子订单 1/2/3，不代表真实下单链路。
-- 浏览器应用来源的 SEVERE 控制台日志：**0 条**；另有 12 条 Edge 自身 MSN 新标签后台页的 CSP/unload 消息，被单独计数为 `browserConsoleIgnoredEdgeNoise`，不属于 campus-loop。
-- 原始结果：[e2e-result.json](evidence/e2e/100839a5/e2e-result.json) · [console.log](evidence/e2e/100839a5/console.log)
+- 浏览器应用来源的 SEVERE 控制台日志：**0 条**；另有 14 条 Edge 自身 MSN 新标签后台页的 CSP/unload 消息，被单独计数为 `browserConsoleIgnoredEdgeNoise`，不属于 campus-loop。
+- 原始结果：[e2e-result.json](evidence/e2e/101720a8/e2e-result.json) · [console.log](evidence/e2e/101720a8/console.log)
 
 ## 4. 截图证据
 
-- [新用户评价入口空态](evidence/e2e/100839a5/screenshots/01-user-review-empty.png)
-- [商家模拟支付后有效会员](evidence/e2e/100839a5/screenshots/02-merchant-membership-active.png)
-- [商家发布成功：我的商品](evidence/e2e/100839a5/screenshots/03-merchant-item-published.png)
-- [商家编辑保存后价格 13.57](evidence/e2e/100839a5/screenshots/03b-merchant-item-edited.png)
-- [公开详情：多图、富文本、分类、价格](evidence/e2e/100839a5/screenshots/04-public-item-detail.png)
-- [买家评价提交成功](evidence/e2e/100839a5/screenshots/05-buyer-review-submitted.png)
-- [商家信誉与评价更新](evidence/e2e/100839a5/screenshots/06-seller-reputation-updated.png)
-- [管理员用户页](evidence/e2e/100839a5/screenshots/07-admin-users.png)
-- [管理员访问买家评价页被拒绝](evidence/e2e/100839a5/screenshots/08-admin-role-guard.png)
+- [新用户评价入口空态](evidence/e2e/101720a8/screenshots/01-user-review-empty.png)
+- [商家模拟支付后有效会员](evidence/e2e/101720a8/screenshots/02-merchant-membership-active.png)
+- [商家发布成功：我的商品](evidence/e2e/101720a8/screenshots/03-merchant-item-published.png)
+- [商家编辑保存后价格 13.57](evidence/e2e/101720a8/screenshots/03b-merchant-item-edited.png)
+- [公开详情：多图、富文本、分类、价格](evidence/e2e/101720a8/screenshots/04-public-item-detail.png)
+- [买家评价提交成功](evidence/e2e/101720a8/screenshots/05-buyer-review-submitted.png)
+- [商家信誉与评价更新](evidence/e2e/101720a8/screenshots/06-seller-reputation-updated.png)
+- [管理员用户页](evidence/e2e/101720a8/screenshots/07-admin-users.png)
+- [管理员访问买家评价页被拒绝](evidence/e2e/101720a8/screenshots/08-admin-role-guard.png)
 
 ## 5. 本轮真实运行发现并修复的问题
 

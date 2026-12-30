@@ -1,7 +1,7 @@
 {
-  "runId": "100839a5",
-  "executedAt": "2026-12-30T10:09:42+08:00",
-  "gitHead": "78276eb3b893c1faefe146204b5c0c0a808e025e",
+  "runId": "101720a8",
+  "executedAt": "2026-12-30T10:18:18+08:00",
+  "gitHead": "909f601b8668d5531f34958fcd90c3500227f975",
   "environment": {
     "baseUrl": "http://127.0.0.1:5173",
     "backendUrl": "http://127.0.0.1:8080",
@@ -34,12 +34,12 @@
       "title": "普通用户注册、登录、空态评价入口",
       "status": "PASS",
       "failure": "",
-      "durationMs": 8625,
+      "durationMs": 8969,
       "steps": [
         {
           "step": "注册普通用户并跳转登录页",
           "status": "PASS",
-          "detail": "e2e_u_100839a5"
+          "detail": "e2e_u_101720a8"
         },
         {
           "step": "新买家登录并进入订单评价空态",
@@ -53,12 +53,12 @@
       "title": "商家注册、模拟支付会员、发布多图富文本商品",
       "status": "PASS",
       "failure": "",
-      "durationMs": 17719,
+      "durationMs": 16359,
       "steps": [
         {
           "step": "注册商家并登录",
           "status": "PASS",
-          "detail": "e2e_m_100839a5"
+          "detail": "e2e_m_101720a8"
         },
         {
           "step": "商家购买会员并模拟支付成功",
@@ -68,7 +68,7 @@
         {
           "step": "填写商品并上传两张 PNG 图片",
           "status": "PASS",
-          "detail": "E2E闲置教材 100839a5"
+          "detail": "E2E闲置教材 101720a8"
         },
         {
           "step": "提交发布并在我的商品看到在售记录",
@@ -87,12 +87,12 @@
       "title": "游客搜索并查看多图富文本商品详情",
       "status": "PASS",
       "failure": "",
-      "durationMs": 9359,
+      "durationMs": 8157,
       "steps": [
         {
           "step": "游客关键词搜索命中新发布商品",
           "status": "PASS",
-          "detail": "E2E闲置教材 100839a5"
+          "detail": "E2E闲置教材 101720a8"
         },
         {
           "step": "详情显示标题/价格/分类/两张图片/富文本",
@@ -106,7 +106,7 @@
       "title": "买家从已完成订单提交评价并更新商家信誉",
       "status": "PASS",
       "failure": "",
-      "durationMs": 12453,
+      "durationMs": 11453,
       "steps": [
         {
           "step": "准备已完成订单夹具（非真实下单）",
@@ -138,7 +138,7 @@
       "title": "管理员/商家/普通用户登录切换与权限守卫",
       "status": "PASS",
       "failure": "",
-      "durationMs": 13641,
+      "durationMs": 13031,
       "steps": [
         {
           "step": "管理员登录、菜单隔离与路由守卫",
@@ -183,7 +183,7 @@
     "screenshots/08-admin-role-guard.png"
   ],
   "browserConsoleSevere": [],
-  "browserConsoleIgnoredEdgeNoise": 12,
-  "durationMs": 62484,
+  "browserConsoleIgnoredEdgeNoise": 14,
+  "durationMs": 58688,
   "notes": "PARTIAL 表示已执行用例全部通过，但完整主流程仍被未合入的 C 域接口阻塞，不能关闭 #12。"
 }

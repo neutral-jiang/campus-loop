@@ -89,6 +89,16 @@ node deploy/serve-frontend.mjs
 
 > `deploy/serve-frontend.mjs` 仅用于本地静态部署与验收，不替代生产反向代理；生产环境请使用 Nginx 等，将 `/api`、`/uploads` 转发到后端并开启 HTTPS。
 
+静态服务环境变量：
+
+| 变量 | 说明 |
+|---|---|
+| `OPS_WEB_PORT` | 静态前端监听端口，默认 `8081` |
+| `OPS_BACKEND_URL` | 后端地址，仅支持 `http://`，默认 `http://127.0.0.1:8080` |
+| `OPS_DIST` | 前端构建产物目录，默认 `frontend/dist`；启动前会检查 `index.html` 是否存在 |
+
+完整的前置条件、数据库初始化/重置、启动/停止、故障排查与回退方案见 [本地部署与运行指南](docs/deployment/本地部署与运行.md)。OPS-01 的 18 项部署冒烟脚本为 `tests/ops/ops_deploy_smoke.py`。
+
 ## 协作与计划
 
 - [团队协作与接口约定 v1.0](docs/planning/团队协作与接口约定_v1.0.md)
@@ -100,6 +110,6 @@ node deploy/serve-frontend.mjs
 ## 当前状态
 
 - 2026-12-28：后端公共脚手架与 D 域（会员、模拟支付、运营统计）已通过 PR 合并；公共层提供 JWT 签发工具 `JwtTokenService.generate`（供 A 域登录调用），不包含注册、登录等 HTTP 接口。
-- 2026-12-29/30：A 域前后端、前端公共层、D-01 会员前端与六类分类、B 域商品、C-02 订单只读骨架、conversation 唯一键迁移与 D-01 复验记录已合并；B 评价、C 站内信/完整订单、D-02 看板等仍在推进，以 main 与 Issue 状态为准。
+- 2026-12-29/30：A 域前后端、前端公共层、D-01 会员前端与六类分类、B 域商品与评价/信誉、C-02 订单后端主流程（PR #43）、conversation 唯一键迁移与 D-01 复验记录已合并；C-02 订单前端、C-01 站内信、D-02 看板等仍在推进，以 main 与 Issue 状态为准。
 - 各业务域（账户/商品/交易等）以仓库 Issue 和各域 PR 的合并状态为准；尚未合并的能力不视为已完成。
 - 后端构建、测试与数据库启动步骤见上；性能与并发测试材料后续放在 `tests/performance/`、`docs/test/`。

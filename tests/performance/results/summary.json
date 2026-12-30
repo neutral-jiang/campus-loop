@@ -1,4 +1,4 @@
-﻿[
+[
     {
         "file":  "tests/performance/results/login-50.jtl",
         "labelFilter":  "POST /api/v1/auth/login",

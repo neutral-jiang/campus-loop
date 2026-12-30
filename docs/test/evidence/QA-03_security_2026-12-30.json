@@ -1,8 +1,8 @@
 {
   "environment": {
-    "executedAt": "2026-12-30T14:48:12+08:00",
+    "executedAt": "2026-12-30T14:50:08+08:00",
     "baseUrl": "http://127.0.0.1:18080/api/v1",
-    "commit": "a59a1dc",
+    "commit": "7eb590f",
     "healthStatus": 200,
     "healthBody": {
       "code": 0,
@@ -10,7 +10,7 @@
       "data": {
         "status": "UP",
         "application": "campus-loop-backend",
-        "time": "2026-12-30 14:48:10",
+        "time": "2026-12-30 14:50:07",
         "database": "UP"
       }
     },
@@ -118,9 +118,9 @@
       "title": "会员订单只能由订单所有者访问",
       "status": "PASS",
       "expected": "student_demo 创建并访问 200；student_buyer 访问 403；ADMIN 访问 403/404（角色隔离）",
-      "actual": "创建=200；本人=200；他人=403；ADMIN=403；orderId=10000",
+      "actual": "创建=200；本人=200；他人=403；ADMIN=403；orderId=10001",
       "evidence": {
-        "orderId": "10000",
+        "orderId": "10001",
         "createStatus": 200,
         "ownerStatus": 200,
         "otherUserStatus": 403,

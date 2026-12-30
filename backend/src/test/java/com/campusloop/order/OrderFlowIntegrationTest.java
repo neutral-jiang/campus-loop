@@ -1,6 +1,11 @@
 package com.campusloop.order;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.campusloop.analytics.api.HotCategory;
+import com.campusloop.analytics.api.PlatformMetricsProvider;
+import com.campusloop.analytics.api.TradeMetrics;
+import com.campusloop.analytics.service.AnalyticsService;
+import com.campusloop.analytics.vo.AnalyticsOverviewView;
 import com.campusloop.common.util.TimeUtils;
 import com.campusloop.item.entity.Item;
 import com.campusloop.item.entity.ItemCategory;
@@ -36,9 +41,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -74,6 +82,10 @@ class OrderFlowIntegrationTest {
     private MembershipOrderMapper membershipOrderMapper;
     @Autowired
     private TradeOrderMapper tradeOrderMapper;
+    @Autowired
+    private PlatformMetricsProvider metricsProvider;
+    @Autowired
+    private AnalyticsService analyticsService;
 
     @BeforeEach
     void seedOrderData() {
@@ -152,6 +164,22 @@ class OrderFlowIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.status").value("COMPLETED"));
         assertEquals(ItemStatus.SOLD.name(), itemMapper.selectById(ITEM).getStatus());
+
+        LocalDateTime metricNow = TimeUtils.now();
+        TradeMetrics tradeMetrics = metricsProvider.tradeMetrics(
+                metricNow.minusMinutes(1), metricNow.plusMinutes(1));
+        assertEquals(1, tradeMetrics.completedOrderCount());
+        assertEquals(new BigDecimal("28.50"), tradeMetrics.completedTradeAmount());
+        List<HotCategory> hotCategories = metricsProvider.hotCategories(
+                metricNow.minusMinutes(1), metricNow.plusMinutes(1));
+        assertEquals(1, hotCategories.size());
+        assertEquals("图书教材", hotCategories.getFirst().categoryName());
+        assertEquals(1, hotCategories.getFirst().orderCount());
+
+        AnalyticsOverviewView overview = analyticsService.overview(
+                LocalDate.now(TimeUtils.ZONE), LocalDate.now(TimeUtils.ZONE));
+        assertEquals(1, overview.completedOrderCount());
+        assertTrue(overview.metricsAvailable());
 
         mockMvc.perform(post("/api/v1/orders/{id}/complete", orderId)
                         .header("Authorization", bearer(BUYER, "USER")))

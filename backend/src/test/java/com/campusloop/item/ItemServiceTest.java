@@ -1,9 +1,12 @@
 package com.campusloop.item;
 
 import com.campusloop.common.exception.BusinessException;
+import com.campusloop.item.api.ItemBrief;
+import com.campusloop.item.api.OrderItemSnapshot;
 import com.campusloop.item.dto.ItemUpsertRequest;
 import com.campusloop.item.entity.Item;
 import com.campusloop.item.entity.ItemCategory;
+import com.campusloop.item.entity.ItemImage;
 import com.campusloop.item.enums.ItemStatus;
 import com.campusloop.item.mapper.ItemCategoryMapper;
 import com.campusloop.item.mapper.ItemImageMapper;
@@ -182,5 +185,116 @@ class ItemServiceTest {
         var view = itemService.createItem(2L, "MERCHANT", req);
         assertThat(view.price()).isEqualTo("25.10");
         assertThat(new BigDecimal(view.price())).isEqualByComparingTo("25.10");
+    }
+
+    @Test
+    void getBriefReturnsCrossDomainSummaryWithFirstImage() {
+        Item item = item(12L, 2L, ItemStatus.LOCKED, "25.10");
+        when(itemMapper.selectById(12L)).thenReturn(item);
+        when(imageMapper.selectByItemId(12L)).thenReturn(List.of(
+                image(12L, "/uploads/cover.jpg"), image(12L, "/uploads/second.jpg")));
+
+        ItemBrief brief = ((ItemServiceImpl) itemService).getBrief(12L);
+
+        assertThat(brief.id()).isEqualTo(12L);
+        assertThat(brief.itemId()).isEqualTo(12L);
+        assertThat(brief.sellerId()).isEqualTo(2L);
+        assertThat(brief.title()).isEqualTo("高等数学教材");
+        assertThat(brief.price()).isEqualByComparingTo("25.10");
+        assertThat(brief.coverUrl()).isEqualTo("/uploads/cover.jpg");
+        assertThat(brief.categoryId()).isEqualTo(1L);
+        assertThat(brief.categoryName()).isEqualTo("图书教材");
+        assertThat(brief.status()).isEqualTo("LOCKED");
+    }
+
+    @Test
+    void getBriefReturnsNullForMissingItem() {
+        when(itemMapper.selectById(99L)).thenReturn(null);
+
+        assertThat(((ItemServiceImpl) itemService).getBrief(99L)).isNull();
+        assertThat(((ItemServiceImpl) itemService).getBrief(null)).isNull();
+    }
+
+    @Test
+    void getBriefStillReturnsNonOnSaleItemForExistingConversation() {
+        when(itemMapper.selectById(13L)).thenReturn(item(13L, 2L, ItemStatus.OFF_SHELF, "8.00"));
+        when(imageMapper.selectByItemId(13L)).thenReturn(List.of());
+
+        ItemBrief brief = ((ItemServiceImpl) itemService).getBrief(13L);
+
+        assertThat(brief.status()).isEqualTo("OFF_SHELF");
+        assertThat(brief.coverUrl()).isNull();
+    }
+
+    @Test
+    void lockForOrderReturnsImmutableSnapshotForOrder() {
+        Item locked = item(14L, 2L, ItemStatus.LOCKED, "25.10");
+        when(itemMapper.update(any(), any())).thenReturn(1);
+        when(itemMapper.selectById(14L)).thenReturn(locked);
+        when(imageMapper.selectByItemId(14L)).thenReturn(List.of(image(14L, "/uploads/cover.jpg")));
+
+        OrderItemSnapshot snapshot = ((ItemServiceImpl) itemService).lockForOrder(14L);
+
+        assertThat(snapshot.itemId()).isEqualTo(14L);
+        assertThat(snapshot.sellerId()).isEqualTo(2L);
+        assertThat(snapshot.title()).isEqualTo("高等数学教材");
+        assertThat(snapshot.price()).isEqualByComparingTo("25.10");
+        assertThat(snapshot.coverUrl()).isEqualTo("/uploads/cover.jpg");
+        assertThat(snapshot.categoryId()).isEqualTo(1L);
+        assertThat(snapshot.categoryName()).isEqualTo("图书教材");
+    }
+
+    @Test
+    void lockForOrderReturns404WhenMissingAnd409WhenNotOnSale() {
+        when(itemMapper.update(any(), any())).thenReturn(0);
+        when(itemMapper.selectById(15L)).thenReturn(null);
+        assertThatThrownBy(() -> ((ItemServiceImpl) itemService).lockForOrder(15L))
+                .isInstanceOf(BusinessException.class)
+                .satisfies(ex -> assertThat(((BusinessException) ex).getCode()).isEqualTo(404));
+
+        when(itemMapper.selectById(16L)).thenReturn(item(16L, 2L, ItemStatus.LOCKED, "10.00"));
+        assertThatThrownBy(() -> ((ItemServiceImpl) itemService).lockForOrder(16L))
+                .isInstanceOf(BusinessException.class)
+                .satisfies(ex -> assertThat(((BusinessException) ex).getCode()).isEqualTo(409));
+    }
+
+    @Test
+    void releaseAndSoldRejectInvalidSourceStateWith409() {
+        when(itemMapper.update(any(), any())).thenReturn(0);
+
+        assertThatThrownBy(() -> ((ItemServiceImpl) itemService).releaseFromOrder(17L))
+                .isInstanceOf(BusinessException.class)
+                .satisfies(ex -> assertThat(((BusinessException) ex).getCode()).isEqualTo(409));
+        assertThatThrownBy(() -> ((ItemServiceImpl) itemService).markSoldFromOrder(17L))
+                .isInstanceOf(BusinessException.class)
+                .satisfies(ex -> assertThat(((BusinessException) ex).getCode()).isEqualTo(409));
+    }
+
+    @Test
+    void releaseAndSoldSucceedOnConditionalUpdate() {
+        when(itemMapper.update(any(), any())).thenReturn(1);
+
+        ((ItemServiceImpl) itemService).releaseFromOrder(18L);
+        ((ItemServiceImpl) itemService).markSoldFromOrder(18L);
+
+        verify(itemMapper, org.mockito.Mockito.times(2)).update(any(), any());
+    }
+
+    private Item item(Long id, Long sellerId, ItemStatus status, String price) {
+        Item item = new Item();
+        item.setId(id);
+        item.setSellerId(sellerId);
+        item.setCategoryId(1L);
+        item.setTitle("高等数学教材");
+        item.setPrice(new BigDecimal(price));
+        item.setStatus(status.name());
+        return item;
+    }
+
+    private ItemImage image(Long itemId, String url) {
+        ItemImage image = new ItemImage();
+        image.setItemId(itemId);
+        image.setImageUrl(url);
+        return image;
     }
 }

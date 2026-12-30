@@ -6,7 +6,11 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.campusloop.common.api.PageQuery;
 import com.campusloop.common.api.PageResult;
 import com.campusloop.common.exception.BusinessException;
+import com.campusloop.common.util.TimeUtils;
+import com.campusloop.item.api.ItemBrief;
+import com.campusloop.item.api.ItemQueryService;
 import com.campusloop.item.api.ItemStateService;
+import com.campusloop.item.api.OrderItemSnapshot;
 import com.campusloop.item.dto.ItemUpsertRequest;
 import com.campusloop.item.entity.Item;
 import com.campusloop.item.entity.ItemCategory;
@@ -22,6 +26,7 @@ import com.campusloop.item.vo.CategoryView;
 import com.campusloop.item.vo.ItemView;
 import com.campusloop.membership.api.MembershipQueryService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
@@ -33,7 +38,7 @@ import java.util.stream.Collectors;
 
 @Service
 @Transactional(readOnly = true)
-public class ItemServiceImpl implements ItemService, ItemStateService {
+public class ItemServiceImpl implements ItemService, ItemQueryService, ItemStateService {
 
     private static final BigDecimal PRICE_MIN = new BigDecimal("0.01");
     private static final BigDecimal PRICE_MAX = new BigDecimal("99999.99");
@@ -89,7 +94,7 @@ public class ItemServiceImpl implements ItemService, ItemStateService {
     public ItemView getPublicDetail(Long itemId) {
         Item item = requireItem(itemId);
         // 公开端只可见在售；LOCKED/SOLD/OFF_SHELF 按不存在处理
-        if (item.getStatus() != ItemStatus.ON_SALE.name()) {
+        if (ItemStatus.of(item.getStatus()) != ItemStatus.ON_SALE) {
             throw BusinessException.notFound("商品不存在或已不可用");
         }
         incrementView(item);
@@ -193,36 +198,87 @@ public class ItemServiceImpl implements ItemService, ItemStateService {
     // ------------------------------------------------------------------ 跨域状态联动（供订单域 #9）
 
     @Override
-    @Transactional
-    public boolean lockForOrder(Long itemId) {
+    @Transactional(propagation = Propagation.MANDATORY)
+    public OrderItemSnapshot lockForOrder(Long itemId) {
+        if (itemId == null) {
+            throw BusinessException.notFound("商品不存在");
+        }
         int rows = itemMapper.update(null,
                 new LambdaUpdateWrapper<Item>()
                         .eq(Item::getId, itemId)
                         .eq(Item::getStatus, ItemStatus.ON_SALE.name())
-                        .set(Item::getStatus, ItemStatus.LOCKED.name()));
-        return rows > 0;
+                        .set(Item::getStatus, ItemStatus.LOCKED.name())
+                        .set(Item::getUpdatedAt, TimeUtils.now()));
+        if (rows != 1) {
+            Item current = itemMapper.selectById(itemId);
+            if (current == null) {
+                throw BusinessException.notFound("商品不存在");
+            }
+            throw BusinessException.conflict("商品当前不可下单");
+        }
+        // 已成功原子更新，当前事务持有该行写锁；重新读取以返回更新后的商品信息。
+        Item item = itemMapper.selectById(itemId);
+        if (item == null) {
+            throw BusinessException.notFound("商品不存在");
+        }
+        return new OrderItemSnapshot(
+                item.getId(),
+                item.getSellerId(),
+                item.getTitle(),
+                item.getPrice(),
+                firstImageUrl(item.getId()),
+                item.getCategoryId(),
+                categoryName(item.getCategoryId()));
     }
 
     @Override
-    @Transactional
-    public boolean releaseToOnSale(Long itemId) {
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void releaseFromOrder(Long itemId) {
         int rows = itemMapper.update(null,
                 new LambdaUpdateWrapper<Item>()
                         .eq(Item::getId, itemId)
                         .eq(Item::getStatus, ItemStatus.LOCKED.name())
-                        .set(Item::getStatus, ItemStatus.ON_SALE.name()));
-        return rows > 0;
+                        .set(Item::getStatus, ItemStatus.ON_SALE.name())
+                        .set(Item::getUpdatedAt, TimeUtils.now()));
+        if (rows != 1) {
+            throw BusinessException.conflict("商品当前状态不可释放");
+        }
     }
 
     @Override
-    @Transactional
-    public boolean markSold(Long itemId) {
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void markSoldFromOrder(Long itemId) {
         int rows = itemMapper.update(null,
                 new LambdaUpdateWrapper<Item>()
                         .eq(Item::getId, itemId)
                         .eq(Item::getStatus, ItemStatus.LOCKED.name())
-                        .set(Item::getStatus, ItemStatus.SOLD.name()));
-        return rows > 0;
+                        .set(Item::getStatus, ItemStatus.SOLD.name())
+                        .set(Item::getUpdatedAt, TimeUtils.now()));
+        if (rows != 1) {
+            throw BusinessException.conflict("商品当前状态不可售出");
+        }
+    }
+
+    // ------------------------------------------------------------------ 跨域只读查询（供订单/会话等）
+
+    @Override
+    public ItemBrief getBrief(Long itemId) {
+        if (itemId == null) {
+            return null;
+        }
+        Item item = itemMapper.selectById(itemId);
+        if (item == null) {
+            return null;
+        }
+        return new ItemBrief(
+                item.getId(),
+                item.getSellerId(),
+                item.getTitle(),
+                item.getPrice(),
+                firstImageUrl(item.getId()),
+                item.getCategoryId(),
+                categoryName(item.getCategoryId()),
+                item.getStatus());
     }
 
     // ------------------------------------------------------------------ 内部辅助
@@ -233,6 +289,22 @@ public class ItemServiceImpl implements ItemService, ItemStateService {
             throw BusinessException.notFound("商品不存在");
         }
         return item;
+    }
+
+    private String firstImageUrl(Long itemId) {
+        List<ItemImage> images = itemImageMapper.selectByItemId(itemId);
+        if (images == null || images.isEmpty()) {
+            return null;
+        }
+        return images.get(0).getImageUrl();
+    }
+
+    private String categoryName(Long categoryId) {
+        if (categoryId == null) {
+            return null;
+        }
+        ItemCategory category = categoryMapper.selectById(categoryId);
+        return category == null ? null : category.getName();
     }
 
     private Item requireOwnedItem(Long userId, Long itemId) {

@@ -102,6 +102,12 @@ const router = createRouter({
           meta: { roles: ['ADMIN'] },
         },
         {
+          path: 'admin/analytics',
+          name: 'AdminAnalytics',
+          component: () => import('@/views/admin/AdminAnalytics.vue'),
+          meta: { roles: ['ADMIN'] },
+        },
+        {
           path: 'my/items',
           name: 'MyItems',
           component: () => import('@/views/item/MyItems.vue'),

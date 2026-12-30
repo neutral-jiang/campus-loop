@@ -3,7 +3,7 @@
     <div class="page-head">
       <div>
         <h2>站内信</h2>
-        <p>与买家或商品所属商家沟通交易细节；页面每 3 秒刷新未读消息。</p>
+        <p>与买家或商品所属商家沟通交易细节；对话页每 3 秒刷新消息，会话列表可手动刷新。</p>
       </div>
       <el-button :loading="loading" @click="load">刷新</el-button>
     </div>

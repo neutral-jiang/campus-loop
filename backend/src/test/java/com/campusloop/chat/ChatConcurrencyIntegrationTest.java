@@ -24,9 +24,14 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
 
+import javax.sql.DataSource;
 import java.math.BigDecimal;
+import java.sql.Connection;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
@@ -36,7 +41,7 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@SpringBootTest
+@SpringBootTest(properties = "spring.datasource.hikari.transaction-isolation=TRANSACTION_REPEATABLE_READ")
 @ActiveProfiles("test")
 @Import(TestSecurityConfig.class)
 class ChatConcurrencyIntegrationTest {
@@ -58,6 +63,8 @@ class ChatConcurrencyIntegrationTest {
     private ItemCategoryMapper categoryMapper;
     @Autowired
     private UserMapper userMapper;
+    @Autowired
+    private DataSource dataSource;
 
     @BeforeEach
     void seed() {
@@ -106,8 +113,14 @@ class ChatConcurrencyIntegrationTest {
 
     @Test
     void concurrentCreateReturnsTheSingleWinningConversation() throws Exception {
-        ExecutorService executor = Executors.newFixedThreadPool(2);
-        CountDownLatch ready = new CountDownLatch(2);
+        // 与生产 MySQL InnoDB 默认隔离级别一致；createConversation 自身显式使用 READ_COMMITTED。
+        try (Connection connection = dataSource.getConnection()) {
+            assertEquals(Connection.TRANSACTION_REPEATABLE_READ, connection.getTransactionIsolation());
+        }
+
+        int threads = 8;
+        ExecutorService executor = Executors.newFixedThreadPool(threads);
+        CountDownLatch ready = new CountDownLatch(threads);
         CountDownLatch go = new CountDownLatch(1);
         try {
             Callable<String> task = () -> {
@@ -116,15 +129,19 @@ class ChatConcurrencyIntegrationTest {
                 return chatService.createConversation(BUYER, "USER",
                         new ConversationCreateRequest(ITEM)).id();
             };
-            Future<String> first = executor.submit(task);
-            Future<String> second = executor.submit(task);
+            List<Future<String>> futures = new ArrayList<>();
+            for (int i = 0; i < threads; i++) {
+                futures.add(executor.submit(task));
+            }
             ready.await(5, TimeUnit.SECONDS);
             go.countDown();
 
-            String firstId = first.get(15, TimeUnit.SECONDS);
-            String secondId = second.get(15, TimeUnit.SECONDS);
+            Set<String> ids = new HashSet<>();
+            for (Future<String> future : futures) {
+                ids.add(future.get(15, TimeUnit.SECONDS));
+            }
 
-            assertEquals(firstId, secondId);
+            assertEquals(1, ids.size());
             assertEquals(1L, conversationMapper.selectCount(
                     new LambdaQueryWrapper<Conversation>()
                             .eq(Conversation::getItemId, ITEM)

@@ -1,0 +1,110 @@
+{
+  "case": "C-01-CHAT-RR-CONCURRENCY",
+  "status": "PASS",
+  "executedAt": "2026-12-30T14:48:05+08:00",
+  "itemId": 2,
+  "mysqlTransactionIsolation": "REPEATABLE-READ",
+  "threadsPerRound": 8,
+  "rounds": [
+    {
+      "round": 1,
+      "buyerId": "9201",
+      "username": "cr1448033d391",
+      "httpStatuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "conversationIds": [
+        "8"
+      ],
+      "dbConversationRows": 1,
+      "status": "PASS"
+    },
+    {
+      "round": 2,
+      "buyerId": "9202",
+      "username": "cr1448033d392",
+      "httpStatuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "conversationIds": [
+        "11"
+      ],
+      "dbConversationRows": 1,
+      "status": "PASS"
+    },
+    {
+      "round": 3,
+      "buyerId": "9203",
+      "username": "cr1448033d393",
+      "httpStatuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "conversationIds": [
+        "19"
+      ],
+      "dbConversationRows": 1,
+      "status": "PASS"
+    },
+    {
+      "round": 4,
+      "buyerId": "9204",
+      "username": "cr1448033d394",
+      "httpStatuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "conversationIds": [
+        "27"
+      ],
+      "dbConversationRows": 1,
+      "status": "PASS"
+    },
+    {
+      "round": 5,
+      "buyerId": "9205",
+      "username": "cr1448033d395",
+      "httpStatuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "conversationIds": [
+        "35"
+      ],
+      "dbConversationRows": 1,
+      "status": "PASS"
+    }
+  ]
+}

@@ -57,6 +57,17 @@ python -X utf8 tests/e2e/test_chat_flow.py `
 
 本次结果见 [docs/test/C-01_站内信E2E_2026-12-30.md](../../docs/test/C-01_站内信E2E_2026-12-30.md)。
 
+真实 MySQL REPEATABLE-READ 并发会话回归（5 轮 × 8 并发，每轮一个新买家）：
+
+```powershell
+python -X utf8 tests/e2e/test_chat_concurrency_mysql.py `
+  --backend-url http://127.0.0.1:18080 `
+  --mysql "<mysql.exe 路径>" --db-port 3308 --db-name campus_loop `
+  --output-dir docs/test/evidence/chat-rr
+```
+
+结果：5 轮均 8×200、同一会话 ID、数据库该买家+商品 1 行。证据见 [docs/test/C-01_站内信并发回归_2026-12-30.md](../../docs/test/C-01_站内信并发回归_2026-12-30.md)。
+
 ## 3. 数据库夹具与安全边界
 
 - `BUYER-REVIEW` 用例需要一笔真实 `COMPLETED` 订单，但 C 域 #9 尚未提供下单/完成接口。脚本会先删除测试订单 `id=9100` 及其评价，再插入订单 `9100`（买家 `student_demo`、商家 `merchant_demo`、商品“宿舍小台灯”，`COMPLETED`）。**这是明确标注的夹具，不代表下单流程通过。**

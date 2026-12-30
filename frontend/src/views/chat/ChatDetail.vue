@@ -80,6 +80,7 @@ const loadingEarlier = ref(false)
 const polling = ref(false)
 const pollFailures = ref(0)
 let pollTimer: number | undefined
+let disposed = false
 const messageBox = ref<HTMLElement | null>(null)
 
 const hasEarlier = computed(() => total.value > messages.value.length)
@@ -109,6 +110,7 @@ async function markIncomingRead(items: MessageVO[]) {
   if (!hasUnread) return
   try {
     await markConversationRead(conversationId)
+    if (disposed) return
     messages.value = messages.value.map((message) =>
       message.receiverId === auth.userId ? { ...message, isRead: true } : message,
     )
@@ -125,15 +127,18 @@ async function load() {
       fetchConversation(conversationId),
       fetchMessages(conversationId, 1, 20),
     ])
+    if (disposed) return
     conversation.value = conversationResult
     messages.value = sortMessages(messageResult.items)
     total.value = messageResult.total
     loadedPage.value = 1
     state.value = 'done'
     await markIncomingRead(messageResult.items)
+    if (disposed) return
     await scrollToBottom()
     startPolling()
   } catch (e: any) {
+    if (disposed) return
     const status = e?.response?.status
     if (status === 403) state.value = '403'
     else if (status === 404) state.value = '404'
@@ -149,6 +154,7 @@ async function loadEarlier() {
   loadingEarlier.value = true
   try {
     const result = await fetchMessages(conversationId, loadedPage.value + 1, 20)
+    if (disposed) return
     mergeMessages(result.items)
     total.value = result.total
     loadedPage.value += 1
@@ -165,6 +171,7 @@ async function send() {
   sending.value = true
   try {
     const sent = await sendMessage(conversationId, content)
+    if (disposed) return
     draft.value = ''
     mergeMessages([sent])
     total.value = Math.max(total.value + 1, messages.value.length)
@@ -182,6 +189,7 @@ async function pollOnce() {
   polling.value = true
   try {
     const result = await fetchMessages(conversationId, 1, 20)
+    if (disposed) return
     const known = new Set(messages.value.map((message) => message.id))
     const incoming = result.items.filter((message) => !known.has(message.id))
     if (result.total !== total.value) total.value = result.total
@@ -204,6 +212,7 @@ async function pollOnce() {
 
 function startPolling() {
   stopPolling()
+  if (disposed) return
   pollTimer = window.setInterval(pollOnce, 3000)
 }
 
@@ -220,7 +229,10 @@ async function scrollToBottom() {
 }
 
 onMounted(load)
-onBeforeUnmount(stopPolling)
+onBeforeUnmount(() => {
+  disposed = true
+  stopPolling()
+})
 </script>
 
 <style scoped>

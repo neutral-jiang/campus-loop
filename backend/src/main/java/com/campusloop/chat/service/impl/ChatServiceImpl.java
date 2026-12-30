@@ -23,6 +23,7 @@ import com.campusloop.item.api.ItemQueryService;
 import com.campusloop.user.service.UserQueryService;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
@@ -57,7 +58,8 @@ public class ChatServiceImpl implements ChatService {
     }
 
     @Override
-    @Transactional
+    // 唯一键冲突后的重查需要看到并发胜出事务；否则 MySQL 默认 RR 的一致性读快照会继续返回空。
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public ConversationView createConversation(Long userId, String role,
                                                ConversationCreateRequest request) {
         requireLoggedIn(userId);

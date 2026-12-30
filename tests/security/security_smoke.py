@@ -310,9 +310,13 @@ def main() -> int:
     chat_seller = client.request("GET", "/conversations/1", token=merchant)
     chat_other = client.request("GET", "/conversations/1", token=user_a)
     chat_other_messages = client.request("GET", "/conversations/1/messages", token=user_a)
+    message_count_before = int(mysql_query(
+        args, "SELECT COUNT(*) FROM message WHERE conversation_id = 1")[0][0])
     chat_other_send = client.request(
         "POST", "/conversations/1/messages", {"content": "越权消息不应落库"}, token=user_a
     )
+    message_count_after = int(mysql_query(
+        args, "SELECT COUNT(*) FROM message WHERE conversation_id = 1")[0][0])
     chat_admin = client.request("GET", "/conversations/1", token=admin)
     chat_anon = client.request("GET", "/conversations/1")
     chat_ok = (
@@ -321,6 +325,7 @@ def main() -> int:
         and chat_other["status"] == 403
         and chat_other_messages["status"] == 403
         and chat_other_send["status"] == 403
+        and message_count_before == message_count_after
         and chat_admin["status"] == 403
         and chat_anon["status"] == 401
     )
@@ -329,10 +334,11 @@ def main() -> int:
         "越权/跨用户资源",
         "站内信会话与消息只对买卖双方可见",
         chat_ok,
-        "student_buyer（买家）=200；merchant_demo（卖家）=200；student_demo（第三方）访问/读消息/发消息=403；ADMIN=403；匿名=401",
+        "student_buyer（买家）=200；merchant_demo（卖家）=200；student_demo（第三方）访问/读消息/发消息=403，且发送后 message 数量不变；ADMIN=403；匿名=401",
         f"买家={chat_owner['status']}；卖家={chat_seller['status']}；"
         f"第三方访问={chat_other['status']}，读消息={chat_other_messages['status']}，"
-        f"发消息={chat_other_send['status']}；ADMIN={chat_admin['status']}；匿名={chat_anon['status']}",
+        f"发消息={chat_other_send['status']}，message={message_count_before}→{message_count_after}；"
+        f"ADMIN={chat_admin['status']}；匿名={chat_anon['status']}",
         {
             "conversationId": "1",
             "buyerStatus": chat_owner["status"],
@@ -340,6 +346,8 @@ def main() -> int:
             "otherGetStatus": chat_other["status"],
             "otherMessagesStatus": chat_other_messages["status"],
             "otherSendStatus": chat_other_send["status"],
+            "messageCountBefore": message_count_before,
+            "messageCountAfter": message_count_after,
             "adminStatus": chat_admin["status"],
             "anonymousStatus": chat_anon["status"],
         },

@@ -60,8 +60,8 @@ function loginRequest({ name = '登录', admin = false, perfUser = false, extrac
   return httpRequest({ name, method: 'POST', path: '/api/v1/auth/login', body, extractToken });
 }
 
-function threadGroup({ name, children, loops = '1', threads = '${__P(threads,50)}', rampUp = '${__P(rampUp,1)}' }) {
-  const xml = `<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="${esc(name)}" enabled="true">${prop('ThreadGroup.on_sample_error', 'continue')}<elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">${boolProp('LoopController.continue_forever', 'false')}${prop('LoopController.loops', loops)}</elementProp>${prop('ThreadGroup.num_threads', threads)}${prop('ThreadGroup.ramp_time', rampUp)}${boolProp('ThreadGroup.scheduler', 'false')}${prop('ThreadGroup.duration', '')}${prop('ThreadGroup.delay', '')}${boolProp('ThreadGroup.same_user_on_next_iteration', 'true')}</ThreadGroup>`;
+function threadGroup({ name, children, loops = '1', threads = '${__P(threads,50)}', rampUp = '${__P(rampUp,1)}', scheduler = false, duration = '' }) {
+  const xml = `<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="${esc(name)}" enabled="true">${prop('ThreadGroup.on_sample_error', 'continue')}<elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">${boolProp('LoopController.continue_forever', 'false')}${prop('LoopController.loops', loops)}</elementProp>${prop('ThreadGroup.num_threads', threads)}${prop('ThreadGroup.ramp_time', rampUp)}${boolProp('ThreadGroup.scheduler', String(scheduler))}${prop('ThreadGroup.duration', duration)}${prop('ThreadGroup.delay', '')}${boolProp('ThreadGroup.same_user_on_next_iteration', 'true')}</ThreadGroup>`;
   return node(xml, children);
 }
 
@@ -74,9 +74,9 @@ function syncTimer() {
   return leaf(`<SyncTimer guiclass="TestBeanGUI" testclass="SyncTimer" testname="同步集合点（等待全部线程）" enabled="true">${intProp('groupSize', 0)}<longProp name="timeout">30000</longProp></SyncTimer>`);
 }
 
-function buildPlan({ testName, comment, threadName, children, threads, rampUp, loops }) {
+function buildPlan({ testName, comment, threadName, children, threads, rampUp, loops, scheduler = false, duration = '' }) {
   const plan = `<TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="${esc(testName)}" enabled="true">${prop('TestPlan.comments', comment)}${boolProp('TestPlan.functional_mode', 'false')}${boolProp('TestPlan.tearDown_on_shutdown', 'true')}${boolProp('TestPlan.serialize_threadgroups', 'false')}<elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true"><collectionProp name="Arguments.arguments"/></elementProp>${prop('TestPlan.user_define_classpath', '')}</TestPlan>`;
-  const body = node(plan, [httpDefaults(), threadGroup({ name: threadName, children, threads, rampUp, loops })]);
+  const body = node(plan, [httpDefaults(), threadGroup({ name: threadName, children, threads, rampUp, loops, scheduler, duration })]);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">\n<hashTree>\n${body}\n</hashTree>\n</jmeterTestPlan>\n`;
 }
 
@@ -219,6 +219,35 @@ plans['payment-idempotency.jmx'] = buildPlan({
   loops: '1',
   threads: '${__P(threads,100)}',
   rampUp: '${__P(rampUp,1)}'
+});
+
+// 8. 登录稳态：持续压测，按 -Jduration 秒运行，线程循环直到调度器结束。
+plans['steady-login.jmx'] = buildPlan({
+  testName: 'QA-02 登录稳态压测',
+  comment: 'POST /api/v1/auth/login 持续循环；-Jthreads=50/100 -Jduration=60 -JrampUp=1 -JdataFile=...；无集合点，调度器到时间停止。',
+  threadName: '登录稳态（定时停止）',
+  children: [csvDataSet(), loginRequest({ name: 'POST /api/v1/auth/login（稳态循环）' })],
+  loops: '999999',
+  scheduler: true,
+  duration: '${__P(duration,60)}'
+});
+
+// 9. 商品查询稳态：公开列表持续循环，按 -Jduration 秒运行。
+plans['steady-items.jmx'] = buildPlan({
+  testName: 'QA-02 商品查询稳态压测',
+  comment: 'GET /api/v1/items?page=1&pageSize=10 持续循环；-Jthreads=50/100 -Jduration=60 -JrampUp=1；无集合点，调度器到时间停止。',
+  threadName: '商品查询稳态（定时停止）',
+  children: [
+    httpRequest({
+      name: 'GET /api/v1/items?page=1&pageSize=10',
+      method: 'GET',
+      path: '/api/v1/items?page=1&pageSize=10',
+      expect: '200'
+    })
+  ],
+  loops: '999999',
+  scheduler: true,
+  duration: '${__P(duration,60)}'
 });
 
 for (const [file, content] of Object.entries(plans)) {

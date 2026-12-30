@@ -1,0 +1,176 @@
+{
+  "checkedAt": "2026-12-30 09:12:55",
+  "base": "http://127.0.0.1:8081",
+  "total": 18,
+  "passed": 17,
+  "failed": 1,
+  "results": [
+    {
+      "check": "health via static proxy",
+      "http": 200,
+      "detail": {
+        "code": 0,
+        "message": "OK",
+        "data": {
+          "status": "UP",
+          "application": "campus-loop-backend",
+          "time": "2026-12-30 09:12:55",
+          "database": "UP"
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "admin login",
+      "http": 200,
+      "detail": {
+        "id": "1",
+        "username": "admin",
+        "nickname": "管理员",
+        "role": "ADMIN"
+      },
+      "ok": true
+    },
+    {
+      "check": "student login",
+      "http": 200,
+      "detail": {
+        "id": "3",
+        "username": "student_demo",
+        "nickname": "同学甲",
+        "role": "USER"
+      },
+      "ok": true
+    },
+    {
+      "check": "categories (actual path /items/categories)",
+      "http": 200,
+      "detail": [
+        "图书教材",
+        "数码电子",
+        "服饰鞋包",
+        "生活用品",
+        "运动户外",
+        "其他"
+      ],
+      "ok": true
+    },
+    {
+      "check": "public item list",
+      "http": 200,
+      "detail": [
+        [
+          "2",
+          "二手机械键盘",
+          "ON_SALE"
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "check": "public item detail id=2 (ON_SALE)",
+      "http": 404,
+      "detail": {
+        "code": 404,
+        "message": "商品不存在或已不可用",
+        "data": null
+      },
+      "ok": false
+    },
+    {
+      "check": "membership plans",
+      "http": 200,
+      "detail": [
+        {
+          "planCode": "MONTHLY",
+          "planName": "月度会员",
+          "amount": "9.90",
+          "durationDays": 30
+        }
+      ],
+      "ok": true
+    },
+    {
+      "check": "student membership me",
+      "http": 200,
+      "detail": {
+        "active": true,
+        "validUntil": "2027-01-19 10:00:00",
+        "planCode": "MONTHLY",
+        "planName": "月度会员"
+      },
+      "ok": true
+    },
+    {
+      "check": "admin user list",
+      "http": 200,
+      "detail": 3,
+      "ok": true
+    },
+    {
+      "check": "public announcements",
+      "http": 200,
+      "detail": 2,
+      "ok": true
+    },
+    {
+      "check": "admin analytics preview (metricsAvailable expected false until C provider)",
+      "http": 200,
+      "detail": {
+        "from": "2026-12-01",
+        "to": "2026-12-30",
+        "completedOrderCount": 0,
+        "completedTradeAmount": "0.00",
+        "membershipRevenue": "9.90",
+        "membershipOrderCount": 1,
+        "hotCategories": [],
+        "carbonSavedKg": "0.00",
+        "carbonAssumption": "按已完成订单数 × 2.50 kg/单估算；系数为课程演示假设，非真实计量结论",
+        "metricsAvailable": false
+      },
+      "ok": true
+    },
+    {
+      "check": "static SPA /",
+      "http": 200,
+      "detail": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <",
+      "ok": true
+    },
+    {
+      "check": "static SPA /login",
+      "http": 200,
+      "detail": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <",
+      "ok": true
+    },
+    {
+      "check": "static SPA /items",
+      "http": 200,
+      "detail": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <",
+      "ok": true
+    },
+    {
+      "check": "static SPA /membership",
+      "http": 200,
+      "detail": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <",
+      "ok": true
+    },
+    {
+      "check": "static SPA /admin/users",
+      "http": 200,
+      "detail": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <",
+      "ok": true
+    },
+    {
+      "check": "static SPA /announcements",
+      "http": 200,
+      "detail": "<!doctype html>\r\n<html lang=\"en\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <",
+      "ok": true
+    },
+    {
+      "check": "uploads static mapping",
+      "http": 200,
+      "detail": "﻿campus-loop uploads mapping ok\r\n",
+      "ok": true
+    }
+  ]
+}

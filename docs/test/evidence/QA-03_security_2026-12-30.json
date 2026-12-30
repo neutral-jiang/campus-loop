@@ -1,8 +1,8 @@
 {
   "environment": {
-    "executedAt": "2026-12-30T08:58:01+08:00",
+    "executedAt": "2026-12-30T14:50:08+08:00",
     "baseUrl": "http://127.0.0.1:18080/api/v1",
-    "commit": "57b59f0",
+    "commit": "7eb590f",
     "healthStatus": 200,
     "healthBody": {
       "code": 0,
@@ -10,7 +10,7 @@
       "data": {
         "status": "UP",
         "application": "campus-loop-backend",
-        "time": "2026-12-30 08:58:00",
+        "time": "2026-12-30 14:50:07",
         "database": "UP"
       }
     },
@@ -18,8 +18,8 @@
     "temporaryMysql": "local temp instance for QA-03 evidence"
   },
   "summary": {
-    "total": 7,
-    "passed": 7,
+    "total": 9,
+    "passed": 9,
     "failed": 0
   },
   "results": [
@@ -118,14 +118,50 @@
       "title": "会员订单只能由订单所有者访问",
       "status": "PASS",
       "expected": "student_demo 创建并访问 200；student_buyer 访问 403；ADMIN 访问 403/404（角色隔离）",
-      "actual": "创建=200；本人=200；他人=403；ADMIN=403；orderId=3",
+      "actual": "创建=200；本人=200；他人=403；ADMIN=403；orderId=10001",
       "evidence": {
-        "orderId": "3",
+        "orderId": "10001",
         "createStatus": 200,
         "ownerStatus": 200,
         "otherUserStatus": 403,
         "adminStatus": 403,
         "otherUserMessage": "无权查看该会员订单"
+      }
+    },
+    {
+      "id": "SEC-IDOR-02",
+      "category": "越权/跨用户资源",
+      "title": "订单详情只对订单买家/卖家可见",
+      "status": "PASS",
+      "expected": "student_buyer（买家）=200；merchant_demo（卖家）=200；student_demo（第三方）=404；ADMIN=403；匿名=401",
+      "actual": "买家=200；卖家=200；第三方=404；ADMIN=403；匿名=401",
+      "evidence": {
+        "path": "/orders/2",
+        "buyerStatus": 200,
+        "sellerStatus": 200,
+        "otherUserStatus": 404,
+        "adminStatus": 403,
+        "anonymousStatus": 401
+      }
+    },
+    {
+      "id": "SEC-IDOR-03",
+      "category": "越权/跨用户资源",
+      "title": "站内信会话与消息只对买卖双方可见",
+      "status": "PASS",
+      "expected": "student_buyer（买家）=200；merchant_demo（卖家）=200；student_demo（第三方）访问/读消息/发消息=403，且发送后 message 数量不变；ADMIN=403；匿名=401",
+      "actual": "买家=200；卖家=200；第三方访问=403，读消息=403，发消息=403，message=2→2；ADMIN=403；匿名=401",
+      "evidence": {
+        "conversationId": "1",
+        "buyerStatus": 200,
+        "sellerStatus": 200,
+        "otherGetStatus": 403,
+        "otherMessagesStatus": 403,
+        "otherSendStatus": 403,
+        "messageCountBefore": 2,
+        "messageCountAfter": 2,
+        "adminStatus": 403,
+        "anonymousStatus": 401
       }
     },
     {

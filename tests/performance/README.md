@@ -2,8 +2,8 @@
 
 本目录提供可重复执行的 JMeter 计划、独立测试数据和数据库核对 SQL。
 
-> **当前状态（2026-12-28）：脚本与数据准备已就绪，真实执行被阻塞。**
-> `A-01` 登录、`B-01` 商品查询、`C-02` 下单接口尚未合并到 `main`，当前后端无法完成登录、商品查询和下单。因此 **50–200 并发基线、同一商品并发下单、同一会员订单并发支付均尚未对真实后端执行**，`docs/test/performance.md` 中不得填写任何设计值或估算值。依赖合并后按本文件执行并回填实测结果。
+> **当前状态（2026-12-30）：真实后端复测已完成，结果见 [`docs/test/performance.md`](../../docs/test/performance.md)。**
+> 本轮在真实 MySQL 8.0.28 + Spring Boot 后端（18080）上执行 17 个场景：50/100 并发共 10 个基线在单次突发窗口口径下达到 NFR-04 数值门槛（长时间稳态 TPS 未验证）；200 并发仅运营统计稳定，登录/商品查询/下单/支付出现连接层失败；两个 100 并发定向场景通过。旧 QA-04 记录保留在 `results/` 根目录；本轮 JTL、日志、数据库前后核对与汇总在 `results/qa-02-20261230/`。此前“依赖未合并、未执行”的阻塞说明已过时。
 
 ## 1. 范围
 
@@ -29,9 +29,10 @@ tests/performance/
 ├─ data/test-data.csv            200 个独立测试账号，格式 username,password,itemId,membershipOrderId
 ├─ scripts/generate-jmx.mjs      重新生成 JMX（改动计划后执行）
 ├─ scripts/summarize-jtl.mjs     按目标接口 label 汇总 JTL 指标（P90/TPS/响应码）
+├─ scripts/summarize-qa02.mjs    重建 17 个场景的 summary.json 与 allthreads-audit.json
 ├─ sql/prepare-data.sql          准备 200 账号/200 普通商品/同商品测试商品/200 有效会员/201 待支付会员单
 ├─ sql/verify.sql                下单与支付前后数据库核对 SQL
-└─ results/                      原始 JTL、HTML 报告、数据库输出；执行前保持为空
+└─ results/                      原始 JTL、日志、数据库输出与汇总（QA-04 旧证据在根目录，本轮在 qa-02-20261230/）
 ```
 
 ## 3. 环境
@@ -80,7 +81,7 @@ SELECT COUNT(*) FROM membership_order WHERE status = 'PENDING';               --
 node tests/performance/scripts/generate-jmx.mjs
 ```
 
-该命令会覆盖同目录的 7 个 `.jmx`，使生成器与计划保持一致。7 个文件已通过 XML 解析校验，JMeter 5.6.3 可加载并创建测试树；在本机临时 mock 上以 2 线程逐一跑通全部 7 个计划（均无断言失败，mock 结果不作性能/一致性证据）。
+该命令会覆盖同目录的 7 个 `.jmx`，使生成器与计划保持一致。7 个文件已通过 XML 解析校验，JMeter 5.6.3 可加载并创建测试树；2026-12-30 已在真实后端上执行全部 7 个计划（50/100/200 基线共 15 个场景 + 2 个定向场景），结果见 `docs/test/performance.md`。计划内 SyncTimer 使目标请求形成集合点；**未加 `-JrampUp=1` 或缺少 SyncTimer 时，不能用 `allThreads` 证明目标并发**。
 
 ## 6. 启动条件
 
@@ -99,30 +100,26 @@ node tests/performance/scripts/generate-jmx.mjs
 
 **数据消耗提醒：** 下单基线、会员支付基线、同商品并发下单和支付幂等测试都会消耗 `prepare-data.sql` 准备的预留账号/商品/订单；因此在**每一次**运行这些计划之前都必须重新执行 `prepare-data.sql`（会重置 9001–9200、9901、9999 的预留数据），否则 50 并发跑完后再跑 100 并发会因账号/商品/订单已被消耗而出现大量业务失败。登录、商品查询、运营统计不消耗测试数据，但为排除脏数据影响，也应在每轮开始前确认数据库状态。**不要用 50 并发跑完的数据直接跑 100/200 并发后宣称得到对应并发结果。**
 
-### 7.1 基线（先 50、再 100，稳定后尝试 200）
+### 7.1 基线（50/100/200）
 
 ```powershell
 $jm = "$env:JMETER_HOME\bin\jmeter.bat"
 $common = @('-n', '-Jhost=localhost', '-Jport=18080')
+$out = 'tests/performance/results/qa-02-20261230'
 
-# 登录：50/100 个线程，每线程 1 次
-& $jm @common -t tests/performance/login-baseline.jmx -Jthreads=50 -JrampUp=10 -l tests/performance/results/login-50.jtl
-& $jm @common -t tests/performance/login-baseline.jmx -Jthreads=100 -JrampUp=20 -l tests/performance/results/login-100.jtl
-
-# 商品查询：每线程 10 次，50 线程约 500 次请求
-& $jm @common -t tests/performance/items-baseline.jmx -Jthreads=50 -JrampUp=10 -Jloops=10 -l tests/performance/results/items-50.jtl
-
-# 下单：每线程独立账号/商品，执行 1 次
-& $jm @common -t tests/performance/orders-baseline.jmx -Jthreads=50 -JrampUp=10 -l tests/performance/results/orders-50.jtl
-
-# 会员支付：每线程独立账号/待支付单，执行 1 次
-& $jm @common -t tests/performance/membership-pay-baseline.jmx -Jthreads=50 -JrampUp=10 -l tests/performance/results/pay-50.jtl
-
-# 运营统计：管理员线程登录 1 次，内层循环查询 overview 10 次
-& $jm @common -t tests/performance/analytics-baseline.jmx -Jthreads=50 -JrampUp=10 -Jloops=10 -l tests/performance/results/analytics-50.jtl
+# 登录：每线程 1 次（-JrampUp=1 配合计划内 SyncTimer 形成同步集合点）
+& $jm @common -t tests/performance/login-baseline.jmx -Jthreads=50 -JrampUp=1 -l "$out/login-50.jtl"
+# 商品查询：每线程循环 10 次，50 线程共 500 次目标请求
+& $jm @common -t tests/performance/items-baseline.jmx -Jthreads=50 -JrampUp=1 -Jloops=10 -l "$out/items-50.jtl"
+# 下单：每线程独立账号/商品，每线程 1 次；运行前先执行 prepare-data.sql
+& $jm @common -t tests/performance/orders-baseline.jmx -Jthreads=50 -JrampUp=1 -Jloops=1 -l "$out/orders-50.jtl"
+# 会员支付：每线程独立账号/待支付单，每线程 1 次；运行前先执行 prepare-data.sql
+& $jm @common -t tests/performance/membership-pay-baseline.jmx -Jthreads=50 -JrampUp=1 -Jloops=1 -l "$out/pay-50.jtl"
+# 运营统计：管理员登录后循环查询 overview 10 次
+& $jm @common -t tests/performance/analytics-baseline.jmx -Jthreads=50 -JrampUp=1 -Jloops=10 -l "$out/analytics-50.jtl"
 ```
 
-将线程数改为 `100`、`200` 并另存 JTL 即可扩展；200 并发必须先确认 50/100 稳定，且不能篡改记录。下单/支付基线的 CSV 只有 200 行，`threads` 不要超过 200；如跑 200 并发，使用 `-Jthreads=200` 且每线程 1 次。
+将 `-Jthreads=50` 改为 `100`、`200` 并将输出名相应改为 `*-100.jtl`、`*-200.jtl` 即可扩展（2026-12-30 本轮即按 `login/items/orders/pay/analytics × 50/100/200` 执行 15 个场景）。**每个场景前**都必须重新执行 `prepare-data.sql`，尤其是下单/支付；200 并发不能使用未重置的 50/100 数据。下单/支付基线 CSV 只有 200 行，`threads` 不要超过 200。计划内 SyncTimer 与 `-JrampUp=1` 必须同时生效，否则 JMeter 线程可能会在目标请求前被 ramp-up 摊开，不能形成真实集合点并发。
 
 ### 7.2 定向测试
 
@@ -131,53 +128,59 @@ $common = @('-n', '-Jhost=localhost', '-Jport=18080')
 ```powershell
 & $jm -n -Jhost=localhost -Jport=18080 -t tests/performance/same-item-concurrent-order.jmx `
   -Jthreads=100 -JrampUp=1 -JitemId=9901 `
-  -l tests/performance/results/same-item-100.jtl
+  -l tests/performance/results/qa-02-20261230/same-item-100.jtl
 ```
 
-该计划把 `200` 和 `409` 都作为允许的响应码，因此 JMeter 的“错误率”不直接代表业务失败。核对结果时必须按 JTL 的 `responseCode` 统计：`200` = 1，`409` = 线程数 - 1；其他响应码均为异常。并执行 `verify.sql` 核对订单和商品状态。
+该计划把 `200` 和 `409` 都作为允许的响应码，因此 JMeter 的“错误率”不直接代表业务失败。核对结果时必须按 JTL 的 `responseCode` 统计：`200` = 1，`409` = 线程数 - 1；其他响应码均为异常。并执行 `verify.sql` 核对订单和商品状态。2026-12-30 实测：`200:1`、`409:99`；执行后 `item 9901` 为 `LOCKED`，该商品仅 1 笔有效订单（`order 266, PENDING_CONFIRM, 88.00`），核对输出在 `qa-02-20261230/same-item-before.tsv`、`same-item-after.tsv`。
 
 同一会员订单并发支付：
 
 ```powershell
 & $jm -n -Jhost=localhost -Jport=18080 -t tests/performance/payment-idempotency.jmx `
   -Jthreads=100 -JrampUp=1 -JpayUser=perf_user_001 -JpayPassword=Campus@123 -JorderId=9999 `
-  -l tests/performance/results/payment-idempotency-100.jtl
+  -l tests/performance/results/qa-02-20261230/payment-100.jtl
 ```
 
-该计划要求每个请求都返回 `200`；随后用 `verify.sql` 核对订单状态、金额和会员有效期只顺延一次。
+该计划要求每个请求都返回 `200`；随后用 `verify.sql` 核对订单状态、金额和会员有效期只顺延一次。2026-12-30 实测：`200:100`；订单 9999 仅一行 `PAID`（9.90 元），用户 9001 的会员有效期只顺延 30 天一次，`paid_at=2026-12-30 15:48:39`。核对输出在 `qa-02-20261230/payment-before.tsv`、`payment-after.tsv`；完整口径见 `docs/test/performance.md`。
 
 ### 7.3 生成聚合报告
 
 ```powershell
-# 目录必须不存在；将 JTL 转为 HTML 报告
-& $jm -g tests/performance/results/login-50.jtl -o tests/performance/results/login-50-report
+# 目录必须不存在；将 JTL 转为 HTML 报告（可选，2026-12-30 本轮以原始 JTL + summary.json 为证据，未生成 HTML）
+& $jm -g tests/performance/results/qa-02-20261230/login-50.jtl -o tests/performance/results/qa-02-20261230/login-50-report
 ```
 
-报告的 `statistics.json` 和页面中的 Avg、P90、TPS、Error% 是报告参考；同时保留原始 JTL。
+报告的 `statistics.json` 和页面中的 Avg、P90、TPS、Error% 是报告参考；同时保留原始 JTL。JS 报告的统计口径可能与 `summarize-jtl.mjs` / `summary.json` 略有差异，`docs/test/performance.md` 的数值以 `summary.json` 的按 label 统计口径为准。
 
 ### 7.4 按目标接口核对指标
 
 下单/支付/统计计划包含登录准备请求，直接看整个报告的总体数值会把登录成本混入目标接口。建议用仓库内脚本按 JTL 的 label 过滤，输出样本数、平均响应时间、P90、TPS、JMeter 错误率和响应码分布：
 
 ```powershell
-node tests/performance/scripts/summarize-jtl.mjs tests/performance/results/orders-100.jtl --label=/api/v1/orders
-node tests/performance/scripts/summarize-jtl.mjs tests/performance/results/same-item-100.jtl --label=/api/v1/orders
-node tests/performance/scripts/summarize-jtl.mjs tests/performance/results/payment-idempotency-100.jtl --label=/pay
+$out = 'tests/performance/results/qa-02-20261230'
+node tests/performance/scripts/summarize-jtl.mjs "$out/orders-100.jtl" --label=/api/v1/orders
+node tests/performance/scripts/summarize-jtl.mjs "$out/items-100.jtl" --label=/api/v1/items
+node tests/performance/scripts/summarize-jtl.mjs "$out/analytics-100.jtl" --label=/api/v1/admin/analytics/overview
+node tests/performance/scripts/summarize-jtl.mjs "$out/same-item-100.jtl" --label=/api/v1/orders
+node tests/performance/scripts/summarize-jtl.mjs "$out/payment-100.jtl" --label=/pay
+# 重建 17 个场景的完整汇总与 allThreads 审计
+node tests/performance/scripts/summarize-qa02.mjs
 ```
 
 - P90 采用 nearest-rank（向上取整的名次），TPS = 匹配样本数 / 首尾实际耗时秒数；
 - `same-item` 目标接口的响应码必须显示 `200:1,409:<线程数-1>`；脚本的 `jmeterFailures` 为 0 不代表业务通过，因为计划启用了 `assume_success`；
+- `summarize-qa02.mjs` 对连接失败样本缺失的 `allThreads` 只统计有限值，并用 `allthreads-audit.json` 记录每个场景是否达到预期并发；200 并发场景 `allThreads` 或错误率未达标必须如实写入报告，不能用配置线程数替代；
 - 将脚本输出与原始 JTL 一并保留，避免手工抄错数值。
 
 ## 8. 证据清单
 
 每个场景至少保存：
 
-- 原始 `.jtl`；
-- JMeter 生成的 HTML/`statistics.json` 聚合报告；
-- `summarize-jtl.mjs` 的目标接口指标输出（含响应码分布）；
-- 数据库执行前后的 `verify.sql` 输出；
-- 执行时间、Git 提交、线程数、Ramp-up、持续时间、循环数、主机和端口；
-- 失败请求与原因（如有）。
+- 原始 `.jtl`（本轮 17 个，均在 `results/qa-02-20261230/`）；
+- `summary.json`（按目标接口统计的样本数、平均、P90、TPS、错误率、响应码分布、起止时间、判定）和 `allthreads-audit.json`（真实 `allThreads` 审计）；
+- 每次 `prepare-data.sql` 的执行日志（`prepare-*.log`）及 JMeter 控制台/JMeter 日志（`*.log` 按 `.gitignore` 仅本地保留，不提交）；
+- 2 个定向场景的数据库执行前后核对 TSV（`same-item-before/after.tsv`、`payment-before/after.tsv`）；
+- 执行时间、Git 提交、线程数、Ramp-up、循环数、主机和端口；
+- 失败请求与原因（本轮 200 并发失败见 `summary.json` 与本说明第 4 节）。
 
-`docs/test/performance.md` 只记录实际运行得到的数据。遇到失败或阻塞按 Issue 如实记录，不用设计值代替实测值。
+JMeter HTML 报告/`statistics.json` 为可选辅助证据，本轮未生成；以原始 JTL 和上述汇总为准。`docs/test/performance.md` 只记录实际运行得到的数据，遇到失败按 Issue 如实记录，不用设计值代替实测值。

@@ -1,0 +1,1277 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1798616897200,440,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-36,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,440,0,74
+1798616897203,399,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-21,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,398,0,72
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-103,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-114,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897203,79,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-68,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,79
+1798616897200,81,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-78,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,81
+1798616897200,403,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-63,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,403,0,74
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-132,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,84
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-120,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-106,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897198,407,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-113,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,407,0,77
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-149,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-18,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897198,404,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-124,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,404,0,77
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-26,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,76
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-167,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-151,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,74
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-34,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,74
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-66,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897198,431,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-171,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,431,0,78
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-64,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-62,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897210,392,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-17,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,391,0,65
+1798616897200,436,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-183,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,436,0,74
+1798616897200,439,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-139,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,439,0,75
+1798616897210,393,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-170,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,393,0,66
+1798616897210,419,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-112,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,419,0,63
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-46,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,89
+1798616897200,431,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-40,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,431,0,88
+1798616897210,422,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-118,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,422,0,66
+1798616897203,399,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-91,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,399,0,71
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-119,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,75
+1798616897198,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-122,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,77
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-111,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-195,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-65,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897200,438,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-79,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,438,0,76
+1798616897200,403,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-146,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,403,0,75
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-138,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,75
+1798616897200,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-29,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,76
+1798616897198,437,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-37,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,437,0,90
+1798616897200,403,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-133,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,403,0,75
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-105,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,75
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-9,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,76
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-189,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897198,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-156,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,76
+1798616897200,88,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-2,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,88
+1798616897200,88,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-128,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,88
+1798616897203,79,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-169,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,79
+1798616897200,91,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-31,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,91
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-152,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897203,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-182,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,71
+1798616897210,81,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-194,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,81
+1798616897200,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-70,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,73
+1798616897198,404,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-200,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,403,0,77
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-16,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,84
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-52,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-8,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,87
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-161,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,75
+1798616897203,85,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-19,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,85
+1798616897210,392,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-83,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,391,0,64
+1798616897210,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-73,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,65
+1798616897198,407,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-39,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,407,0,76
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-27,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,84
+1798616897200,403,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-94,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,403,0,76
+1798616897200,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-80,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,74
+1798616897200,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-173,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,75
+1798616897210,81,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-100,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,81
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-168,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,74
+1798616897210,392,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-172,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,391,0,66
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-48,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897200,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-96,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,75
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-14,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897203,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-127,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,72
+1798616897200,87,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-3,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,87
+1798616897210,395,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-157,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,395,0,65
+1798616897200,403,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-162,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,403,0,76
+1798616897200,409,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-184,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,409,0,75
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-44,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,74
+1798616897198,407,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-32,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,407,0,77
+1798616897210,416,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-10,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,416,0,79
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-125,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897203,79,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-129,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,79
+1798616897198,404,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-49,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,404,0,77
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-165,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,75
+1798616897210,409,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-82,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,409,0,64
+1798616897210,392,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-164,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,391,0,78
+1798616897198,404,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-131,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,404,0,76
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-147,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,76
+1798616897203,399,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-4,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,398,0,85
+1798616897198,404,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-137,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,403,0,76
+1798616897200,403,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-81,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,403,0,76
+1798616897200,413,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-85,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,413,0,75
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-174,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,73
+1798616897210,393,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-61,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,393,0,66
+1798616897210,395,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-76,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,395,0,65
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-107,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,76
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-155,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897198,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-57,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,90
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-60,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,76
+1798616897210,71,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-13,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,71
+1798616897203,79,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-123,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,79
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-88,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,88
+1798616897210,395,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-163,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,395,0,65
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-153,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,74
+1798616897200,434,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-84,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,434,0,89
+1798616897198,83,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-140,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,83
+1798616897200,90,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-58,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,90
+1798616897210,392,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-42,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,392,0,63
+1798616897203,399,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-130,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,399,0,73
+1798616897198,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-196,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,77
+1798616897210,395,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-23,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,395,0,65
+1798616897198,404,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-126,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,404,0,76
+1798616897201,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-50,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,73
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-98,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,74
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-109,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,84
+1798616897210,407,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-177,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,407,0,65
+1798616897200,81,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-71,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,81
+1798616897198,407,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-198,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,407,0,77
+1798616897210,395,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-142,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,395,0,65
+1798616897200,424,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-7,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,424,0,73
+1798616897200,422,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-141,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,422,0,73
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-116,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,76
+1798616897198,432,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-176,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,432,0,77
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-181,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,84
+1798616897200,403,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-190,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,403,0,76
+1798616897198,404,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-28,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,404,0,77
+1798616897200,436,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-121,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,436,0,74
+1798616897200,403,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-41,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,403,0,74
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-1,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,75
+1798616897210,392,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-179,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,391,0,115
+1798616897210,395,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-89,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,395,0,65
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-143,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-192,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-67,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,84
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-69,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-159,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-24,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,83
+1798616897200,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-150,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,75
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-38,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897203,89,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-197,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,89
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-51,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,74
+1798616897210,392,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-193,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,392,0,64
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-5,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,75
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-186,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-56,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-199,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,75
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-148,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,84
+1798616897200,437,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-35,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,437,0,76
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-87,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,84
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-6,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,76
+1798616897200,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-45,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,75
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-191,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,76
+1798616897200,433,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-117,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,433,0,76
+1798616897210,392,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-20,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,392,0,64
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-25,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,84
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-92,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897198,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-74,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,76
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-22,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,75
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-188,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897198,83,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-86,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,83
+1798616897200,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-158,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,74
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-104,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,84
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-77,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-59,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897198,83,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-30,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,83
+1798616897203,399,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-185,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,399,0,72
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-187,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,74
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-166,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,402,0,75
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-180,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,75
+1798616897210,392,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-110,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,391,0,65
+1798616897198,441,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-145,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,441,0,78
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-134,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-15,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897203,79,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-101,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,79
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-33,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,84
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-175,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,84
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-53,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,84
+1798616897210,72,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-99,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,72
+1798616897210,393,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-95,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,393,0,64
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-108,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,88
+1798616897200,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-11,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,74
+1798616897200,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-97,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,75
+1798616897203,79,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-12,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,79
+1798616897198,414,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-136,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,414,0,78
+1798616897203,79,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-43,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,79
+1798616897200,450,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-90,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,450,0,88
+1798616897210,392,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-160,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,391,0,78
+1798616897198,84,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-55,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,84
+1798616897210,392,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-178,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,392,0,64
+1798616897200,405,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-115,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,405,0,74
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-144,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,75
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-102,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897210,392,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-54,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,392,0,77
+1798616897200,402,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-47,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,401,0,75
+1798616897200,82,登录（支付准备）,Non HTTP response code: org.apache.http.conn.HttpHostConnectException,"Non HTTP response message: Connect to localhost:18080 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused: getsockopt",会员支付基线（独立账号/订单，集合点同步） 1-135,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]
+
+****** comparison: [[[200                                                                  ]]]
+
+/",2679,0,200,200,http://localhost:18080/api/v1/auth/login,0,0,82
+1798616897203,411,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-93,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,411,0,72
+1798616897200,403,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-154,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,403,0,74
+1798616897200,403,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-72,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,403,0,88
+1798616897200,413,登录（支付准备）,200,,会员支付基线（独立账号/订单，集合点同步） 1-75,text,true,,692,268,200,200,http://localhost:18080/api/v1/auth/login,413,0,74
+1798616897674,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-68,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9068/pay,7,0,2
+1798616897674,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-103,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9103/pay,6,0,2
+1798616897674,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-106,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9106/pay,7,0,3
+1798616897678,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-194,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9194/pay,6,0,1
+1798616897674,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-114,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9114/pay,8,0,3
+1798616897678,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-169,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9169/pay,6,0,1
+1798616897674,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-78,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9078/pay,6,0,2
+1798616897674,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-132,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9132/pay,6,0,2
+1798616897674,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-62,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9062/pay,8,0,3
+1798616897676,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-66,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9066/pay,6,0,1
+1798616897676,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-64,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9064/pay,8,0,2
+1798616897677,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-167,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9167/pay,6,0,1
+1798616897676,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-111,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9111/pay,7,0,2
+1798616897674,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-120,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9120/pay,8,0,3
+1798616897677,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-65,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9065/pay,6,0,1
+1798616897674,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-149,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9149/pay,8,0,3
+1798616897676,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-195,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9195/pay,7,0,1
+1798616897678,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-2,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9012/pay,7,0,0
+1798616897679,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-152,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9152/pay,6,0,1
+1798616897677,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-18,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9018/pay,8,0,1
+1798616897678,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-128,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9128/pay,7,0,2
+1798616897678,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-189,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9189/pay,8,0,1
+1798616897678,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-31,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,200,200,http://localhost:18080/api/v1/membership/orders/9031/pay,8,0,1
+1798616897681,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-27,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,177,177,http://localhost:18080/api/v1/membership/orders/9027/pay,7,0,1
+1798616897682,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-100,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,177,177,http://localhost:18080/api/v1/membership/orders/9100/pay,6,0,0
+1798616897680,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-52,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,177,177,http://localhost:18080/api/v1/membership/orders/9052/pay,8,0,1
+1798616897680,10,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-16,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,174,174,http://localhost:18080/api/v1/membership/orders/9016/pay,9,0,1
+1798616897681,9,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-19,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,174,174,http://localhost:18080/api/v1/membership/orders/9019/pay,9,0,1
+1798616897682,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-48,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,174,174,http://localhost:18080/api/v1/membership/orders/9048/pay,7,0,1
+1798616897683,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-14,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,174,174,http://localhost:18080/api/v1/membership/orders/9014/pay,7,0,2
+1798616897683,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-125,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,172,172,http://localhost:18080/api/v1/membership/orders/9125/pay,7,0,1
+1798616897683,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-129,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,169,169,http://localhost:18080/api/v1/membership/orders/9129/pay,8,0,2
+1798616897683,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-3,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,169,169,http://localhost:18080/api/v1/membership/orders/9008/pay,8,0,3
+1798616897687,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-58,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,167,167,http://localhost:18080/api/v1/membership/orders/9058/pay,6,0,0
+1798616897686,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-13,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,167,167,http://localhost:18080/api/v1/membership/orders/9013/pay,7,0,0
+1798616897686,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-155,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,167,167,http://localhost:18080/api/v1/membership/orders/9155/pay,7,0,1
+1798616897686,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-123,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,167,167,http://localhost:18080/api/v1/membership/orders/9123/pay,7,0,1
+1798616897686,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-140,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,163,163,http://localhost:18080/api/v1/membership/orders/9140/pay,8,0,2
+1798616897688,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-109,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,163,163,http://localhost:18080/api/v1/membership/orders/9109/pay,6,0,1
+1798616897687,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-71,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,163,163,http://localhost:18080/api/v1/membership/orders/9071/pay,7,0,2
+1798616897688,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-181,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,163,163,http://localhost:18080/api/v1/membership/orders/9181/pay,6,0,1
+1798616897689,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-143,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,159,159,http://localhost:18080/api/v1/membership/orders/9143/pay,7,0,0
+1798616897690,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-197,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,159,159,http://localhost:18080/api/v1/membership/orders/9197/pay,6,0,1
+1798616897690,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-186,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,159,159,http://localhost:18080/api/v1/membership/orders/9186/pay,6,0,1
+1798616897674,22,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-21,text,true,,615,530,159,159,http://localhost:18080/api/v1/membership/orders/9021/pay,22,0,0
+1798616897689,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-69,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,159,159,http://localhost:18080/api/v1/membership/orders/9069/pay,7,0,1
+1798616897690,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-56,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,159,159,http://localhost:18080/api/v1/membership/orders/9056/pay,6,0,1
+1798616897690,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-148,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,159,159,http://localhost:18080/api/v1/membership/orders/9148/pay,6,0,1
+1798616897691,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-87,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,156,156,http://localhost:18080/api/v1/membership/orders/9087/pay,6,0,0
+1798616897691,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-25,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,153,153,http://localhost:18080/api/v1/membership/orders/9025/pay,6,0,1
+1798616897692,5,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-92,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,151,151,http://localhost:18080/api/v1/membership/orders/9092/pay,5,0,0
+1798616897691,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-104,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,150,150,http://localhost:18080/api/v1/membership/orders/9104/pay,6,0,1
+1798616897692,5,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-59,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,150,150,http://localhost:18080/api/v1/membership/orders/9059/pay,5,0,1
+1798616897692,5,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-86,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,151,150,http://localhost:18080/api/v1/membership/orders/9086/pay,5,0,0
+1798616897692,5,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-77,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,150,150,http://localhost:18080/api/v1/membership/orders/9077/pay,5,0,0
+1798616897692,5,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-30,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,150,150,http://localhost:18080/api/v1/membership/orders/9030/pay,5,0,0
+1798616897692,5,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-134,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,150,150,http://localhost:18080/api/v1/membership/orders/9134/pay,5,0,1
+1798616897689,8,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-192,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,150,150,http://localhost:18080/api/v1/membership/orders/9192/pay,8,0,1
+1798616897689,9,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-24,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,150,150,http://localhost:18080/api/v1/membership/orders/9024/pay,9,0,1
+1798616897693,5,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-53,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,149,149,http://localhost:18080/api/v1/membership/orders/9053/pay,5,0,0
+1798616897693,5,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-101,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,148,148,http://localhost:18080/api/v1/membership/orders/9101/pay,5,0,1
+1798616897692,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-15,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,142,142,http://localhost:18080/api/v1/membership/orders/9015/pay,6,0,1
+1798616897695,3,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-102,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,142,142,http://localhost:18080/api/v1/membership/orders/9102/pay,3,0,1
+1798616897694,5,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-43,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,139,139,http://localhost:18080/api/v1/membership/orders/9043/pay,4,0,1
+1798616897695,4,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-135,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,139,139,http://localhost:18080/api/v1/membership/orders/9135/pay,4,0,1
+1798616897674,25,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-118,text,true,,615,530,139,139,http://localhost:18080/api/v1/membership/orders/9118/pay,25,0,0
+1798616897674,25,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-122,text,true,,615,530,138,138,http://localhost:18080/api/v1/membership/orders/9122/pay,25,0,0
+1798616897674,25,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-170,text,true,,615,530,138,138,http://localhost:18080/api/v1/membership/orders/9170/pay,25,0,0
+1798616897674,25,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-171,text,true,,615,530,137,137,http://localhost:18080/api/v1/membership/orders/9171/pay,25,0,0
+1798616897692,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-33,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,139,139,http://localhost:18080/api/v1/membership/orders/9033/pay,6,0,1
+1798616897692,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-175,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,138,138,http://localhost:18080/api/v1/membership/orders/9175/pay,7,0,1
+1798616897674,25,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-36,text,true,,615,530,135,135,http://localhost:18080/api/v1/membership/orders/9036/pay,25,0,0
+1798616897689,10,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-159,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,135,135,http://localhost:18080/api/v1/membership/orders/9159/pay,10,0,1
+1798616897693,6,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-99,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,134,134,http://localhost:18080/api/v1/membership/orders/9099/pay,6,0,2
+1798616897674,26,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-40,text,true,,615,530,126,126,http://localhost:18080/api/v1/membership/orders/9040/pay,26,0,0
+1798616897689,11,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-67,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,126,126,http://localhost:18080/api/v1/membership/orders/9067/pay,11,0,1
+1798616897674,26,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-63,text,true,,615,530,126,126,http://localhost:18080/api/v1/membership/orders/9063/pay,26,0,0
+1798616897690,10,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-38,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,126,126,http://localhost:18080/api/v1/membership/orders/9038/pay,10,0,1
+1798616897694,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-55,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,126,126,http://localhost:18080/api/v1/membership/orders/9055/pay,6,0,1
+1798616897674,27,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-154,text,true,,615,530,126,126,http://localhost:18080/api/v1/membership/orders/9154/pay,26,0,0
+1798616897674,27,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-183,text,true,,615,530,126,126,http://localhost:18080/api/v1/membership/orders/9183/pay,27,0,0
+1798616897694,7,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-12,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,126,126,http://localhost:18080/api/v1/membership/orders/9011/pay,7,0,1
+1798616897691,11,POST /api/v1/membership/orders/{orderId}/pay,401,,会员支付基线（独立账号/订单，集合点同步） 1-188,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",329,285,118,118,http://localhost:18080/api/v1/membership/orders/9188/pay,11,0,1
+1798616897676,31,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-138,text,true,,615,530,117,117,http://localhost:18080/api/v1/membership/orders/9138/pay,31,0,0
+1798616897674,38,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-139,text,true,,615,530,116,116,http://localhost:18080/api/v1/membership/orders/9139/pay,38,0,0
+1798616897674,38,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-112,text,true,,615,530,116,116,http://localhost:18080/api/v1/membership/orders/9112/pay,38,0,0
+1798616897674,38,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-91,text,true,,615,530,116,116,http://localhost:18080/api/v1/membership/orders/9091/pay,38,0,0
+1798616897690,22,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-191,text,true,,615,530,116,116,http://localhost:18080/api/v1/membership/orders/9191/pay,22,0,0
+1798616897680,36,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-8,text,true,,615,530,112,112,http://localhost:18080/api/v1/membership/orders/9004/pay,36,0,0
+1798616897684,36,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-137,text,true,,615,530,111,111,http://localhost:18080/api/v1/membership/orders/9137/pay,36,0,0
+1798616897684,36,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-49,text,true,,615,530,111,111,http://localhost:18080/api/v1/membership/orders/9049/pay,36,0,0
+1798616897688,37,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-190,text,true,,615,530,109,109,http://localhost:18080/api/v1/membership/orders/9190/pay,37,0,0
+1798616897688,37,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-28,text,true,,615,530,109,109,http://localhost:18080/api/v1/membership/orders/9028/pay,37,0,0
+1798616897694,43,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-115,text,true,,615,530,107,107,http://localhost:18080/api/v1/membership/orders/9115/pay,43,0,0
+1798616897674,63,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-119,text,true,,615,530,107,107,http://localhost:18080/api/v1/membership/orders/9119/pay,63,0,0
+1798616897690,47,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-35,text,true,,615,530,107,107,http://localhost:18080/api/v1/membership/orders/9035/pay,39,0,0
+1798616897674,63,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-17,text,true,,615,530,107,107,http://localhost:18080/api/v1/membership/orders/9017/pay,55,0,0
+1798616897695,42,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-93,text,true,,615,530,107,107,http://localhost:18080/api/v1/membership/orders/9093/pay,42,0,0
+1798616897691,46,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-45,text,true,,615,530,107,107,http://localhost:18080/api/v1/membership/orders/9045/pay,38,0,0
+1798616897695,42,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-47,text,true,,615,530,107,107,http://localhost:18080/api/v1/membership/orders/9047/pay,42,0,0
+1798616897676,64,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-9,text,true,,615,530,100,100,http://localhost:18080/api/v1/membership/orders/9003/pay,64,0,0
+1798616897677,63,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-79,text,true,,615,530,100,100,http://localhost:18080/api/v1/membership/orders/9079/pay,63,0,0
+1798616897676,64,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-34,text,true,,615,530,100,100,http://localhost:18080/api/v1/membership/orders/9034/pay,64,0,0
+1798616897695,45,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-54,text,true,,615,530,100,100,http://localhost:18080/api/v1/membership/orders/9054/pay,45,0,0
+1798616897676,64,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-146,text,true,,615,530,100,100,http://localhost:18080/api/v1/membership/orders/9146/pay,64,0,0
+1798616897691,49,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-22,text,true,,615,530,100,100,http://localhost:18080/api/v1/membership/orders/9022/pay,49,0,0
+1798616897676,64,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-133,text,true,,615,530,100,100,http://localhost:18080/api/v1/membership/orders/9133/pay,64,0,0
+1798616897676,64,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-124,text,true,,615,530,100,100,http://localhost:18080/api/v1/membership/orders/9124/pay,64,0,0
+1798616897678,62,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-156,text,true,,615,530,100,100,http://localhost:18080/api/v1/membership/orders/9156/pay,62,0,0
+1798616897679,65,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-70,text,true,,615,530,91,91,http://localhost:18080/api/v1/membership/orders/9070/pay,65,0,0
+1798616897679,69,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-200,text,true,,615,530,90,90,http://localhost:18080/api/v1/membership/orders/9200/pay,69,0,0
+1798616897681,71,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-73,text,true,,615,530,89,89,http://localhost:18080/api/v1/membership/orders/9073/pay,71,0,0
+1798616897680,72,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-161,text,true,,615,530,89,89,http://localhost:18080/api/v1/membership/orders/9161/pay,72,0,0
+1798616897680,72,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-83,text,true,,615,530,89,89,http://localhost:18080/api/v1/membership/orders/9083/pay,72,0,0
+1798616897680,72,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-182,text,true,,615,530,89,89,http://localhost:18080/api/v1/membership/orders/9182/pay,72,0,0
+1798616897682,70,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-96,text,true,,615,530,89,89,http://localhost:18080/api/v1/membership/orders/9096/pay,70,0,0
+1798616897681,71,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-39,text,true,,615,530,89,89,http://localhost:18080/api/v1/membership/orders/9039/pay,71,0,0
+1798616897681,71,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-173,text,true,,615,530,89,89,http://localhost:18080/api/v1/membership/orders/9173/pay,71,0,0
+1798616897681,71,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-168,text,true,,615,530,89,89,http://localhost:18080/api/v1/membership/orders/9168/pay,71,0,0
+1798616897682,70,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-172,text,true,,615,530,89,89,http://localhost:18080/api/v1/membership/orders/9172/pay,70,0,0
+1798616897681,76,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-80,text,true,,615,530,80,80,http://localhost:18080/api/v1/membership/orders/9080/pay,76,0,0
+1798616897683,78,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-32,text,true,,615,530,79,79,http://localhost:18080/api/v1/membership/orders/9032/pay,78,0,0
+1798616897683,78,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-162,text,true,,615,530,79,79,http://localhost:18080/api/v1/membership/orders/9162/pay,78,0,0
+1798616897683,78,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-10,text,true,,615,530,79,79,http://localhost:18080/api/v1/membership/orders/9010/pay,78,0,0
+1798616897683,78,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-127,text,true,,615,530,79,79,http://localhost:18080/api/v1/membership/orders/9127/pay,78,0,0
+1798616897683,78,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-157,text,true,,615,530,79,79,http://localhost:18080/api/v1/membership/orders/9157/pay,78,0,0
+1798616897683,78,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-184,text,true,,615,530,79,79,http://localhost:18080/api/v1/membership/orders/9184/pay,78,0,0
+1798616897683,78,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-44,text,true,,615,530,79,79,http://localhost:18080/api/v1/membership/orders/9044/pay,78,0,0
+1798616897683,78,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-164,text,true,,615,530,79,79,http://localhost:18080/api/v1/membership/orders/9164/pay,78,0,0
+1798616897684,82,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-4,text,true,,615,530,71,71,http://localhost:18080/api/v1/membership/orders/9007/pay,82,0,0
+1798616897685,88,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-57,text,true,,615,530,70,70,http://localhost:18080/api/v1/membership/orders/9057/pay,88,0,0
+1798616897685,88,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-85,text,true,,615,530,70,70,http://localhost:18080/api/v1/membership/orders/9085/pay,88,0,0
+1798616897686,87,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-88,text,true,,615,530,70,70,http://localhost:18080/api/v1/membership/orders/9088/pay,87,0,0
+1798616897685,88,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-76,text,true,,615,530,70,70,http://localhost:18080/api/v1/membership/orders/9076/pay,88,0,0
+1798616897684,89,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-131,text,true,,615,530,70,70,http://localhost:18080/api/v1/membership/orders/9131/pay,89,0,0
+1798616897683,90,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-82,text,true,,615,530,70,70,http://localhost:18080/api/v1/membership/orders/9082/pay,90,0,0
+1798616897683,90,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-165,text,true,,615,530,70,70,http://localhost:18080/api/v1/membership/orders/9165/pay,90,0,0
+1798616897685,88,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-81,text,true,,615,530,70,70,http://localhost:18080/api/v1/membership/orders/9081/pay,88,0,0
+1798616897686,91,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-107,text,true,,615,530,62,62,http://localhost:18080/api/v1/membership/orders/9107/pay,91,0,0
+1798616897686,91,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-163,text,true,,615,530,62,62,http://localhost:18080/api/v1/membership/orders/9163/pay,91,0,0
+1798616897687,97,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-177,text,true,,615,530,60,60,http://localhost:18080/api/v1/membership/orders/9177/pay,97,0,0
+1798616897687,97,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-98,text,true,,615,530,60,60,http://localhost:18080/api/v1/membership/orders/9098/pay,97,0,0
+1798616897686,103,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-84,text,true,,615,530,58,58,http://localhost:18080/api/v1/membership/orders/9084/pay,103,0,0
+1798616897686,103,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-196,text,true,,615,530,58,58,http://localhost:18080/api/v1/membership/orders/9196/pay,103,0,0
+1798616897685,104,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-174,text,true,,615,530,58,58,http://localhost:18080/api/v1/membership/orders/9174/pay,104,0,0
+1798616897687,102,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-7,text,true,,615,530,58,58,http://localhost:18080/api/v1/membership/orders/9005/pay,102,0,0
+1798616897686,103,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-60,text,true,,615,530,58,58,http://localhost:18080/api/v1/membership/orders/9060/pay,103,0,0
+1798616897686,103,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-153,text,true,,615,530,58,58,http://localhost:18080/api/v1/membership/orders/9153/pay,103,0,0
+1798616897686,103,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-130,text,true,,615,530,58,58,http://localhost:18080/api/v1/membership/orders/9130/pay,103,0,0
+1798616897687,102,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-198,text,true,,615,530,58,58,http://localhost:18080/api/v1/membership/orders/9198/pay,102,0,0
+1798616897687,107,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-42,text,true,,615,530,50,50,http://localhost:18080/api/v1/membership/orders/9042/pay,107,0,0
+1798616897687,107,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-126,text,true,,615,530,50,50,http://localhost:18080/api/v1/membership/orders/9126/pay,107,0,0
+1798616897688,111,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-142,text,true,,615,530,48,48,http://localhost:18080/api/v1/membership/orders/9142/pay,111,0,0
+1798616897688,111,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-41,text,true,,615,530,48,48,http://localhost:18080/api/v1/membership/orders/9041/pay,111,0,0
+1798616897688,111,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-176,text,true,,615,530,48,48,http://localhost:18080/api/v1/membership/orders/9176/pay,111,0,0
+1798616897687,112,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-23,text,true,,615,530,48,48,http://localhost:18080/api/v1/membership/orders/9023/pay,112,0,0
+1798616897687,112,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-50,text,true,,615,530,48,48,http://localhost:18080/api/v1/membership/orders/9050/pay,112,0,0
+1798616897688,111,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-116,text,true,,615,530,48,48,http://localhost:18080/api/v1/membership/orders/9116/pay,111,0,0
+1798616897688,115,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-89,text,true,,615,530,42,42,http://localhost:18080/api/v1/membership/orders/9089/pay,115,0,0
+1798616897688,115,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-121,text,true,,615,530,42,42,http://localhost:18080/api/v1/membership/orders/9121/pay,115,0,0
+1798616897688,115,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-141,text,true,,615,530,42,42,http://localhost:18080/api/v1/membership/orders/9141/pay,115,0,0
+1798616897688,115,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-179,text,true,,615,530,42,42,http://localhost:18080/api/v1/membership/orders/9179/pay,115,0,0
+1798616897690,119,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-193,text,true,,615,530,38,38,http://localhost:18080/api/v1/membership/orders/9193/pay,119,0,0
+1798616897688,124,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-1,text,true,,615,530,37,37,http://localhost:18080/api/v1/membership/orders/9001/pay,124,0,0
+1798616897694,118,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-11,text,true,,615,530,37,37,http://localhost:18080/api/v1/membership/orders/9002/pay,118,0,0
+1798616897690,122,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-5,text,true,,615,530,37,37,http://localhost:18080/api/v1/membership/orders/9009/pay,122,0,0
+1798616897674,138,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-113,text,true,,615,530,37,37,http://localhost:18080/api/v1/membership/orders/9113/pay,138,0,0
+1798616897690,122,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-51,text,true,,615,530,37,37,http://localhost:18080/api/v1/membership/orders/9051/pay,122,0,0
+1798616897694,122,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-178,text,true,,615,530,32,32,http://localhost:18080/api/v1/membership/orders/9178/pay,122,0,0
+1798616897693,123,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-95,text,true,,615,530,32,32,http://localhost:18080/api/v1/membership/orders/9095/pay,123,0,0
+1798616897694,122,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-90,text,true,,615,530,32,32,http://localhost:18080/api/v1/membership/orders/9090/pay,122,0,0
+1798616897694,122,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-136,text,true,,615,530,32,32,http://localhost:18080/api/v1/membership/orders/9136/pay,122,0,0
+1798616897695,126,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-75,text,true,,615,530,28,28,http://localhost:18080/api/v1/membership/orders/9075/pay,126,0,0
+1798616897694,132,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-144,text,true,,615,530,27,27,http://localhost:18080/api/v1/membership/orders/9144/pay,132,0,0
+1798616897691,135,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-6,text,true,,615,530,27,27,http://localhost:18080/api/v1/membership/orders/9006/pay,135,0,0
+1798616897694,132,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-97,text,true,,615,530,27,27,http://localhost:18080/api/v1/membership/orders/9097/pay,132,0,0
+1798616897690,136,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-117,text,true,,615,530,27,27,http://localhost:18080/api/v1/membership/orders/9117/pay,136,0,0
+1798616897674,152,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-46,text,true,,615,530,27,27,http://localhost:18080/api/v1/membership/orders/9046/pay,152,0,0
+1798616897691,135,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-158,text,true,,615,530,27,27,http://localhost:18080/api/v1/membership/orders/9158/pay,135,0,0
+1798616897676,150,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-151,text,true,,615,530,27,27,http://localhost:18080/api/v1/membership/orders/9151/pay,150,0,0
+1798616897676,150,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-37,text,true,,615,530,27,27,http://localhost:18080/api/v1/membership/orders/9037/pay,150,0,0
+1798616897693,133,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-108,text,true,,615,530,27,27,http://localhost:18080/api/v1/membership/orders/9108/pay,133,0,0
+1798616897676,153,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-29,text,true,,615,530,18,18,http://localhost:18080/api/v1/membership/orders/9029/pay,153,0,0
+1798616897692,144,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-166,text,true,,615,530,17,17,http://localhost:18080/api/v1/membership/orders/9166/pay,144,0,0
+1798616897676,163,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-105,text,true,,615,530,16,16,http://localhost:18080/api/v1/membership/orders/9105/pay,163,0,0
+1798616897692,147,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-110,text,true,,615,530,16,16,http://localhost:18080/api/v1/membership/orders/9110/pay,147,0,0
+1798616897692,147,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-185,text,true,,615,530,16,16,http://localhost:18080/api/v1/membership/orders/9185/pay,147,0,0
+1798616897676,163,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-26,text,true,,615,530,16,16,http://localhost:18080/api/v1/membership/orders/9026/pay,163,0,0
+1798616897692,147,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-145,text,true,,615,530,16,16,http://localhost:18080/api/v1/membership/orders/9145/pay,147,0,0
+1798616897691,148,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-20,text,true,,615,530,16,16,http://localhost:18080/api/v1/membership/orders/9020/pay,148,0,0
+1798616897692,147,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-180,text,true,,615,530,16,16,http://localhost:18080/api/v1/membership/orders/9180/pay,147,0,0
+1798616897691,148,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-74,text,true,,615,530,16,16,http://localhost:18080/api/v1/membership/orders/9074/pay,148,0,0
+1798616897692,153,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-187,text,true,,615,530,8,8,http://localhost:18080/api/v1/membership/orders/9187/pay,153,0,0
+1798616897695,155,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-72,text,true,,615,530,7,7,http://localhost:18080/api/v1/membership/orders/9072/pay,155,0,0
+1798616897681,169,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-94,text,true,,615,530,7,7,http://localhost:18080/api/v1/membership/orders/9094/pay,169,0,0
+1798616897690,160,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-199,text,true,,615,530,7,7,http://localhost:18080/api/v1/membership/orders/9199/pay,160,0,0
+1798616897694,156,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-160,text,true,,615,530,7,7,http://localhost:18080/api/v1/membership/orders/9160/pay,156,0,0
+1798616897685,165,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-61,text,true,,615,530,7,7,http://localhost:18080/api/v1/membership/orders/9061/pay,165,0,0
+1798616897689,161,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-150,text,true,,615,530,7,7,http://localhost:18080/api/v1/membership/orders/9150/pay,161,0,0
+1798616897684,169,POST /api/v1/membership/orders/{orderId}/pay,200,,会员支付基线（独立账号/订单，集合点同步） 1-147,text,true,,615,530,1,1,http://localhost:18080/api/v1/membership/orders/9147/pay,169,0,0

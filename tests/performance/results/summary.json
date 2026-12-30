@@ -1,0 +1,292 @@
+[
+    {
+        "file":  "tests/performance/results/login-50.jtl",
+        "labelFilter":  "POST /api/v1/auth/login",
+        "samples":  50,
+        "averageMs":  58.6,
+        "p90Ms":  55,
+        "tps":  5.12,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  50
+                          },
+        "startEpochMs":  1798611676964,
+        "endEpochMs":  1798611686728,
+        "elapsedSeconds":  9.76,
+        "scenario":  "login-50"
+    },
+    {
+        "file":  "tests/performance/results/login-100.jtl",
+        "labelFilter":  "POST /api/v1/auth/login",
+        "samples":  100,
+        "averageMs":  53.3,
+        "p90Ms":  54,
+        "tps":  5.07,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  100
+                          },
+        "startEpochMs":  1798611697054,
+        "endEpochMs":  1798611716794,
+        "elapsedSeconds":  19.74,
+        "scenario":  "login-100"
+    },
+    {
+        "file":  "tests/performance/results/login-200.jtl",
+        "labelFilter":  "POST /api/v1/auth/login",
+        "samples":  200,
+        "averageMs":  51.3,
+        "p90Ms":  52,
+        "tps":  5.04,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  200
+                          },
+        "startEpochMs":  1798611912405,
+        "endEpochMs":  1798611952082,
+        "elapsedSeconds":  39.68,
+        "scenario":  "login-200"
+    },
+    {
+        "file":  "tests/performance/results/items-50.jtl",
+        "labelFilter":  "GET /api/v1/items",
+        "samples":  500,
+        "averageMs":  6.3,
+        "p90Ms":  9,
+        "tps":  51.08,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  500
+                          },
+        "startEpochMs":  1798611721014,
+        "endEpochMs":  1798611730802,
+        "elapsedSeconds":  9.79,
+        "scenario":  "items-50"
+    },
+    {
+        "file":  "tests/performance/results/items-100.jtl",
+        "labelFilter":  "GET /api/v1/items",
+        "samples":  1000,
+        "averageMs":  4,
+        "p90Ms":  5,
+        "tps":  50.61,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  1000
+                          },
+        "startEpochMs":  1798611735048,
+        "endEpochMs":  1798611754807,
+        "elapsedSeconds":  19.76,
+        "scenario":  "items-100"
+    },
+    {
+        "file":  "tests/performance/results/items-200.jtl",
+        "labelFilter":  "GET /api/v1/items",
+        "samples":  2000,
+        "averageMs":  3.6,
+        "p90Ms":  5,
+        "tps":  50.33,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  2000
+                          },
+        "startEpochMs":  1798611956336,
+        "endEpochMs":  1798611996075,
+        "elapsedSeconds":  39.74,
+        "scenario":  "items-200"
+    },
+    {
+        "file":  "tests/performance/results/orders-50.jtl",
+        "labelFilter":  "POST /api/v1/orders",
+        "samples":  50,
+        "averageMs":  8.2,
+        "p90Ms":  9,
+        "tps":  5.18,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  50
+                          },
+        "startEpochMs":  1798611802684,
+        "endEpochMs":  1798611812345,
+        "elapsedSeconds":  9.66,
+        "scenario":  "orders-50"
+    },
+    {
+        "file":  "tests/performance/results/orders-100.jtl",
+        "labelFilter":  "POST /api/v1/orders",
+        "samples":  100,
+        "averageMs":  7.5,
+        "p90Ms":  9,
+        "tps":  5.1,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  100
+                          },
+        "startEpochMs":  1798611816960,
+        "endEpochMs":  1798611836576,
+        "elapsedSeconds":  19.62,
+        "scenario":  "orders-100"
+    },
+    {
+        "file":  "tests/performance/results/orders-200.jtl",
+        "labelFilter":  "POST /api/v1/orders",
+        "samples":  200,
+        "averageMs":  7.2,
+        "p90Ms":  9,
+        "tps":  5.07,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  200
+                          },
+        "startEpochMs":  1798612048322,
+        "endEpochMs":  1798612087754,
+        "elapsedSeconds":  39.43,
+        "scenario":  "orders-200"
+    },
+    {
+        "file":  "tests/performance/results/pay-50.jtl",
+        "labelFilter":  "/membership/orders/",
+        "samples":  50,
+        "averageMs":  5.8,
+        "p90Ms":  7,
+        "tps":  5.17,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  50
+                          },
+        "startEpochMs":  1798611841111,
+        "endEpochMs":  1798611850774,
+        "elapsedSeconds":  9.66,
+        "scenario":  "pay-50"
+    },
+    {
+        "file":  "tests/performance/results/pay-100.jtl",
+        "labelFilter":  "/membership/orders/",
+        "samples":  100,
+        "averageMs":  5.1,
+        "p90Ms":  6,
+        "tps":  5.09,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  100
+                          },
+        "startEpochMs":  1798611855324,
+        "endEpochMs":  1798611874966,
+        "elapsedSeconds":  19.64,
+        "scenario":  "pay-100"
+    },
+    {
+        "file":  "tests/performance/results/pay-200.jtl",
+        "labelFilter":  "/membership/orders/",
+        "samples":  200,
+        "averageMs":  5,
+        "p90Ms":  6,
+        "tps":  5.07,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  200
+                          },
+        "startEpochMs":  1798612092627,
+        "endEpochMs":  1798612132106,
+        "elapsedSeconds":  39.48,
+        "scenario":  "pay-200"
+    },
+    {
+        "file":  "tests/performance/results/analytics-50.jtl",
+        "labelFilter":  "GET /api/v1/admin/analytics/overview",
+        "samples":  500,
+        "averageMs":  4.1,
+        "p90Ms":  5,
+        "tps":  51.44,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  500
+                          },
+        "startEpochMs":  1798611759112,
+        "endEpochMs":  1798611768832,
+        "elapsedSeconds":  9.72,
+        "scenario":  "analytics-50"
+    },
+    {
+        "file":  "tests/performance/results/analytics-100.jtl",
+        "labelFilter":  "GET /api/v1/admin/analytics/overview",
+        "samples":  1000,
+        "averageMs":  3.4,
+        "p90Ms":  4,
+        "tps":  50.75,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  1000
+                          },
+        "startEpochMs":  1798611773195,
+        "endEpochMs":  1798611792898,
+        "elapsedSeconds":  19.7,
+        "scenario":  "analytics-100"
+    },
+    {
+        "file":  "tests/performance/results/analytics-200.jtl",
+        "labelFilter":  "GET /api/v1/admin/analytics/overview",
+        "samples":  2000,
+        "averageMs":  3.2,
+        "p90Ms":  4,
+        "tps":  50.49,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  2000
+                          },
+        "startEpochMs":  1798612000539,
+        "endEpochMs":  1798612040150,
+        "elapsedSeconds":  39.61,
+        "scenario":  "analytics-200"
+    },
+    {
+        "file":  "tests/performance/results/same-item-100.jtl",
+        "labelFilter":  "同一商品",
+        "samples":  100,
+        "averageMs":  42.2,
+        "p90Ms":  65,
+        "tps":  1315.79,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  1,
+                              "409":  99
+                          },
+        "startEpochMs":  1798611901100,
+        "endEpochMs":  1798611901176,
+        "elapsedSeconds":  0.08,
+        "scenario":  "same-item-100"
+    },
+    {
+        "file":  "tests/performance/results/payment-idempotency-100.jtl",
+        "labelFilter":  "9999",
+        "samples":  100,
+        "averageMs":  26.1,
+        "p90Ms":  41,
+        "tps":  2127.66,
+        "jmeterFailures":  0,
+        "jmeterErrorRatePct":  0,
+        "responseCodes":  {
+                              "200":  100
+                          },
+        "startEpochMs":  1798611891065,
+        "endEpochMs":  1798611891112,
+        "elapsedSeconds":  0.05,
+        "scenario":  "payment-idempotency-100"
+    }
+]

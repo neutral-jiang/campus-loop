@@ -1,0 +1,104 @@
+[
+  {
+    "scenario": "login-50",
+    "samples": 50,
+    "maxAllThreads": 2,
+    "avgAllThreads": 1.04
+  },
+  {
+    "scenario": "login-100",
+    "samples": 100,
+    "maxAllThreads": 1,
+    "avgAllThreads": 1.0
+  },
+  {
+    "scenario": "login-200",
+    "samples": 200,
+    "maxAllThreads": 1,
+    "avgAllThreads": 1.0
+  },
+  {
+    "scenario": "items-50",
+    "samples": 500,
+    "maxAllThreads": 2,
+    "avgAllThreads": 1.04
+  },
+  {
+    "scenario": "items-100",
+    "samples": 1000,
+    "maxAllThreads": 1,
+    "avgAllThreads": 1.0
+  },
+  {
+    "scenario": "items-200",
+    "samples": 2000,
+    "maxAllThreads": 1,
+    "avgAllThreads": 1.0
+  },
+  {
+    "scenario": "orders-50",
+    "samples": 50,
+    "maxAllThreads": 2,
+    "avgAllThreads": 1.02
+  },
+  {
+    "scenario": "orders-100",
+    "samples": 100,
+    "maxAllThreads": 2,
+    "avgAllThreads": 1.01
+  },
+  {
+    "scenario": "orders-200",
+    "samples": 200,
+    "maxAllThreads": 2,
+    "avgAllThreads": 1.01
+  },
+  {
+    "scenario": "pay-50",
+    "samples": 50,
+    "maxAllThreads": 1,
+    "avgAllThreads": 1.0
+  },
+  {
+    "scenario": "pay-100",
+    "samples": 100,
+    "maxAllThreads": 1,
+    "avgAllThreads": 1.0
+  },
+  {
+    "scenario": "pay-200",
+    "samples": 200,
+    "maxAllThreads": 2,
+    "avgAllThreads": 1.01
+  },
+  {
+    "scenario": "analytics-50",
+    "samples": 500,
+    "maxAllThreads": 2,
+    "avgAllThreads": 1.02
+  },
+  {
+    "scenario": "analytics-100",
+    "samples": 1000,
+    "maxAllThreads": 2,
+    "avgAllThreads": 1.0
+  },
+  {
+    "scenario": "analytics-200",
+    "samples": 2000,
+    "maxAllThreads": 2,
+    "avgAllThreads": 1.01
+  },
+  {
+    "scenario": "same-item-100",
+    "samples": 100,
+    "maxAllThreads": 100,
+    "avgAllThreads": 51.61
+  },
+  {
+    "scenario": "payment-idempotency-100",
+    "samples": 100,
+    "maxAllThreads": 100,
+    "avgAllThreads": 51.29
+  }
+]

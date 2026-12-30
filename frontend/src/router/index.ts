@@ -43,6 +43,18 @@ const router = createRouter({
           meta: { roles: ['USER', 'MERCHANT'] },
         },
         {
+          path: 'orders',
+          name: 'OrderList',
+          component: () => import('@/views/order/OrderList.vue'),
+          meta: { roles: ['USER', 'MERCHANT'] },
+        },
+        {
+          path: 'orders/:id',
+          name: 'OrderDetail',
+          component: () => import('@/views/order/OrderDetail.vue'),
+          meta: { roles: ['USER', 'MERCHANT'] },
+        },
+        {
           path: 'sellers/:sellerId',
           name: 'SellerReviews',
           component: () => import('@/views/review/SellerReviews.vue'),
@@ -87,6 +99,12 @@ const router = createRouter({
           path: 'admin/announcements',
           name: 'AdminAnnouncements',
           component: () => import('@/views/admin/AdminAnnouncements.vue'),
+          meta: { roles: ['ADMIN'] },
+        },
+        {
+          path: 'admin/analytics',
+          name: 'AdminAnalytics',
+          component: () => import('@/views/admin/AdminAnalytics.vue'),
           meta: { roles: ['ADMIN'] },
         },
         {

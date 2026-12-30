@@ -1,0 +1,67 @@
+{
+  "case": "C-02-ORDER-FLOW",
+  "status": "PASS",
+  "executedAt": "2026-12-30T11:19:27+08:00",
+  "baseUrl": "http://127.0.0.1:5174",
+  "backendUrl": "http://127.0.0.1:18080",
+  "mysql": {
+    "orderStatus": "COMPLETED",
+    "itemStatus": "SOLD"
+  },
+  "order": {
+    "id": "4",
+    "orderNo": "ORD20261230111919871B37947B18",
+    "itemId": 2
+  },
+  "analytics": {
+    "from": "2026-12-30",
+    "to": "2026-12-30",
+    "completedOrderCount": 1,
+    "completedTradeAmount": "89.00",
+    "membershipRevenue": "0.00",
+    "membershipOrderCount": 0,
+    "hotCategories": [
+      {
+        "categoryId": "2",
+        "categoryName": "数码电子",
+        "orderCount": 1,
+        "tradeAmount": "89.00"
+      }
+    ],
+    "carbonSavedKg": "2.50",
+    "carbonAssumption": "按已完成订单数 × 2.50 kg/单估算；系数为课程演示假设，非真实计量结论",
+    "metricsAvailable": true
+  },
+  "steps": [
+    {
+      "step": "确认种子商品 2 为 ON_SALE",
+      "detail": "二手机械键盘"
+    },
+    {
+      "step": "买家 student_demo 在商品详情点击立即下单",
+      "detail": "orderId=4, orderNo=ORD20261230111919871B37947B18"
+    },
+    {
+      "step": "商家 merchant_demo 在订单管理确认订单",
+      "detail": "PENDING_CONFIRM → CONFIRMED"
+    },
+    {
+      "step": "买家 student_demo 确认线下交易完成",
+      "detail": "CONFIRMED → COMPLETED"
+    },
+    {
+      "step": "管理员运营接口校验 C 域 PlatformMetricsProvider",
+      "detail": "completedOrderCount=1, hotCategories=1"
+    },
+    {
+      "step": "MySQL 核对订单/商品终态",
+      "detail": "{\"orderStatus\": \"COMPLETED\", \"itemStatus\": \"SOLD\"}"
+    }
+  ],
+  "screenshots": [
+    "screenshots/01-item-before-order.png",
+    "screenshots/02-order-created-pending.png",
+    "screenshots/03-merchant-confirmed.png",
+    "screenshots/04-buyer-completed.png"
+  ]
+}

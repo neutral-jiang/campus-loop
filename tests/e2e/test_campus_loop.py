@@ -81,6 +81,8 @@ class Browser:
         if not args.headed:
             options.add_argument("--headless=new")
         for flag in ("--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",
+                     "--no-first-run", "--no-default-browser-check", "--disable-sync",
+                     "--disable-features=msEdgeFirstRunExperience,msEdgeWelcomePage,msEdgeOnRamp",
                      "--window-size=1440,1000", f"--user-data-dir={self.profile_dir}"):
             options.add_argument(flag)
         options.set_capability("goog:loggingPrefs", {"browser": "ALL"})

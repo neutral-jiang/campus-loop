@@ -31,7 +31,7 @@
           <el-divider />
           <div class="actions">
             <el-button v-if="canContact" type="primary" @click="onContact">咨询卖家</el-button>
-            <el-button v-if="canBuy" type="success" @click="onBuy">立即下单</el-button>
+            <el-button v-if="canBuy" type="success" :loading="buying" @click="onBuy">立即下单</el-button>
           </div>
           <SellerReputationSummary :seller-id="item.sellerId" />
         </el-col>
@@ -47,7 +47,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import { fetchItemDetail } from '@/api/item'
+import { createOrder } from '@/api/order'
+import { useAuthStore } from '@/stores/auth'
 import StateBlock from '@/components/common/StateBlock.vue'
 import ReviewList from '@/components/review/ReviewList.vue'
 import SellerReputationSummary from '@/components/review/SellerReputationSummary.vue'
@@ -55,11 +58,13 @@ import { ITEM_STATUS_LABEL, type ItemVO } from '@/types/item'
 
 const route = useRoute()
 const router = useRouter()
+const auth = useAuthStore()
 
 const item = ref<ItemVO | null>(null)
 const state = ref<'loading' | '404' | '403' | 'error' | 'done'>('loading')
 const errorMsg = ref('')
 const activeIdx = ref(0)
+const buying = ref(false)
 
 const imageList = computed(() => item.value?.images.map((i) => i.url) ?? [])
 const currentImage = computed(() => imageList.value[activeIdx.value])
@@ -72,7 +77,7 @@ const sanitizedDescription = computed(() => {
     .replace(/\son\w+="[^"]*"/gi, '')
 })
 
-const canBuy = computed(() => item.value?.status === 'ON_SALE')
+const canBuy = computed(() => item.value?.status === 'ON_SALE' && auth.role === 'USER')
 const canContact = computed(() => item.value?.status === 'ON_SALE')
 
 async function load() {
@@ -97,9 +102,26 @@ function onContact() {
   // #8 站内信接入后跳转会话；占位提示
   router.push('/items')
 }
-function onBuy() {
-  // #9 下单链路接入后跳转下单；占位提示
-  router.push('/items')
+async function onBuy() {
+  if (!item.value || buying.value) return
+  if (!auth.isLoggedIn) {
+    router.push({ path: '/login', query: { redirect: route.fullPath } })
+    return
+  }
+  if (auth.role !== 'USER') {
+    ElMessage.warning('仅普通用户可以下单')
+    return
+  }
+  buying.value = true
+  try {
+    const order = await createOrder({ itemId: item.value.id })
+    ElMessage.success('下单成功，等待商家确认')
+    router.push(`/orders/${order.id}`)
+  } catch {
+    // 统一请求拦截器已展示后端错误（如非会员、商品已锁定等）。
+  } finally {
+    buying.value = false
+  }
 }
 
 onMounted(load)

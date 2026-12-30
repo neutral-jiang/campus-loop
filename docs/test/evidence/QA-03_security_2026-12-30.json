@@ -1,0 +1,184 @@
+{
+  "environment": {
+    "executedAt": "2026-12-30T08:58:01+08:00",
+    "baseUrl": "http://127.0.0.1:18080/api/v1",
+    "commit": "57b59f0",
+    "healthStatus": 200,
+    "healthBody": {
+      "code": 0,
+      "message": "OK",
+      "data": {
+        "status": "UP",
+        "application": "campus-loop-backend",
+        "time": "2026-12-30 08:58:00",
+        "database": "UP"
+      }
+    },
+    "mysqlVersion": "8.0.45",
+    "temporaryMysql": "local temp instance for QA-03 evidence"
+  },
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "SEC-PW-01",
+      "category": "密码存储",
+      "title": "数据库密码为 BCrypt 哈希，登录响应不返回明文/哈希",
+      "status": "PASS",
+      "expected": "4 个种子账号均为 BCrypt 前缀、长度 60、不等于明文；登录响应无密码/哈希字段",
+      "actual": "账号数=4；前缀/长度/明文=[('admin', '$2a$', '60', '0'), ('merchant_demo', '$2a$', '60', '0'), ('student_demo', '$2a$', '60', '0'), ('student_buyer', '$2a$', '60', '0')]；登录状态=200；响应含密码字段=False",
+      "evidence": {
+        "db_check": [
+          {
+            "username": "admin",
+            "role": "ADMIN",
+            "password_prefix": "$2a$",
+            "length": 60,
+            "is_seed_plaintext": 0
+          },
+          {
+            "username": "merchant_demo",
+            "role": "MERCHANT",
+            "password_prefix": "$2a$",
+            "length": 60,
+            "is_seed_plaintext": 0
+          },
+          {
+            "username": "student_demo",
+            "role": "USER",
+            "password_prefix": "$2a$",
+            "length": 60,
+            "is_seed_plaintext": 0
+          },
+          {
+            "username": "student_buyer",
+            "role": "USER",
+            "password_prefix": "$2a$",
+            "length": 60,
+            "is_seed_plaintext": 0
+          }
+        ],
+        "http": {
+          "method": "POST",
+          "path": "/auth/login",
+          "username": "admin",
+          "status": 200,
+          "tokenIssued": true,
+          "responseFields": [
+            "expiresIn",
+            "token",
+            "tokenType",
+            "user"
+          ]
+        }
+      }
+    },
+    {
+      "id": "SEC-AUTH-01",
+      "category": "越权/角色隔离",
+      "title": "管理员用户列表仅 ADMIN 可访问",
+      "status": "PASS",
+      "expected": "未登录=401；USER=403；MERCHANT=403；ADMIN=200",
+      "actual": "未登录=401；USER=403；MERCHANT=403；ADMIN=200",
+      "evidence": {
+        "method": "GET",
+        "path": "/admin/users?page=1&pageSize=10",
+        "matrix": {
+          "anonymous": 401,
+          "USER": 403,
+          "MERCHANT": 403,
+          "ADMIN": 200
+        }
+      }
+    },
+    {
+      "id": "SEC-AUTH-02",
+      "category": "越权/角色提升",
+      "title": "注册接口拒绝 ADMIN 角色",
+      "status": "PASS",
+      "expected": "POST /auth/register role=ADMIN 被参数校验拒绝，HTTP 400",
+      "actual": "HTTP 400；code=400",
+      "evidence": {
+        "method": "POST",
+        "path": "/auth/register",
+        "input": {
+          "username": "qaadmin_attempt",
+          "role": "ADMIN"
+        },
+        "status": 400,
+        "response": "参数错误：role 角色只能为 USER 或 MERCHANT"
+      }
+    },
+    {
+      "id": "SEC-IDOR-01",
+      "category": "越权/跨用户资源",
+      "title": "会员订单只能由订单所有者访问",
+      "status": "PASS",
+      "expected": "student_demo 创建并访问 200；student_buyer 访问 403；ADMIN 访问 403/404（角色隔离）",
+      "actual": "创建=200；本人=200；他人=403；ADMIN=403；orderId=3",
+      "evidence": {
+        "orderId": "3",
+        "createStatus": 200,
+        "ownerStatus": 200,
+        "otherUserStatus": 403,
+        "adminStatus": 403,
+        "otherUserMessage": "无权查看该会员订单"
+      }
+    },
+    {
+      "id": "SEC-INJ-01",
+      "category": "输入/注入防护",
+      "title": "登录用户名注入不会绕过认证",
+      "status": "PASS",
+      "expected": "注入字符串 + 错误密码返回 400/401，不签发 Token",
+      "actual": "HTTP 401；code=401",
+      "evidence": {
+        "method": "POST",
+        "path": "/auth/login",
+        "input": {
+          "username": "admin' OR '1'='1",
+          "password": "WrongPass1"
+        },
+        "status": 401,
+        "message": "用户名或密码错误"
+      }
+    },
+    {
+      "id": "SEC-INJ-02",
+      "category": "输入/注入防护",
+      "title": "商品关键词注入不会扩展为全量查询",
+      "status": "PASS",
+      "expected": "GET /items keyword=\"' OR 1=1 --\" 返回 200，且不含字面关键词时结果数为 0",
+      "actual": "HTTP 200；items=0",
+      "evidence": {
+        "method": "GET",
+        "path": "/items",
+        "query": {
+          "keyword": "' OR 1=1 --",
+          "page": "1",
+          "pageSize": "10"
+        },
+        "status": 200,
+        "itemCount": 0
+      }
+    },
+    {
+      "id": "SEC-INFO-01",
+      "category": "敏感信息/信息泄露",
+      "title": "错误密码与不存在账号返回一致，不泄露内部细节",
+      "status": "PASS",
+      "expected": "两者均 401 且 message 一致；响应不含异常/SQL/密码哈希标记",
+      "actual": "existing=401/用户名或密码错误；missing=401/用户名或密码错误；leak=False",
+      "evidence": {
+        "existingStatus": 401,
+        "missingStatus": 401,
+        "existingMessage": "用户名或密码错误",
+        "missingMessage": "用户名或密码错误",
+        "leakMarkersFound": []
+      }
+    }
+  ]
+}

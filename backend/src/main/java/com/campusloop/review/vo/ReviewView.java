@@ -25,7 +25,7 @@ public record ReviewView(
                 String.valueOf(review.getReviewerId()),
                 String.valueOf(review.getSellerId()),
                 review.getRating(),
-                review.getContent(),
+                review.getContent() == null ? "" : review.getContent(),
                 buyerNickname,
                 TimeUtils.format(review.getCreatedAt()));
     }

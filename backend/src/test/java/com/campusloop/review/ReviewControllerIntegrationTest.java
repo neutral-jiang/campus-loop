@@ -14,11 +14,14 @@ import com.campusloop.review.mapper.ReviewMapper;
 import com.campusloop.security.JwtTokenService;
 import com.campusloop.security.LoginUser;
 import com.campusloop.support.TestSecurityConfig;
+import com.campusloop.user.entity.SysUser;
+import com.campusloop.user.mapper.UserMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.SpyBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.MediaType;
@@ -31,6 +34,8 @@ import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doReturn;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -48,7 +53,7 @@ class ReviewControllerIntegrationTest {
     private MockMvc mockMvc;
     @Autowired
     private JwtTokenService jwtTokenService;
-    @Autowired
+    @SpyBean
     private ReviewMapper reviewMapper;
     @Autowired
     private TradeOrderMapper tradeOrderMapper;
@@ -56,6 +61,8 @@ class ReviewControllerIntegrationTest {
     private ItemMapper itemMapper;
     @Autowired
     private ItemImageMapper itemImageMapper;
+    @Autowired
+    private UserMapper userMapper;
 
     private String token(long userId) {
         return jwtTokenService.generate(new LoginUser(userId, "user-" + userId, "USER"));
@@ -92,6 +99,47 @@ class ReviewControllerIntegrationTest {
                         .param("page", "1").param("pageSize", "10"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.total").value(2));
+    }
+
+    @Test
+    void publicListIncludesBuyerNicknameFromUserDomain() throws Exception {
+        insertUser(101L, "buyer101", "同学甲");
+        insertUser(102L, "buyer102", "同学乙");
+
+        mockMvc.perform(get("/api/v1/items/303/reviews")
+                        .param("page", "1").param("pageSize", "10"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.items[?(@.reviewerId == '101')].buyerNickname")
+                        .value(org.hamcrest.Matchers.hasItem("同学甲")))
+                .andExpect(jsonPath("$.data.items[?(@.reviewerId == '102')].buyerNickname")
+                        .value(org.hamcrest.Matchers.hasItem("同学乙")));
+    }
+
+    @Test
+    void publicListSupportsEmptyResultAndPaginationBoundaries() throws Exception {
+        mockMvc.perform(get("/api/v1/items/404/reviews"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(0))
+                .andExpect(jsonPath("$.data.items.length()").value(0));
+
+        mockMvc.perform(get("/api/v1/items/303/reviews")
+                        .param("page", "1").param("pageSize", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(2))
+                .andExpect(jsonPath("$.data.items.length()").value(1));
+        mockMvc.perform(get("/api/v1/items/303/reviews")
+                        .param("page", "2").param("pageSize", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(2))
+                .andExpect(jsonPath("$.data.items.length()").value(1));
+        mockMvc.perform(get("/api/v1/items/303/reviews")
+                        .param("page", "99").param("pageSize", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(2))
+                .andExpect(jsonPath("$.data.items.length()").value(0));
+        mockMvc.perform(get("/api/v1/items/303/reviews")
+                        .param("page", "1").param("pageSize", "101"))
+                .andExpect(status().isBadRequest());
     }
 
     @Test
@@ -158,6 +206,50 @@ class ReviewControllerIntegrationTest {
                         .content("{\"orderId\":3002,\"rating\":5}"))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value(409));
+    }
+
+    @Test
+    void submitRejectsMissingOrderWith404() throws Exception {
+        mockMvc.perform(post("/api/v1/reviews")
+                        .header("Authorization", "Bearer " + token(101L))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"orderId\":99999,\"rating\":5}"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value(404));
+    }
+
+    @Test
+    void realUniqueViolationBypassingPrecheckReturns409() throws Exception {
+        insertOrder(1001L, 101L, 202L, 303L, OrderStatus.COMPLETED);
+        // 强制绕过应用层预查询，真实撞上 H2 的 uk_review_order 唯一约束。
+        doReturn(0L).when(reviewMapper).selectCount(any());
+
+        mockMvc.perform(post("/api/v1/reviews")
+                        .header("Authorization", "Bearer " + token(101L))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"orderId\":1001,\"rating\":4,\"content\":\"并发重复\"}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value(409))
+                .andExpect(jsonPath("$.message").value("该订单已评价，不可重复提交"));
+    }
+
+    @Test
+    void reviewContentIsStoredAndReturnedAsPlainText() throws Exception {
+        insertOrder(3010L, 101L, 202L, 303L, OrderStatus.COMPLETED);
+        String plainText = "<script>alert(1)</script> 纯文本评价 <b>标签</b>";
+
+        mockMvc.perform(post("/api/v1/reviews")
+                        .header("Authorization", "Bearer " + token(101L))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"orderId\":3010,\"rating\":5,\"content\":\"" + plainText + "\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.content").value(plainText));
+
+        mockMvc.perform(get("/api/v1/items/303/reviews")
+                        .param("page", "1").param("pageSize", "10"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.items[?(@.orderId == '3010')].content")
+                        .value(org.hamcrest.Matchers.hasItem(plainText)));
     }
 
     @Test
@@ -285,6 +377,21 @@ class ReviewControllerIntegrationTest {
         image.setSortOrder(0);
         image.setCreatedAt(now);
         itemImageMapper.insert(image);
+    }
+
+    private void insertUser(long id, String username, String nickname) {
+        LocalDateTime now = LocalDateTime.now();
+        SysUser user = new SysUser();
+        user.setId(id);
+        user.setUsername(username);
+        user.setPasswordHash("$2a$10$abcdefghijklmnopqrstuvABCDEFGHIJKLMNOPQRSTUVWXYZ01234");
+        user.setNickname(nickname);
+        user.setRole("USER");
+        user.setStatus("ACTIVE");
+        user.setReputationScore(100);
+        user.setCreatedAt(now);
+        user.setUpdatedAt(now);
+        userMapper.insert(user);
     }
 
     private void insertReview(long orderId, long itemId, long reviewerId, long sellerId, int rating, String content) {

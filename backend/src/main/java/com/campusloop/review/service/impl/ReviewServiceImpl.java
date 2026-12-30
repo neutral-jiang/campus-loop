@@ -8,7 +8,6 @@ import com.campusloop.common.exception.BusinessException;
 import com.campusloop.common.util.TimeUtils;
 import com.campusloop.item.api.ItemBrief;
 import com.campusloop.item.api.ItemQueryService;
-import com.campusloop.item.util.HtmlSanitizer;
 import com.campusloop.order.api.OrderQueryService;
 import com.campusloop.order.api.ReviewableOrder;
 import com.campusloop.review.dto.ReviewSubmitRequest;
@@ -19,14 +18,17 @@ import com.campusloop.review.vo.ReputationView;
 import com.campusloop.review.vo.ReviewView;
 import com.campusloop.review.vo.ReviewableOrderView;
 import com.campusloop.user.service.UserQueryService;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 @Service
@@ -90,10 +92,32 @@ public class ReviewServiceImpl implements ReviewService {
         try {
             reviewMapper.insert(review);
         } catch (DuplicateKeyException e) {
-            // uk_review_order 唯一约束兜底并发重复提交，统一映射为 409。
+            // 一等约束异常由驱动翻译为 DuplicateKeyException，映射为 409。
             throw BusinessException.conflict("该订单已评价，不可重复提交");
+        } catch (DataIntegrityViolationException e) {
+            // 个别驱动/代理只给出 DataIntegrityViolationException，按 SQLState/约束名识别唯一冲突。
+            if (isReviewOrderUniqueViolation(e)) {
+                throw BusinessException.conflict("该订单已评价，不可重复提交");
+            }
+            throw e;
         }
         return ReviewView.from(review, nickname(buyerId));
+    }
+
+    private boolean isReviewOrderUniqueViolation(Throwable error) {
+        Throwable current = error;
+        while (current != null) {
+            if (current instanceof SQLException sql) {
+                String state = sql.getSQLState();
+                String message = sql.getMessage() == null ? "" : sql.getMessage().toLowerCase(Locale.ROOT);
+                if ("23505".equals(state)
+                        || "23000".equals(state) && message.contains("uk_review_order")) {
+                    return true;
+                }
+            }
+            current = current.getCause();
+        }
+        return false;
     }
 
     @Override
@@ -177,7 +201,7 @@ public class ReviewServiceImpl implements ReviewService {
         if (content == null) {
             return "";
         }
-        String cleaned = HtmlSanitizer.sanitize(content).trim();
-        return cleaned;
+        // 评价文字是纯文本：原样保存并按文本展示，不把用户输入当 HTML 解析或消毒。
+        return content.trim();
     }
 }

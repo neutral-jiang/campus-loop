@@ -17,9 +17,11 @@ import com.campusloop.review.vo.ReviewableOrderView;
 import com.campusloop.user.service.UserQueryService;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -114,6 +116,59 @@ class ReviewServiceTest {
                 () -> service.submitReview(101L, new ReviewSubmitRequest(10L, 5, "好")));
 
         assertEquals(409, e.getCode());
+    }
+
+    @Test
+    void mapsWrappedUniqueConstraintViolationTo409BySqlState() {
+        when(orderQueryService.getReviewableOrder(10L, 101L)).thenReturn(completedOrder());
+        when(reviewMapper.selectCount(any())).thenReturn(0L);
+        when(reviewMapper.insert(any(Review.class))).thenThrow(new DataIntegrityViolationException(
+                "insert failed", new SQLException("Unique index or primary key violation: UK_REVIEW_ORDER", "23505")));
+
+        BusinessException e = assertThrows(BusinessException.class,
+                () -> service.submitReview(101L, new ReviewSubmitRequest(10L, 5, "好")));
+
+        assertEquals(409, e.getCode());
+    }
+
+    @Test
+    void doesNotHideOtherDataIntegrityFailures() {
+        when(orderQueryService.getReviewableOrder(10L, 101L)).thenReturn(completedOrder());
+        when(reviewMapper.selectCount(any())).thenReturn(0L);
+        when(reviewMapper.insert(any(Review.class))).thenThrow(
+                new DataIntegrityViolationException("not null violation",
+                        new SQLException("Column 'rating' cannot be null", "23502")));
+
+        assertThrows(DataIntegrityViolationException.class,
+                () -> service.submitReview(101L, new ReviewSubmitRequest(10L, 5, "好")));
+    }
+
+    @Test
+    void storesReviewAsPlainTextWithoutInterpretingHtml() {
+        when(orderQueryService.getReviewableOrder(10L, 101L)).thenReturn(completedOrder());
+        when(reviewMapper.selectCount(any())).thenReturn(0L);
+        String plainText = "<script>alert(1)</script> 正文 <b>加粗</b>";
+
+        ReviewView view = service.submitReview(101L, new ReviewSubmitRequest(10L, 5, plainText));
+
+        assertEquals(plainText, view.content());
+        ArgumentCaptor<Review> captor = ArgumentCaptor.forClass(Review.class);
+        verify(reviewMapper).insert(captor.capture());
+        assertEquals(plainText, captor.getValue().getContent());
+    }
+
+    @Test
+    void normalizesNullContentToEmptyString() {
+        when(orderQueryService.getReviewableOrder(10L, 101L)).thenReturn(completedOrder());
+        when(reviewMapper.selectCount(any())).thenReturn(0L);
+
+        ReviewView view = service.submitReview(101L, new ReviewSubmitRequest(10L, 5, null));
+        Review legacyNull = review(202L, 4);
+        legacyNull.setContent(null);
+        ReviewView fromLegacyNull = ReviewView.from(legacyNull, null);
+
+        assertEquals("", view.content());
+        assertEquals("", fromLegacyNull.content());
     }
 
     @Test

@@ -12,7 +12,7 @@ export interface ReviewVO {
   sellerId: string
   /** 1-5 星 */
   rating: number
-  content: string | null
+  content: string
   /** 公开视图由 A 域 UserQueryService 补全；缺少账号时为 null */
   buyerNickname: string | null
   createdAt: string

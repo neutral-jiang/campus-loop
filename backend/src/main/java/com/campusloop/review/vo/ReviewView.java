@@ -14,9 +14,10 @@ public record ReviewView(
         String sellerId,
         Integer rating,
         String content,
+        String buyerNickname,
         String createdAt) {
 
-    public static ReviewView from(Review review) {
+    public static ReviewView from(Review review, String buyerNickname) {
         return new ReviewView(
                 String.valueOf(review.getId()),
                 String.valueOf(review.getOrderId()),
@@ -25,6 +26,7 @@ public record ReviewView(
                 String.valueOf(review.getSellerId()),
                 review.getRating(),
                 review.getContent(),
+                buyerNickname,
                 TimeUtils.format(review.getCreatedAt()));
     }
 }

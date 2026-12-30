@@ -8,8 +8,11 @@ import com.campusloop.order.mapper.TradeOrderMapper;
 import com.campusloop.order.service.impl.OrderQueryServiceImpl;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -73,6 +76,25 @@ class OrderQueryServiceImplTest {
         BusinessException noOrder = assertThrows(BusinessException.class,
                 () -> service.getReviewableOrder(null, 101L));
         assertEquals(400, noOrder.getCode());
+    }
+
+    @Test
+    void listsCompletedOrdersForReviewEntry() {
+        when(mapper.selectList(any())).thenReturn(List.of(completedOrder()));
+
+        List<ReviewableOrder> result = service.listCompletedOrders(101L);
+
+        assertEquals(1, result.size());
+        assertEquals(1L, result.getFirst().orderId());
+        assertEquals(303L, result.getFirst().itemId());
+    }
+
+    @Test
+    void rejectsAnonymousCompletedOrderListing() {
+        BusinessException error = assertThrows(BusinessException.class,
+                () -> service.listCompletedOrders(null));
+
+        assertEquals(401, error.getCode());
     }
 
     private TradeOrder completedOrder() {

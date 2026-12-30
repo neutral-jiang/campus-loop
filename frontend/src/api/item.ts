@@ -33,6 +33,11 @@ export function fetchMyItems(params: { page: number; pageSize: number; status?: 
   return http.get<PageResult<ItemVO>>('/items/mine', { params })
 }
 
+/** 商家：查看本人商品详情（编辑回填，含下架/锁定/售出状态） */
+export function fetchMyItem(id: string) {
+  return http.get<ItemVO>(`/items/mine/${id}`)
+}
+
 /** 商家：发布商品 */
 export function createItem(payload: ItemUpsertPayload) {
   return http.post<ItemVO>('/items', payload)

@@ -7,7 +7,8 @@
 import http from './http'
 import type {
   PageResult,
-  RatingSummary,
+  ReputationVO,
+  ReviewableOrderVO,
   ReviewSubmitPayload,
   ReviewVO,
 } from '@/types/review'
@@ -17,17 +18,22 @@ export function submitReview(payload: ReviewSubmitPayload) {
   return http.post<ReviewVO>('/reviews', payload)
 }
 
+/** 买家：本人已完成订单及评价状态，供评价入口展示 */
+export function fetchReviewableOrders() {
+  return http.get<ReviewableOrderVO[]>('/reviews/reviewable-orders')
+}
+
 /** 公开：按商品分页列出评价（最新在前） */
 export function fetchItemReviews(itemId: string, params: { page: number; pageSize: number }) {
-  return http.get<PageResult<ReviewVO>>(`/reviews/items/${itemId}`, { params })
+  return http.get<PageResult<ReviewVO>>(`/items/${itemId}/reviews`, { params })
 }
 
 /** 公开：按商家分页列出评价（最新在前） */
 export function fetchSellerReviews(sellerId: string, params: { page: number; pageSize: number }) {
-  return http.get<PageResult<ReviewVO>>(`/reviews/sellers/${sellerId}`, { params })
+  return http.get<PageResult<ReviewVO>>(`/merchants/${sellerId}/reviews`, { params })
 }
 
 /** 公开：商家信誉汇总（平均分 1 位小数 + 评价数；无评价平均分 null） */
-export function fetchSellerSummary(sellerId: string) {
-  return http.get<RatingSummary>(`/reviews/sellers/${sellerId}/summary`)
+export function fetchSellerReputation(sellerId: string) {
+  return http.get<ReputationVO>(`/merchants/${sellerId}/reputation`)
 }

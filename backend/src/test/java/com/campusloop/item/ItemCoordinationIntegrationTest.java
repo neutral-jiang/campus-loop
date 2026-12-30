@@ -12,6 +12,7 @@ import com.campusloop.item.enums.ItemStatus;
 import com.campusloop.item.mapper.ItemCategoryMapper;
 import com.campusloop.item.mapper.ItemImageMapper;
 import com.campusloop.item.mapper.ItemMapper;
+import com.campusloop.item.service.ItemService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,6 +44,8 @@ class ItemCoordinationIntegrationTest {
     private ItemImageMapper imageMapper;
     @Autowired
     private ItemCategoryMapper categoryMapper;
+    @Autowired
+    private ItemService itemService;
 
     @BeforeEach
     void seed() {
@@ -137,13 +140,23 @@ class ItemCoordinationIntegrationTest {
         assertThat(itemMapper.selectById(910L).getStatus()).isEqualTo(ItemStatus.ON_SALE.name());
     }
 
+    @Test
+    void publicDetailIncrementsViewCountInTransactionWithoutChangingStatus() {
+        var first = itemService.getPublicDetail(910L);
+        var second = itemService.getPublicDetail(910L);
+
+        assertThat(first.viewCount()).isEqualTo(1);
+        assertThat(second.viewCount()).isEqualTo(2);
+        assertThat(itemMapper.selectById(910L).getViewCount()).isEqualTo(2);
+        assertThat(itemMapper.selectById(910L).getStatus()).isEqualTo(ItemStatus.ON_SALE.name());
+    }
+
     private ItemImage image(Long itemId, String url, int sortOrder, LocalDateTime now) {
         ItemImage image = new ItemImage();
         image.setItemId(itemId);
         image.setImageUrl(url);
         image.setSortOrder(sortOrder);
         image.setCreatedAt(now);
-        image.setUpdatedAt(now);
         return image;
     }
 }

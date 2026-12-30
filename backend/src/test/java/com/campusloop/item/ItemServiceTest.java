@@ -107,7 +107,7 @@ class ItemServiceTest {
         item.setStatus(ItemStatus.ON_SALE.name());
         when(itemMapper.selectById(5L)).thenReturn(item);
 
-        assertThatThrownBy(() -> itemService.updateItem(2L, 5L, validRequest()))
+        assertThatThrownBy(() -> itemService.updateItem(2L, "MERCHANT", 5L, validRequest()))
                 .isInstanceOf(BusinessException.class)
                 .satisfies(ex -> assertThat(((BusinessException) ex).getCode()).isEqualTo(403));
     }
@@ -121,7 +121,7 @@ class ItemServiceTest {
             item.setStatus(status);
             when(itemMapper.selectById(6L)).thenReturn(item);
 
-            assertThatThrownBy(() -> itemService.updateItem(2L, 6L, validRequest()))
+            assertThatThrownBy(() -> itemService.updateItem(2L, "MERCHANT", 6L, validRequest()))
                     .isInstanceOf(BusinessException.class)
                     .satisfies(ex -> assertThat(((BusinessException) ex).getCode()).isEqualTo(409));
         }
@@ -135,7 +135,7 @@ class ItemServiceTest {
         item.setStatus(ItemStatus.SOLD.name());
         when(itemMapper.selectById(7L)).thenReturn(item);
 
-        assertThatThrownBy(() -> itemService.changeShelf(2L, 7L, "OFF_SHELF"))
+        assertThatThrownBy(() -> itemService.changeShelf(2L, "MERCHANT", 7L, "OFF_SHELF"))
                 .isInstanceOf(BusinessException.class)
                 .satisfies(ex -> assertThat(((BusinessException) ex).getCode()).isEqualTo(409));
     }
@@ -278,6 +278,62 @@ class ItemServiceTest {
         ((ItemServiceImpl) itemService).markSoldFromOrder(18L);
 
         verify(itemMapper, org.mockito.Mockito.times(2)).update(any(), any());
+    }
+
+    @Test
+    void updateRequiresActiveMembershipAndDoesNotWriteWhenForbidden() {
+        when(itemMapper.selectById(19L)).thenReturn(item(19L, 2L, ItemStatus.ON_SALE, "10.00"));
+        when(membershipQueryService.isActive(2L)).thenReturn(false);
+
+        assertThatThrownBy(() -> itemService.updateItem(2L, "MERCHANT", 19L, validRequest()))
+                .isInstanceOf(BusinessException.class)
+                .satisfies(ex -> assertThat(((BusinessException) ex).getCode()).isEqualTo(403));
+        verify(itemMapper, never()).update(any(), any());
+        verify(itemMapper, never()).updateById(any(Item.class));
+    }
+
+    @Test
+    void updateUsesConditionalWriteAndKeepsStatusOwnedByOrderFlow() {
+        when(itemMapper.selectById(20L)).thenReturn(item(20L, 2L, ItemStatus.ON_SALE, "10.00"));
+        when(membershipQueryService.isActive(2L)).thenReturn(true);
+        when(itemMapper.update(any(), any())).thenReturn(1);
+
+        var view = itemService.updateItem(2L, "MERCHANT", 20L, validRequest());
+
+        assertThat(view.title()).isEqualTo("高等数学教材");
+        assertThat(view.status()).isEqualTo("ON_SALE");
+        verify(itemMapper).update(any(), any());
+        verify(itemMapper, never()).updateById(any(Item.class));
+    }
+
+    @Test
+    void relistRequiresActiveMembershipButOffShelfDoesNot() {
+        when(itemMapper.selectById(21L)).thenReturn(item(21L, 2L, ItemStatus.OFF_SHELF, "10.00"));
+        when(membershipQueryService.isActive(2L)).thenReturn(false);
+        assertThatThrownBy(() -> itemService.changeShelf(2L, "MERCHANT", 21L, "ON_SALE"))
+                .isInstanceOf(BusinessException.class)
+                .satisfies(ex -> assertThat(((BusinessException) ex).getCode()).isEqualTo(403));
+
+        when(itemMapper.selectById(22L)).thenReturn(item(22L, 2L, ItemStatus.ON_SALE, "10.00"));
+        when(itemMapper.update(any(), any())).thenReturn(1);
+        var view = itemService.changeShelf(2L, "MERCHANT", 22L, "OFF_SHELF");
+        assertThat(view.status()).isEqualTo("OFF_SHELF");
+    }
+
+    @Test
+    void createRejectsForeignOrDuplicateImageUrls() {
+        when(membershipQueryService.isActive(2L)).thenReturn(true);
+        ItemUpsertRequest external = new ItemUpsertRequest(1L, "标题", null, "描述", "25.00", "GOOD",
+                List.of("https://evil.example/a.jpg"));
+        assertThatThrownBy(() -> itemService.createItem(2L, "MERCHANT", external))
+                .isInstanceOf(BusinessException.class)
+                .satisfies(ex -> assertThat(((BusinessException) ex).getCode()).isEqualTo(400));
+
+        ItemUpsertRequest duplicate = new ItemUpsertRequest(1L, "标题", null, "描述", "25.00", "GOOD",
+                List.of("/uploads/a.jpg", "/uploads/a.jpg"));
+        assertThatThrownBy(() -> itemService.createItem(2L, "MERCHANT", duplicate))
+                .isInstanceOf(BusinessException.class)
+                .satisfies(ex -> assertThat(((BusinessException) ex).getCode()).isEqualTo(400));
     }
 
     private Item item(Long id, Long sellerId, ItemStatus status, String price) {

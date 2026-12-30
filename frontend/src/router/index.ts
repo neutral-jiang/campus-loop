@@ -43,6 +43,24 @@ const router = createRouter({
           meta: { roles: ['USER', 'MERCHANT'] },
         },
         {
+          path: 'sellers/:sellerId',
+          name: 'SellerReviews',
+          component: () => import('@/views/review/SellerReviews.vue'),
+          meta: { public: true },
+        },
+        {
+          path: 'my/reviews',
+          name: 'MyReviews',
+          component: () => import('@/views/review/MyReviews.vue'),
+          meta: { roles: ['USER'] },
+        },
+        {
+          path: 'orders/:orderId/review',
+          name: 'ReviewSubmit',
+          component: () => import('@/views/review/ReviewSubmit.vue'),
+          meta: { roles: ['USER'] },
+        },
+        {
           path: 'announcements',
           name: 'AnnouncementList',
           component: () => import('@/views/announcement/AnnouncementList.vue'),

@@ -6,6 +6,8 @@ import com.campusloop.common.api.PageQuery;
 import com.campusloop.common.api.PageResult;
 import com.campusloop.common.exception.BusinessException;
 import com.campusloop.common.util.TimeUtils;
+import com.campusloop.item.api.ItemBrief;
+import com.campusloop.item.api.ItemQueryService;
 import com.campusloop.item.util.HtmlSanitizer;
 import com.campusloop.order.api.OrderQueryService;
 import com.campusloop.order.api.ReviewableOrder;
@@ -13,14 +15,19 @@ import com.campusloop.review.dto.ReviewSubmitRequest;
 import com.campusloop.review.entity.Review;
 import com.campusloop.review.mapper.ReviewMapper;
 import com.campusloop.review.service.ReviewService;
-import com.campusloop.review.vo.RatingSummary;
+import com.campusloop.review.vo.ReputationView;
 import com.campusloop.review.vo.ReviewView;
+import com.campusloop.review.vo.ReviewableOrderView;
+import com.campusloop.user.service.UserQueryService;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @Transactional(readOnly = true)
@@ -30,10 +37,17 @@ public class ReviewServiceImpl implements ReviewService {
 
     private final ReviewMapper reviewMapper;
     private final OrderQueryService orderQueryService;
+    private final UserQueryService userQueryService;
+    private final ItemQueryService itemQueryService;
 
-    public ReviewServiceImpl(ReviewMapper reviewMapper, OrderQueryService orderQueryService) {
+    public ReviewServiceImpl(ReviewMapper reviewMapper,
+                             OrderQueryService orderQueryService,
+                             UserQueryService userQueryService,
+                             ItemQueryService itemQueryService) {
         this.reviewMapper = reviewMapper;
         this.orderQueryService = orderQueryService;
+        this.userQueryService = userQueryService;
+        this.itemQueryService = itemQueryService;
     }
 
     @Override
@@ -75,15 +89,38 @@ public class ReviewServiceImpl implements ReviewService {
         review.setUpdatedAt(now);
         try {
             reviewMapper.insert(review);
-        } catch (RuntimeException e) {
-            // 唯一约束冲突（并发重复提交）映射为 409。
-            String msg = e.getMessage();
-            if (msg != null && (msg.contains("uk_review_order") || msg.contains("Duplicate"))) {
-                throw BusinessException.conflict("该订单已评价，不可重复提交");
-            }
-            throw e;
+        } catch (DuplicateKeyException e) {
+            // uk_review_order 唯一约束兜底并发重复提交，统一映射为 409。
+            throw BusinessException.conflict("该订单已评价，不可重复提交");
         }
-        return ReviewView.from(review);
+        return ReviewView.from(review, nickname(buyerId));
+    }
+
+    @Override
+    public List<ReviewableOrderView> listReviewableOrders(Long buyerId) {
+        if (buyerId == null) {
+            throw BusinessException.unauthorized("请先登录");
+        }
+        List<ReviewableOrder> orders = orderQueryService.listCompletedOrders(buyerId);
+        if (orders.isEmpty()) {
+            return List.of();
+        }
+        List<Review> existingReviews = reviewMapper.selectList(
+                new LambdaQueryWrapper<Review>()
+                        .in(Review::getOrderId, orders.stream().map(ReviewableOrder::orderId).toList()));
+        Map<Long, Review> reviewedByOrder = new HashMap<>();
+        for (Review review : existingReviews) {
+            reviewedByOrder.put(review.getOrderId(), review);
+        }
+        return orders.stream()
+                .map(order -> {
+                    ItemBrief item = itemQueryService.getBrief(order.itemId());
+                    String sellerNickname = nickname(order.sellerId());
+                    Review review = reviewedByOrder.get(order.orderId());
+                    return ReviewableOrderView.of(order, item, sellerNickname,
+                            review != null, review == null ? null : review.getId());
+                })
+                .toList();
     }
 
     @Override
@@ -113,23 +150,27 @@ public class ReviewServiceImpl implements ReviewService {
     }
 
     @Override
-    public RatingSummary summaryBySeller(Long sellerId) {
+    public ReputationView summaryBySeller(Long sellerId) {
         if (sellerId == null) {
             throw BusinessException.badRequest("商家 ID 不能为空");
         }
         List<Review> reviews = reviewMapper.selectList(
                 new LambdaQueryWrapper<Review>().eq(Review::getSellerId, sellerId));
-        if (reviews.isEmpty()) {
-            return RatingSummary.of(0, BigDecimal.ZERO);
-        }
         BigDecimal sum = reviews.stream()
                 .map(r -> BigDecimal.valueOf(r.getRating()))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
-        return RatingSummary.of(reviews.size(), sum);
+        return ReputationView.of(sellerId, reviews.size(), sum);
     }
 
     private List<ReviewView> toViews(List<Review> records) {
-        return records.stream().map(ReviewView::from).toList();
+        return records.stream()
+                .map(review -> ReviewView.from(review, nickname(review.getReviewerId())))
+                .toList();
+    }
+
+    private String nickname(Long userId) {
+        UserQueryService.UserBrief brief = userQueryService.getBrief(userId);
+        return brief == null ? null : brief.nickname();
     }
 
     private String normalizeContent(String content) {

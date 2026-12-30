@@ -13,9 +13,11 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -35,7 +37,6 @@ class ItemControllerIntegrationTest {
     private MockMvc mockMvc;
     @Autowired
     private JwtTokenService jwtTokenService;
-
     // 会员资格由 A 域维护，集成测试聚焦商品参数校验；此处放行，会员拦截由单测覆盖。
     // 注意：mock 子接口 MembershipService 而非父接口 MembershipQueryService，
     // 否则按类型会移除同时实现两接口的 MembershipServiceImpl，导致上下文悬空。
@@ -111,5 +112,18 @@ class ItemControllerIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(body))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void uploadRequiresActiveMembership() throws Exception {
+        org.mockito.Mockito.when(membershipService.isActive(org.mockito.ArgumentMatchers.anyLong()))
+                .thenReturn(false);
+        MockMultipartFile file = new MockMultipartFile("file", "cover.png", "image/png",
+                new byte[]{(byte) 0x89, 0x50, 0x4E, 0x47});
+        mockMvc.perform(multipart("/api/v1/items/images")
+                        .file(file)
+                        .header("Authorization", "Bearer " + token(204L, "MERCHANT")))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value(403));
     }
 }

@@ -34,4 +34,6 @@
 - `steady-resources.csv`：同一批稳态运行的进程级采样（时间戳、系统 CPU%、Java 进程 CPU 秒、WorkingSet MB、JVM 线程数），约 4 秒采样间隔；不是 Tomcat/Hikari 内部指标。
 - `cold-start/accept-{100,300}/run-{1,2,3}/`：每次全新 JVM 启动后的 200 线程/rampUp=1 登录 JTL，以及 `backend.out.txt`、`backend.err.txt`、`jmeter.out.txt`、本地 `jmeter.log`（不提交）。同一 jar 仅命令行覆盖 `server.tomcat.accept-count`，其余 `max-connections=8192`、`threads.max=200` 固定。
 - 结果：后续 4 个 60 秒稳态场景均达到 NFR-04 数值门槛（登录 50/100 TPS 约 370/377，商品 50/100 TPS 约 2111/2165）；`accept-count=100` 冷启动 3 次中 2 次连接拒绝，`accept-count=300` 3 次均无连接拒绝，但冷启动延迟仍可达 5.12s。边界与结论见 `docs/test/performance.md` §9。
+- 证据来源：上述 6 次冷启动 A/B 由早期本地辅助脚本 `local-backend\cold-start-matrix.ps1`（未入库）执行；各次 `jmeter.out.txt`（UTF-16LE）记录了该路径，本目录没有 `cold-start-manifest.json`。仓库内 `run-cold-start-matrix.ps1` 是固化复现脚本，2026-12-30 仅冒烟 1 次（临时输出已删）；重跑会生成 manifest，但现有证据不能视为由仓库脚本直接产出。
+- 口径：报告与 `summary.json` 记录的基线为 `e392742`；PR 当前 base `1765a0f` 仅多 #55 的 QA-01 测试/文档改动，不含生产代码，运行代码等价。
 - 该目录不包含数据库 TSV；Issue #53 的后续稳态只读登录/商品查询，200 冷启动 A/B 只观察登录；主轮定向场景的数据库前后核对仍以 `qa-02-20261230/` 为准。

@@ -4,7 +4,7 @@
 **任务：** Issue #13 / QA-02（指导书第 8 题）；后续 Issue #53（200 并发根因验证与持续稳态测试）
 **责任人：** 高泽
 **执行日期：** 2026-12-30（Asia/Shanghai）
-**测试基线：** QA-02 主轮 `feat/qa-02-performance-final`（基于 main `0b62f0ac7c37079340d9eef5a182862049c0cf97`）；#53 后续 `feat/qa-02-followup-53`（基于 main `e392742`）
+**测试基线：** QA-02 主轮 `feat/qa-02-performance-final`（基于 main `0b62f0ac7c37079340d9eef5a182862049c0cf97`）；#53 后续 `feat/qa-02-followup-53`（基于 main `e392742`；PR 提交时 base 已到 `1765a0f`，两者之间仅有 #55 的 QA-01 测试/文档改动，无生产代码差异，运行代码等价）
 
 > **QA-02 主轮结论摘要：** 本次在真实 Spring Boot 3.3.5 + MySQL 8.0.28 上重跑 15 个基线场景和 2 个定向场景。`allThreads` 证明 50/100 并发基线真实达到目标并发；**50/100 共 10 个场景在本轮单次并发窗口口径下，平均响应、P90、TPS、错误率均达到 NFR-04 数值门槛**（登录/下单/支付为单次突发窗口 TPS，未做长时间稳态压测，见 §3.1）。**200 并发 5 个场景中仅运营统计稳定，登录/商品查询/下单/支付 4 个场景出现连接层失败（4.65%–46%）**，如实记录为未全部通过；两个 100 并发定向测试均通过：同一商品仅 1 单有效且其余 409，同一会员单支付仅生效一次、只延期 30 天。详细原始 JTL、逐场景时间和汇总见 `tests/performance/results/qa-02-20261230/`。
 >
@@ -153,13 +153,13 @@
 1. 主轮 17 个场景均真实执行并保存原始证据；50/100 并发共 10 个基线场景在单次突发窗口口径下达到 NFR-04 的平均响应、P90、TPS、错误率数值门槛，且 `allThreads` 证明达到 50/100 并发；主轮未做长时间稳态（见 §3.1），#53 后续已对登录/商品查询补充 60 秒稳态并通过（§9.4）。两个定向场景在真实 MySQL 上通过（1 单有效/99×409；支付 200:100 且只延期一次）。
 2. 主轮 200 并发 4/5 场景出现连接拒绝或由其导致的 401，**200 并发稳定性未全部通过**，主轮根因尚未确认（疑似连接接受队列/资源限制）；#53 后续 A/B 支持默认 `accept-count=100` 接受队列不足为主要瓶颈（§9.3），但不把 50/100 的稳态结论外推为 200 全部接口通过。
 3. 本轮对 JMX 的修改只修正测试触发方式和新增稳态计划，未做应用性能优化；#53 的参数对照也未修改生产配置，后续如需应用优化前后对比，应单独改动并用同口径重测。
-4. Issue #13 已关闭，后续由 Issue #53 跟踪；本报告 §9 的后续更新尚待非作者评审，评审与后续是否扩大 200 并发/全接口稳态覆盖由责任人在 Issue #53 中确认。
+4. Issue #13 已关闭，后续由 Issue #53 跟踪；本报告 §9 的非作者评审已由 neutral-jiang 于 2026-12-31 通过（APPROVED），高泽本人复核尚未完成，Issue #53 仍保持 open；是否扩大 200 并发/全接口稳态覆盖由责任人在 Issue #53 中确认。
 
 ## 9. Issue #53 后续：200 并发根因验证与持续稳态（2026-12-30 晚）
 
 ### 9.1 背景与目标
 
-Issue #13 主轮中，50/100 并发只验证了单次突发窗口，200 并发有 4/5 场景出现连接拒绝且根因未确认；Issue #53 作为 P1 后续，要求复现 200 并发连接拒绝并保存证据、评估 Tomcat/系统参数影响、增加持续稳态压测验证 TPS≥30，并如实记录边界。本轮不改产品代码、DDL、连接池或生产配置，只在测试分支增加稳态计划与复现脚本，并通过后端命令行参数做 A/B 实验。基线 main `e392742`（包含 PR #52 合并后的版本）。
+Issue #13 主轮中，50/100 并发只验证了单次突发窗口，200 并发有 4/5 场景出现连接拒绝且根因未确认；Issue #53 作为 P1 后续，要求复现 200 并发连接拒绝并保存证据、评估 Tomcat/系统参数影响、增加持续稳态压测验证 TPS≥30，并如实记录边界。本轮不改产品代码、DDL、连接池或生产配置，只在测试分支增加稳态计划与复现脚本，并通过后端命令行参数做 A/B 实验。基线 main `e392742`（包含 PR #52 合并后的版本）；PR 提交时 base 已更新到 `1765a0f`，e392742→1765a0f 之间只有 #55 的 QA-01 测试/文档改动，不含生产代码，运行代码等价。
 
 ### 9.2 环境与参数
 
@@ -185,6 +185,7 @@ Issue #13 主轮中，50/100 并发只验证了单次突发窗口，200 并发�
 - 失败均为 JMeter `Non HTTP response code: org.apache.http.conn.HttpHostConnectException`（`Connection refused`），发生在 HTTP 连接建立阶段；后端 stdout/stderr 未发现 `ERROR`/`Exception`/`Connection refused`/`accept` 关键词。主轮中下单/支付的 401 是登录准备请求先被连接拒绝的连带结果；本轮 A/B 只观察登录请求。
 - 结论：**在本次单机、冷启动、200 线程同步登录的范围内，默认 `accept-count=100` 的接受队列不足是连接拒绝的主要瓶颈证据**（仅调整该参数即消除拒绝；失败不是接口返回业务错误）。每组 3 次、单接口、单机，样本量有限，不能排除 JVM JIT/线程启动/GC 与操作系统瞬时负载的放大作用；`accept-count=300` 的某次冷启动平均延迟仍达 5.12s，说明调大队列只解决了“能否连上”，200 并发冷启动延迟仍需另行优化。本轮没有修改生产配置。
 - `cold-start/` 保存 6 个 `login-200.jtl` 以及每次的 `backend.out.txt`/`backend.err.txt`/`jmeter.out.txt`；失败样本未填 `allThreads` 时，`summary.json` 只统计有限值并如实给出最大值。
+- 证据来源：这 6 次冷启动 A/B 由早期本地辅助脚本 `local-backend\cold-start-matrix.ps1`（未纳入仓库）执行；各次 `jmeter.out.txt`（UTF-16LE）记录了该脚本路径，证据目录中没有 `cold-start-manifest.json`。仓库内 `run-cold-start-matrix.ps1` 用于固化复现，仅做过 1 次 `accept-count=100` 冒烟（输出未入库）；重跑仓库脚本会生成 manifest，现有 6 次证据不能视为由仓库脚本直接产出。
 
 ### 9.4 持续 60 秒稳态结果（50/100 并发，默认 accept-count=100）
 
@@ -202,7 +203,7 @@ Issue #13 主轮中，50/100 并发只验证了单次突发窗口，200 并发�
 
 ### 9.5 结论、限制与后续
 
-1. **200 并发根因**：默认 `accept-count=100` 的接受队列不足是本次 200 并发冷启动连接拒绝的主要瓶颈证据；将命令行 `accept-count` 放宽到 300 后三次冷启动均无连接拒绝。该结论仅适用于当前单机、该 jar、该操作系统与 200 线程冷启动登录场景，不代表所有接口在 200 并发下都稳定。
+1. **200 并发根因（支持性证据）**：默认 `accept-count=100` 的接受队列不足是本次 200 并发冷启动连接拒绝的主要瓶颈证据；将命令行 `accept-count` 放宽到 300 后三次冷启动均无连接拒绝。该结论仅适用于当前单机、该 jar、该操作系统与 200 线程冷启动登录场景，不代表所有接口在 200 并发下都稳定；它是 6 次冷启动 A/B 的支持性实验证据，不是唯一根因的穷尽证明，也不能直接作为生产调参结论。
 2. **持续稳态**：登录和公开商品列表在 50/100 并发持续 60 秒下均满足 NFR-04 数值门槛，持续 TPS 远超 30；其他接口未做同口径 60 秒稳态，不能外推。
 3. **未做生产优化**：未修改应用代码、索引、连接池或生产配置；A/B 仅为问题验证，若后续要调整参数，应作为独立改动记录前后对比、资源与安全权衡并验证 200 并发延迟。
 4. **后续建议**：如需覆盖下单/支付/运营统计的持续稳态和 200 并发稳定性，建议在 Issue #53 或新优化任务中补测；若生产预期 200 并发冷启动，需评估接受队列/线程池/连接池与冷启动延迟，当前不把“调大 accept-count”直接作为生产变更结论。
@@ -242,7 +243,7 @@ $env:CAMPUS_LOOP_DB_URL = 'jdbc:mysql://127.0.0.1:3308/campus_loop?useUnicode=tr
 
 - 汇总：`tests/performance/results/qa-02-followup-20261230/summary.json`（稳态 4 场景、冷启动 6 次、资源统计与根因实验结论）。
 - 稳态：`tests/performance/results/qa-02-followup-20261230/steady/steady-login-{50,100}.jtl.gz`、`steady-items-{50,100}.jtl.gz`（原始 JTL 的 gzip 副本，已校验解压一致）及本地 `.log`（按 `.gitignore` 不提交）。
-- 冷启动 A/B：`tests/performance/results/qa-02-followup-20261230/cold-start/accept-{100,300}/run-{1,2,3}/login-200.jtl`，每个目录附带 `backend.out.txt`、`backend.err.txt`、`jmeter.out.txt`。
+- 冷启动 A/B：`tests/performance/results/qa-02-followup-20261230/cold-start/accept-{100,300}/run-{1,2,3}/login-200.jtl`，每个目录附带 `backend.out.txt`、`backend.err.txt`、`jmeter.out.txt`；这 6 次由早期本地辅助脚本 `local-backend\cold-start-matrix.ps1` 执行（未入库，目录无 manifest），仓库 `run-cold-start-matrix.ps1` 仅用于固化复现。
 - 资源：`tests/performance/results/qa-02-followup-20261230/steady-resources.csv`（时间戳、系统 CPU、Java CPU 秒、WorkingSet MB、JVM 线程数）。
 - 脚本：`tests/performance/scripts/summarize-qa02-followup.mjs`、`tests/performance/scripts/run-cold-start-matrix.ps1`、`tests/performance/scripts/generate-jmx.mjs`、`steady-login.jmx`、`steady-items.jmx`。
 - 本轮结果与基线、AI 记录的关系：主轮 JTL/汇总仍在 `tests/performance/results/qa-02-20261230/`；#53 后续只追加 `qa-02-followup-20261230/`，不覆盖主轮或 QA-04 证据。AI 使用记录更新见 `docs/ai/QA-02_后续_2026-12-30.md`（主轮 `docs/ai/QA-02.md` 的合入/评审状态由 PR #54 单独维护）。

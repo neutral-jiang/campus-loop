@@ -218,6 +218,7 @@ node tests/performance/scripts/summarize-qa02-followup.mjs
 ```
 
 - 2026-12-30 后续实测：`accept-count=100` 三次冷启动中两次连接拒绝（20/200、22/200 样本），`accept-count=300` 三次均无连接拒绝；失败均为 `HttpHostConnectException`（HTTP 连接建立阶段），后端日志未见 ERROR。证据在 `results/qa-02-followup-20261230/cold-start/accept-{100,300}/run-{1,2,3}/`，含 `login-200.jtl`、`backend.out.txt`、`backend.err.txt`、`jmeter.out.txt`。
+- 证据来源：上述 6 次冷启动 A/B 由早期本地辅助脚本 `local-backend\cold-start-matrix.ps1`（未纳入仓库）执行；各次 `jmeter.out.txt`（UTF-16LE）记录了该脚本路径，证据目录中没有 `cold-start-manifest.json`。仓库内 `run-cold-start-matrix.ps1` 是固化复现脚本，本次仅用 `accept-count=100` 冒烟 1 次（临时输出已删）；重跑会生成 manifest，但现有 6 次证据不能视为由仓库脚本直接产出。测试基线为 `e392742`，PR base `1765a0f` 仅多 #55 的 QA-01 测试/文档改动，运行代码等价。
 - 该实验只改命令行 Tomcat 参数、未改应用代码或生产配置；每组 3 次、单接口、单机，属于主要瓶颈证据而非穷尽证明；`accept-count=300` 的冷启动延迟仍可达 5.12s。详见 `docs/test/performance.md` §9。
 
 ## 8. 证据清单

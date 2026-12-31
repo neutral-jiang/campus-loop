@@ -1,0 +1,25 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-30T19:04:09.831+08:00  INFO 8184 --- [campus-loop-backend] [           main] com.campusloop.CampusLoopApplication     : Starting CampusLoopApplication v0.1.0-SNAPSHOT using Java 21.0.13.1 with PID 8184 (C:\Users\huili\Documents\deepseek-harness\default-workspace\campus-loop\backend\target\campus-loop-backend-0.1.0-SNAPSHOT.jar started by huili in C:\Users\huili\Documents\deepseek-harness\default-workspace\campus-loop\backend)
+2026-12-30T19:04:09.835+08:00  INFO 8184 --- [campus-loop-backend] [           main] com.campusloop.CampusLoopApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-30T19:04:11.038+08:00  INFO 8184 --- [campus-loop-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18080 (http)
+2026-12-30T19:04:11.051+08:00  INFO 8184 --- [campus-loop-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-30T19:04:11.052+08:00  INFO 8184 --- [campus-loop-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-30T19:04:11.089+08:00  INFO 8184 --- [campus-loop-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-30T19:04:11.090+08:00  INFO 8184 --- [campus-loop-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1183 ms
+2026-12-30T19:04:12.537+08:00  INFO 8184 --- [campus-loop-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18080 (http) with context path '/'
+2026-12-30T19:04:13.043+08:00  INFO 8184 --- [campus-loop-backend] [           main] com.campusloop.CampusLoopApplication     : Started CampusLoopApplication in 3.963 seconds (process running for 4.438)
+2026-12-30T19:04:13.248+08:00  INFO 8184 --- [campus-loop-backend] [io-18080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-30T19:04:13.249+08:00  INFO 8184 --- [campus-loop-backend] [io-18080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-30T19:04:13.252+08:00  INFO 8184 --- [campus-loop-backend] [io-18080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-30T19:04:13.283+08:00  INFO 8184 --- [campus-loop-backend] [io-18080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-30T19:04:13.407+08:00  INFO 8184 --- [campus-loop-backend] [io-18080-exec-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@79aa8fcd
+2026-12-30T19:04:13.408+08:00  INFO 8184 --- [campus-loop-backend] [io-18080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.

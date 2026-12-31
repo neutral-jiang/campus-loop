@@ -1,0 +1,399 @@
+{
+  "task": "QA-02 后续 / Issue #53：200 并发连接拒绝根因验证与 50/100 持续 60 秒稳态压测",
+  "generatedAt": "2026-12-30 19:19:28 +08:00",
+  "git": {
+    "branch": "feat/qa-02-followup-53",
+    "baseCommit": "e392742"
+  },
+  "environment": {
+    "os": "Windows 11 (NT 10.0.26300.0)",
+    "jdk": "OpenJDK 21.0.13.1 LTS (Temurin-21.0.13.1+2)",
+    "application": "Spring Boot 3.3.5 campus-loop backend jar, port 18080",
+    "mysql": "8.0.28, 127.0.0.1:3308, database campus_loop, root no password",
+    "jmeter": "5.6.3",
+    "node": "v24.22.0",
+    "steadyBackendFlags": [
+      "--server.tomcat.accept-count=100",
+      "--server.tomcat.max-connections=8192",
+      "--server.tomcat.threads.max=200"
+    ],
+    "coldStartBackendFlags": "同一个后端 jar，仅 --server.tomcat.accept-count 在 100 与 300 间变化，其他参数相同",
+    "jmeterRunDirectory": "仓库根 campus-loop"
+  },
+  "steadyScenarios": [
+    {
+      "scenario": "steady-login-50",
+      "kind": "login",
+      "jmx": "tests/performance/steady-login.jmx",
+      "threads": 50,
+      "durationSecondsRequested": 60,
+      "rampUpSeconds": 1,
+      "targetLabel": "POST /api/v1/auth/login",
+      "jtl": "tests/performance/results/qa-02-followup-20261230/steady/steady-login-50.jtl.gz",
+      "samples": 22214,
+      "elapsedSeconds": 59.98,
+      "startTime": "2026-12-30 19:06:57 +08:00",
+      "endTime": "2026-12-30 19:07:57 +08:00",
+      "averageMs": 133.7,
+      "p90Ms": 191,
+      "tps": 370.34,
+      "errorSamples": 0,
+      "errorPct": 0,
+      "responseCodes": {
+        "200": 22214
+      },
+      "allThreadsMin": 1,
+      "allThreadsMax": 50,
+      "allThreadsAverage": 49.7,
+      "successSamples": 22214,
+      "successAverageMs": 133.7,
+      "successP90Ms": 191,
+      "failureMessages": [],
+      "status": "pass",
+      "thresholds": "NFR-04: 平均≤1.5s、P90≤2s、TPS≥30、错误率≤1%"
+    },
+    {
+      "scenario": "steady-login-100",
+      "kind": "login",
+      "jmx": "tests/performance/steady-login.jmx",
+      "threads": 100,
+      "durationSecondsRequested": 60,
+      "rampUpSeconds": 1,
+      "targetLabel": "POST /api/v1/auth/login",
+      "jtl": "tests/performance/results/qa-02-followup-20261230/steady/steady-login-100.jtl.gz",
+      "samples": 22608,
+      "elapsedSeconds": 60.01,
+      "startTime": "2026-12-30 19:08:00 +08:00",
+      "endTime": "2026-12-30 19:09:00 +08:00",
+      "averageMs": 262.9,
+      "p90Ms": 422,
+      "tps": 376.73,
+      "errorSamples": 0,
+      "errorPct": 0,
+      "responseCodes": {
+        "200": 22608
+      },
+      "allThreadsMin": 1,
+      "allThreadsMax": 100,
+      "allThreadsAverage": 99.3,
+      "successSamples": 22608,
+      "successAverageMs": 262.9,
+      "successP90Ms": 422,
+      "failureMessages": [],
+      "status": "pass",
+      "thresholds": "NFR-04: 平均≤2.5s、P90≤3s、TPS≥30、错误率≤2%"
+    },
+    {
+      "scenario": "steady-items-50",
+      "kind": "items",
+      "jmx": "tests/performance/steady-items.jmx",
+      "threads": 50,
+      "durationSecondsRequested": 60,
+      "rampUpSeconds": 1,
+      "targetLabel": "GET /api/v1/items?page=1&pageSize=10",
+      "jtl": "tests/performance/results/qa-02-followup-20261230/steady/steady-items-50.jtl.gz",
+      "samples": 126575,
+      "elapsedSeconds": 59.97,
+      "startTime": "2026-12-30 19:09:03 +08:00",
+      "endTime": "2026-12-30 19:10:03 +08:00",
+      "averageMs": 23.4,
+      "p90Ms": 25,
+      "tps": 2110.71,
+      "errorSamples": 0,
+      "errorPct": 0,
+      "responseCodes": {
+        "200": 126575
+      },
+      "allThreadsMin": 5,
+      "allThreadsMax": 50,
+      "allThreadsAverage": 49.8,
+      "successSamples": 126575,
+      "successAverageMs": 23.4,
+      "successP90Ms": 25,
+      "failureMessages": [],
+      "status": "pass",
+      "thresholds": "NFR-04: 平均≤1.5s、P90≤2s、TPS≥30、错误率≤1%"
+    },
+    {
+      "scenario": "steady-items-100",
+      "kind": "items",
+      "jmx": "tests/performance/steady-items.jmx",
+      "threads": 100,
+      "durationSecondsRequested": 60,
+      "rampUpSeconds": 1,
+      "targetLabel": "GET /api/v1/items?page=1&pageSize=10",
+      "jtl": "tests/performance/results/qa-02-followup-20261230/steady/steady-items-100.jtl.gz",
+      "samples": 129909,
+      "elapsedSeconds": 59.99,
+      "startTime": "2026-12-30 19:10:06 +08:00",
+      "endTime": "2026-12-30 19:11:06 +08:00",
+      "averageMs": 45.8,
+      "p90Ms": 48,
+      "tps": 2165.4,
+      "errorSamples": 0,
+      "errorPct": 0,
+      "responseCodes": {
+        "200": 129909
+      },
+      "allThreadsMin": 3,
+      "allThreadsMax": 100,
+      "allThreadsAverage": 99.3,
+      "successSamples": 129909,
+      "successAverageMs": 45.8,
+      "successP90Ms": 48,
+      "failureMessages": [],
+      "status": "pass",
+      "thresholds": "NFR-04: 平均≤2.5s、P90≤3s、TPS≥30、错误率≤2%"
+    }
+  ],
+  "coldStartMatrix": [
+    {
+      "acceptCount": 100,
+      "run": 1,
+      "scenario": "accept-100-run-1",
+      "jtl": "tests/performance/results/qa-02-followup-20261230/cold-start/accept-100/run-1/login-200.jtl",
+      "samples": 200,
+      "elapsedSeconds": 5.16,
+      "startTime": "2026-12-30 19:03:25 +08:00",
+      "endTime": "2026-12-30 19:03:30 +08:00",
+      "averageMs": 4638.9,
+      "p90Ms": 5156,
+      "tps": 38.75,
+      "errorSamples": 20,
+      "errorPct": 10,
+      "responseCodes": {
+        "200": 180,
+        "Non HTTP response code: org.apache.http.conn.HttpHostConnectException": 20
+      },
+      "allThreadsMin": 131,
+      "allThreadsMax": 200,
+      "allThreadsAverage": 169.1,
+      "successSamples": 180,
+      "successAverageMs": 5151.1,
+      "successP90Ms": 5156,
+      "failureMessages": [
+        "Test failed: code expected to equal /\n\n****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]\n\n****** comparison: [[[200                                                                  ]]]\n\n/"
+      ],
+      "result": "connection-errors"
+    },
+    {
+      "acceptCount": 100,
+      "run": 2,
+      "scenario": "accept-100-run-2",
+      "jtl": "tests/performance/results/qa-02-followup-20261230/cold-start/accept-100/run-2/login-200.jtl",
+      "samples": 200,
+      "elapsedSeconds": 2.03,
+      "startTime": "2026-12-30 19:03:40 +08:00",
+      "endTime": "2026-12-30 19:03:42 +08:00",
+      "averageMs": 2017.9,
+      "p90Ms": 2022,
+      "tps": 98.77,
+      "errorSamples": 0,
+      "errorPct": 0,
+      "responseCodes": {
+        "200": 200
+      },
+      "allThreadsMin": 200,
+      "allThreadsMax": 200,
+      "allThreadsAverage": 200,
+      "successSamples": 200,
+      "successAverageMs": 2017.9,
+      "successP90Ms": 2022,
+      "failureMessages": [],
+      "result": "no-connection-errors"
+    },
+    {
+      "acceptCount": 100,
+      "run": 3,
+      "scenario": "accept-100-run-3",
+      "jtl": "tests/performance/results/qa-02-followup-20261230/cold-start/accept-100/run-3/login-200.jtl",
+      "samples": 200,
+      "elapsedSeconds": 1.68,
+      "startTime": "2026-12-30 19:03:52 +08:00",
+      "endTime": "2026-12-30 19:03:53 +08:00",
+      "averageMs": 1484.8,
+      "p90Ms": 1672,
+      "tps": 119.19,
+      "errorSamples": 22,
+      "errorPct": 11,
+      "responseCodes": {
+        "200": 178,
+        "Non HTTP response code: org.apache.http.conn.HttpHostConnectException": 22
+      },
+      "allThreadsMin": 3,
+      "allThreadsMax": 200,
+      "allThreadsAverage": 116,
+      "successSamples": 178,
+      "successAverageMs": 1664.4,
+      "successP90Ms": 1672,
+      "failureMessages": [
+        "Test failed: code expected to equal /\n\n****** received  : [[[Non HTTP response code: org.apache.http.conn.HttpHostConnectException]]]\n\n****** comparison: [[[200                                                                  ]]]\n\n/"
+      ],
+      "result": "connection-errors"
+    },
+    {
+      "acceptCount": 300,
+      "run": 1,
+      "scenario": "accept-300-run-1",
+      "jtl": "tests/performance/results/qa-02-followup-20261230/cold-start/accept-300/run-1/login-200.jtl",
+      "samples": 200,
+      "elapsedSeconds": 1.67,
+      "startTime": "2026-12-30 19:04:03 +08:00",
+      "endTime": "2026-12-30 19:04:05 +08:00",
+      "averageMs": 1658.7,
+      "p90Ms": 1663,
+      "tps": 120.05,
+      "errorSamples": 0,
+      "errorPct": 0,
+      "responseCodes": {
+        "200": 200
+      },
+      "allThreadsMin": 200,
+      "allThreadsMax": 200,
+      "allThreadsAverage": 200,
+      "successSamples": 200,
+      "successAverageMs": 1658.7,
+      "successP90Ms": 1663,
+      "failureMessages": [],
+      "result": "no-connection-errors"
+    },
+    {
+      "acceptCount": 300,
+      "run": 2,
+      "scenario": "accept-300-run-2",
+      "jtl": "tests/performance/results/qa-02-followup-20261230/cold-start/accept-300/run-2/login-200.jtl",
+      "samples": 200,
+      "elapsedSeconds": 5.13,
+      "startTime": "2026-12-30 19:04:15 +08:00",
+      "endTime": "2026-12-30 19:04:21 +08:00",
+      "averageMs": 5118.7,
+      "p90Ms": 5124,
+      "tps": 39.01,
+      "errorSamples": 0,
+      "errorPct": 0,
+      "responseCodes": {
+        "200": 200
+      },
+      "allThreadsMin": 200,
+      "allThreadsMax": 200,
+      "allThreadsAverage": 200,
+      "successSamples": 200,
+      "successAverageMs": 5118.7,
+      "successP90Ms": 5124,
+      "failureMessages": [],
+      "result": "no-connection-errors"
+    },
+    {
+      "acceptCount": 300,
+      "run": 3,
+      "scenario": "accept-300-run-3",
+      "jtl": "tests/performance/results/qa-02-followup-20261230/cold-start/accept-300/run-3/login-200.jtl",
+      "samples": 200,
+      "elapsedSeconds": 1.48,
+      "startTime": "2026-12-30 19:04:30 +08:00",
+      "endTime": "2026-12-30 19:04:32 +08:00",
+      "averageMs": 1469.6,
+      "p90Ms": 1474,
+      "tps": 135.5,
+      "errorSamples": 0,
+      "errorPct": 0,
+      "responseCodes": {
+        "200": 200
+      },
+      "allThreadsMin": 200,
+      "allThreadsMax": 200,
+      "allThreadsAverage": 200,
+      "successSamples": 200,
+      "successAverageMs": 1469.6,
+      "successP90Ms": 1474,
+      "failureMessages": [],
+      "result": "no-connection-errors"
+    }
+  ],
+  "coldStartSummary": {
+    "100": {
+      "runs": 3,
+      "runsWithConnectionErrors": 2,
+      "totalSamples": 600,
+      "totalErrors": 42,
+      "errorRuns": [
+        {
+          "run": 1,
+          "errorSamples": 20,
+          "errorPct": 10
+        },
+        {
+          "run": 2,
+          "errorSamples": 0,
+          "errorPct": 0
+        },
+        {
+          "run": 3,
+          "errorSamples": 22,
+          "errorPct": 11
+        }
+      ]
+    },
+    "300": {
+      "runs": 3,
+      "runsWithConnectionErrors": 0,
+      "totalSamples": 600,
+      "totalErrors": 0,
+      "errorRuns": [
+        {
+          "run": 1,
+          "errorSamples": 0,
+          "errorPct": 0
+        },
+        {
+          "run": 2,
+          "errorSamples": 0,
+          "errorPct": 0
+        },
+        {
+          "run": 3,
+          "errorSamples": 0,
+          "errorPct": 0
+        }
+      ]
+    }
+  },
+  "rootCauseExperiment": {
+    "hypothesis": "默认 Tomcat 连接接受队列 accept-count=100 在 200 并发瞬时连接建立时不足，导致部分连接在 HTTP 建立前被拒绝（JMeter 报 HttpHostConnectException: Connection refused）。",
+    "method": "每次冷启动一个新的后端 JVM，健康检查返回 UP 后立即用 200 线程/rampUp=1 执行 login-baseline；对照 accept-count=100 与 accept-count=300，各 3 次；不改应用代码，只通过命令行参数覆盖 Tomcat 配置。",
+    "observation": "accept-count=100 时 3 次冷启动中 2 次出现连接拒绝（10%/11%）；accept-count=300 时 3 次均无连接错误；拒绝发生在连接建立阶段，后端应用日志未见 ERROR。",
+    "conclusion": "在本次实验条件下，默认 accept-count=100 的连接接受队列不足是 200 并发冷启动连接拒绝的主要瓶颈：仅调整该参数即可消除拒绝，且失败发生在连接建立阶段而非接口返回业务错误。每组仅 3 次冷启动，样本量有限，不排除 JIT/线程启动/GC 等因素放大；未修改生产配置，调大接受队列仅为参数对照，不能据此认为 200 并发延迟已达到理想水平（accept=300 三次冷启动平均延迟仍为 1.47–5.12s）。"
+  },
+  "steadyResources": {
+    "file": "tests/performance/results/qa-02-followup-20261230/steady-resources.csv",
+    "samples": 110,
+    "first": "2026-12-30T19:06:56.3587518+08:00",
+    "last": "2026-12-30T19:12:58.0322577+08:00",
+    "cpuTotalPct": {
+      "min": 11,
+      "max": 100,
+      "avg": 58.5
+    },
+    "javaCpuSeconds": {
+      "first": 193.8,
+      "last": 3940.8,
+      "delta": 3747
+    },
+    "javaWorkingSetMB": {
+      "min": 247.6,
+      "max": 452.6,
+      "avg": 349
+    },
+    "javaThreads": {
+      "min": 74,
+      "max": 171
+    },
+    "note": "约 4 秒间隔采样；覆盖 4 个 60 秒稳态场景，由 PowerShell Get-Counter/Get-Process 在本机测得。"
+  },
+  "notes": [
+    "steady 场景为 50/100 并发持续 60 秒（rampUp 1 秒）；TPS、平均、P90、错误率来自完整 JTL 统计（TPS 以首尾请求时间窗口计算）。",
+    "稳态结果在默认 accept-count=100 下取得；请求类型为登录（含 BCrypt）与公开商品列表查询。两者持续 TPS 均高于 NFR-04 的 30 TPS 要求。",
+    "未做应用代码或数据库索引优化；200 并发冷启动失败项作为独立问题在 #53 跟踪。",
+    "JTL 以 UTF-8 保存；本脚本支持带引号/换行的 CSV 字段。"
+  ]
+}

@@ -2,12 +2,12 @@
 
 本目录提供可重复执行的 JMeter 计划、独立测试数据和数据库核对 SQL。
 
-> **当前状态（2026-12-30）：真实后端复测已完成，结果见 [`docs/test/performance.md`](../../docs/test/performance.md)。**
-> 本轮在真实 MySQL 8.0.28 + Spring Boot 后端（18080）上执行 17 个场景：50/100 并发共 10 个基线在单次突发窗口口径下达到 NFR-04 数值门槛（长时间稳态 TPS 未验证）；200 并发仅运营统计稳定，登录/商品查询/下单/支付出现连接层失败；两个 100 并发定向场景通过。旧 QA-04 记录保留在 `results/` 根目录；本轮 JTL、日志、数据库前后核对与汇总在 `results/qa-02-20261230/`。此前“依赖未合并、未执行”的阻塞说明已过时。
+> **当前状态（2026-12-30 晚）：QA-02 主轮与 Issue #53 后续均已在真实后端执行，结果见 [`docs/test/performance.md`](../../docs/test/performance.md)。**
+> 主轮在真实 MySQL 8.0.28 + Spring Boot 后端（18080）上执行 17 个场景：50/100 并发共 10 个基线在单次突发窗口口径下达到 NFR-04 数值门槛；200 并发仅运营统计稳定，登录/商品查询/下单/支付出现连接层失败；两个 100 并发定向场景通过。Issue #53 后续新增 4 个 60 秒稳态场景（登录/商品查询 × 50/100 并发，均达到 NFR-04 数值门槛），并用 6 次冷启动 A/B 验证默认 `accept-count=100` 接受队列不足是 200 并发连接拒绝的主要瓶颈证据：`accept-count=300` 时 3/3 次无连接拒绝；未修改生产代码或配置。边界（样本量、冷启动延迟、仅覆盖登录/商品查询）见报告 §9。旧 QA-04 记录保留在 `results/` 根目录；主轮与后续证据分别在 `results/qa-02-20261230/`、`results/qa-02-followup-20261230/`。
 
 ## 1. 范围
 
-按 Issue #13 / QA-02 选取以下接口：
+按 Issue #13 / QA-02 及 Issue #53 后续选取以下接口：
 
 | 场景 | 接口 | 目的 |
 |---|---|---|
@@ -18,6 +18,8 @@
 | 运营统计基线 | `GET /api/v1/admin/analytics/overview` | 管理员统计查询 |
 | 同商品并发下单（定向） | `POST /api/v1/orders` | 100 个账号抢同一商品，验证仅一单有效、其余 409、不超卖 |
 | 同一会员订单并发支付（定向） | `POST /api/v1/membership/orders/{orderId}/pay` | 同一账号/订单并发支付，验证只生效一次 |
+| 登录稳态 | `POST /api/v1/auth/login` | Issue #53：50/100 并发持续 60 秒，验证持续 TPS 与响应时间 |
+| 商品查询稳态 | `GET /api/v1/items?page=1&pageSize=10` | Issue #53：50/100 并发持续 60 秒，验证持续 TPS 与响应时间 |
 
 依赖的接口和 DTO 以 `docs/design/最小开工契约_v0.1.md` 为准。性能结果记录见 [`docs/test/performance.md`](../../docs/test/performance.md)。
 
@@ -25,14 +27,16 @@
 
 ```text
 tests/performance/
-├─ *.jmx                         7 个可直接用 JMeter 5.6 打开的计划（由脚本生成，文本 diff 可评审）
+├─ *.jmx                         9 个可直接用 JMeter 5.6 打开的计划（主轮 7 个 + Issue #53 稳态 2 个；由脚本生成，文本 diff 可评审）
 ├─ data/test-data.csv            200 个独立测试账号，格式 username,password,itemId,membershipOrderId
-├─ scripts/generate-jmx.mjs      重新生成 JMX（改动计划后执行）
+├─ scripts/generate-jmx.mjs      重新生成 9 个 JMX（改动计划后执行）
 ├─ scripts/summarize-jtl.mjs     按目标接口 label 汇总 JTL 指标（P90/TPS/响应码）
-├─ scripts/summarize-qa02.mjs    重建 17 个场景的 summary.json 与 allthreads-audit.json
+├─ scripts/summarize-qa02.mjs    重建主轮 17 个场景的 summary.json 与 allthreads-audit.json
+├─ scripts/summarize-qa02-followup.mjs  重建 Issue #53 后续的 summary.json（读取 .jtl 或 .jtl.gz）
+├─ scripts/run-cold-start-matrix.ps1    200 并发冷启动 accept-count A/B 复现脚本
 ├─ sql/prepare-data.sql          准备 200 账号/200 普通商品/同商品测试商品/200 有效会员/201 待支付会员单
 ├─ sql/verify.sql                下单与支付前后数据库核对 SQL
-└─ results/                      原始 JTL、日志、数据库输出与汇总（QA-04 旧证据在根目录，本轮在 qa-02-20261230/）
+└─ results/                      QA-04 旧证据在根目录；QA-02 主轮在 qa-02-20261230/；Issue #53 后续在 qa-02-followup-20261230/
 ```
 
 ## 3. 环境
@@ -81,7 +85,7 @@ SELECT COUNT(*) FROM membership_order WHERE status = 'PENDING';               --
 node tests/performance/scripts/generate-jmx.mjs
 ```
 
-该命令会覆盖同目录的 7 个 `.jmx`，使生成器与计划保持一致。7 个文件已通过 XML 解析校验，JMeter 5.6.3 可加载并创建测试树；2026-12-30 已在真实后端上执行全部 7 个计划（50/100/200 基线共 15 个场景 + 2 个定向场景），结果见 `docs/test/performance.md`。计划内 SyncTimer 使目标请求形成集合点；**未加 `-JrampUp=1` 或缺少 SyncTimer 时，不能用 `allThreads` 证明目标并发**。
+该命令会覆盖同目录的 9 个 `.jmx`，使生成器与计划保持一致。9 个文件已通过 XML 解析校验，JMeter 5.6.3 可加载并创建测试树；2026-12-30 已在真实后端上执行全部计划（主轮 50/100/200 基线共 15 个场景 + 2 个定向场景，Issue #53 后续 4 个 60 秒稳态场景与 6 次冷启动 A/B），结果见 `docs/test/performance.md`。主轮计划内 SyncTimer 使目标请求形成集合点；**未加 `-JrampUp=1` 或缺少 SyncTimer 时，不能用 `allThreads` 证明目标并发**。`steady-*.jmx` 使用线程组调度器持续运行到 `duration` 秒结束，不走单次集合点语义。
 
 ## 6. 启动条件
 
@@ -172,15 +176,60 @@ node tests/performance/scripts/summarize-qa02.mjs
 - `summarize-qa02.mjs` 对连接失败样本缺失的 `allThreads` 只统计有限值，并用 `allthreads-audit.json` 记录每个场景是否达到预期并发；200 并发场景 `allThreads` 或错误率未达标必须如实写入报告，不能用配置线程数替代；
 - 将脚本输出与原始 JTL 一并保留，避免手工抄错数值。
 
+### 7.5 Issue #53 后续：60 秒持续稳态
+
+`steady-login.jmx` 与 `steady-items.jmx` 使用线程组调度器，到达 `-Jduration` 后自动停止（默认 60 秒）；无需集合点，也不使用 `-Jloops`。登录稳态从 CSV 读取 `perf_user_*` 账号，商品查询稳态访问公开列表。复跑前确认后端（18080）已启动、MySQL 中有准备好的 200 个测试账号；建议幂等/下单类测试此前已完成数据重置。
+
+```powershell
+$jm = "$env:JMETER_HOME\bin\jmeter.bat"
+$out = 'tests/performance/results/qa-02-followup-20261230/steady'
+# 登录稳态：50/100 并发、持续 60 秒
+& $jm -n '-Jhost=localhost' -Jport=18080 -t tests/performance/steady-login.jmx `
+  -Jthreads=50 -Jduration=60 -JrampUp=1 '-JdataFile=tests/performance/data/test-data.csv' `
+  -l "$out/steady-login-50.jtl"
+& $jm -n '-Jhost=localhost' -Jport=18080 -t tests/performance/steady-login.jmx `
+  -Jthreads=100 -Jduration=60 -JrampUp=1 '-JdataFile=tests/performance/data/test-data.csv' `
+  -l "$out/steady-login-100.jtl"
+# 商品查询稳态：50/100 并发、持续 60 秒
+& $jm -n '-Jhost=localhost' -Jport=18080 -t tests/performance/steady-items.jmx -Jthreads=50 -Jduration=60 -JrampUp=1 -l "$out/steady-items-50.jtl"
+& $jm -n '-Jhost=localhost' -Jport=18080 -t tests/performance/steady-items.jmx -Jthreads=100 -Jduration=60 -JrampUp=1 -l "$out/steady-items-100.jtl"
+
+# 汇总后续结果（优先读 .jtl，不存在时读 .jtl.gz；目录默认为 qa-02-followup-20261230）
+node tests/performance/scripts/summarize-qa02-followup.mjs
+```
+
+- 2026-12-30 后续实测：登录 50 并发 22214 样本/平均 133.7ms/P90 191ms/TPS 370.34/错误率 0%，登录 100 并发 22608 样本/262.9ms/422ms/376.73/0%；商品 50 并发 126575 样本/23.4ms/25ms/2110.71/0%，商品 100 并发 129909 样本/45.8ms/48ms/2165.4/0%。四个场景均达到 NFR-04 数值门槛，`allThreads` 最大值分别为 50/100。以上为 60 秒窗口结果，不代表长时间稳定性。
+- 已提交的 4 个稳态 JTL 为 gzip 压缩的 `.jtl.gz`（解压后与原始 JTL 字节一致）；`summarize-qa02-followup.mjs` 会自动读取。日志 `*-jmeter.log` 按 `.gitignore` 仅本地保留。
+- `steady-resources.csv` 为同批运行的进程级资源采样（系统 CPU、Java 进程 CPU 秒、WorkingSet、JVM 线程数），不包含 Tomcat/Hikari 内部计数；结论边界见 `docs/test/performance.md` §9。
+
+### 7.6 Issue #53 后续：200 并发冷启动 accept-count A/B
+
+`run-cold-start-matrix.ps1` 每次启动全新 JVM，等待 `/api/v1/health` 后立即运行 200 线程、rampUp=1 的登录计划，比较 `server.tomcat.accept-count=100` 与 `300`（同时固定 `--server.tomcat.max-connections=8192 --server.tomcat.threads.max=200`）。**运行前必须先停止 18080 上现有后端**；脚本每个 run 结束后强制停止它启动的 Java 进程，并等待端口释放。
+
+```powershell
+# 示例：按本机实际路径设置 JDK/JMeter；数据库默认 127.0.0.1:3308/campus_loop
+$env:JAVA_HOME = 'C:\path\to\jdk-21'
+$env:JMETER_HOME = 'C:\path\to\apache-jmeter-5.6.3'
+$env:CAMPUS_LOOP_DB_URL = 'jdbc:mysql://127.0.0.1:3308/campus_loop?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false'
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/performance/scripts/run-cold-start-matrix.ps1 -AcceptCounts '100,300' -Runs 3 -Threads 200
+# 默认 OutRoot 为 results/qa-02-followup-20261230/cold-start；复跑前先备份，
+# 或传 -OutRoot 指向新的空目录，避免覆盖已提交的 6 组证据。
+node tests/performance/scripts/summarize-qa02-followup.mjs
+```
+
+- 2026-12-30 后续实测：`accept-count=100` 三次冷启动中两次连接拒绝（20/200、22/200 样本），`accept-count=300` 三次均无连接拒绝；失败均为 `HttpHostConnectException`（HTTP 连接建立阶段），后端日志未见 ERROR。证据在 `results/qa-02-followup-20261230/cold-start/accept-{100,300}/run-{1,2,3}/`，含 `login-200.jtl`、`backend.out.txt`、`backend.err.txt`、`jmeter.out.txt`。
+- 证据来源：上述 6 次冷启动 A/B 由早期本地辅助脚本 `local-backend\cold-start-matrix.ps1`（未纳入仓库）执行；各次 `jmeter.out.txt`（UTF-16LE）记录了该脚本路径，证据目录中没有 `cold-start-manifest.json`。仓库内 `run-cold-start-matrix.ps1` 是固化复现脚本，本次仅用 `accept-count=100` 冒烟 1 次（临时输出已删）；重跑会生成 manifest，但现有 6 次证据不能视为由仓库脚本直接产出。测试基线为 `e392742`，PR base `1765a0f` 仅多 #55 的 QA-01 测试/文档改动，运行代码等价。
+- 该实验只改命令行 Tomcat 参数、未改应用代码或生产配置；每组 3 次、单接口、单机，属于主要瓶颈证据而非穷尽证明；`accept-count=300` 的冷启动延迟仍可达 5.12s。详见 `docs/test/performance.md` §9。
+
 ## 8. 证据清单
 
 每个场景至少保存：
 
-- 原始 `.jtl`（本轮 17 个，均在 `results/qa-02-20261230/`）；
-- `summary.json`（按目标接口统计的样本数、平均、P90、TPS、错误率、响应码分布、起止时间、判定）和 `allthreads-audit.json`（真实 `allThreads` 审计）；
-- 每次 `prepare-data.sql` 的执行日志（`prepare-*.log`）及 JMeter 控制台/JMeter 日志（`*.log` 按 `.gitignore` 仅本地保留，不提交）；
+- 原始 `.jtl`（主轮 17 个均在 `results/qa-02-20261230/`）；Issue #53 后续 4 个稳态 JTL 为 `results/qa-02-followup-20261230/steady/*.jtl.gz`，6 次冷启动 JTL 在 `results/qa-02-followup-20261230/cold-start/accept-{100,300}/run-{1,2,3}/`；
+- `summary.json`（按目标接口统计的样本数、平均、P90、TPS、错误率、响应码分布、起止时间、判定）和主轮 `allthreads-audit.json`（真实 `allThreads` 审计）；后续稳态/冷启动汇总见 `results/qa-02-followup-20261230/summary.json`；
+- 每次 `prepare-data.sql` 的执行日志（`prepare-*.log`）及 JMeter 控制台/JMeter 日志（`*.log` 按 `.gitignore` 仅本地保留，不提交）；后续冷启动每组保留 `backend.out.txt`、`backend.err.txt`、`jmeter.out.txt`，稳态资源见 `steady-resources.csv`；
 - 2 个定向场景的数据库执行前后核对 TSV（`same-item-before/after.tsv`、`payment-before/after.tsv`）；
-- 执行时间、Git 提交、线程数、Ramp-up、循环数、主机和端口；
-- 失败请求与原因（本轮 200 并发失败见 `summary.json` 与本说明第 4 节）。
+- 执行时间、Git 提交、线程数、Ramp-up、循环数/持续时长、主机和端口；
+- 失败请求与原因（主轮 200 并发失败见 `summary.json` 与本说明第 4 节；后续冷启动失败见 `cold-start/` 与 `performance.md` §9.3）。
 
 JMeter HTML 报告/`statistics.json` 为可选辅助证据，本轮未生成；以原始 JTL 和上述汇总为准。`docs/test/performance.md` 只记录实际运行得到的数据，遇到失败按 Issue 如实记录，不用设计值代替实测值。

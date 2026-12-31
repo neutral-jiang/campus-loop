@@ -1,6 +1,6 @@
 # JaCoCo 覆盖率核对记录（2026-12-30）
 
-- 代码：`main@ed525ca`（#41 OPS、#45 C-02、#46 D-02、#47 C-01 已合入）
+- 代码：`main@611bde2`（#41 OPS、#44 契约、#45 C-02、#46 D-02、#47 C-01、#48 报告初稿、#49 QA-03 文档、#52 QA-02 复测、#54 QA-02 收尾、#55 QA-01 全链路、#56 QA-02 后续、#57 #53 关闭记录已合入）
 - 环境：Temurin **JDK 21.0.13.1**，Maven 3.9.11，Spring Boot 3.3.5
 - 命令：`mvn -B verify`
 - 结果：**BUILD SUCCESS**，160 tests，0 failures/errors，JaCoCo check 通过
